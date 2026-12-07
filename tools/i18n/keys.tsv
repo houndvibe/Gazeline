@@ -1,0 +1,567 @@
+1	/gz — это окно,  /gz on / off — включить / выключить,  /gz presets — готовые профили	/gz — this window,  /gz on / off — enable / disable,  /gz presets — ready profiles
+2	0 — по середине выбранной полосы. Меняется только вне боя.	0 is the middle of the chosen bar. Changes only out of combat.
+3	0 — по центру полосы. Меняется только вне боя.	0 is the bar's center. Changes only out of combat.
+4	«Всегда» у Kick — пока цель кастует. Серая — Kick не готов.	For Kick, "Always" means while the target is casting. Grey: Kick is not ready.
+5	«Пока цель кастует» — как запасное прерывание, когда Kick на перезарядке.	"While the target is casting": a backup interrupt while Kick is on cooldown.
+6	Аддон выключен	Addon disabled
+7	Азарт охоты 1	Thrill of the Hunt 1
+8	Азарт охоты 2	Thrill of the Hunt 2
+9	Азарт охоты 3	Thrill of the Hunt 3
+10	Без кнопки окно открывается командой /gz.	Without the button, open this window with /gz.
+11	Без текста	No text
+12	Белый тигр	White Tiger
+13	Берсерк	Berserk
+14	Благосклонность природы	Nature's Grace
+15	Бой	Combat
+16	Большое сияние	Big glow
+17	Будильник	Alarm clock
+18	Будильник 2	Alarm clock 2
+19	Будильник 3	Alarm clock 3
+20	Бык	Ox
+21	Бык 2	Ox 2
+22	Бык 3	Ox 3
+23	В предпросмотре наведите мышь на любую часть — появится подсказка, щёлкните — откроется её настройка.	In the preview, hover over any part to see a tip, click it to open its setting.
+24	Ваша энергия. Засечки на ней — цены приёмов.	Your energy. The ticks on it are ability costs.
+25	Ваше здоровье	Your health
+26	Ваше здоровье рядом с энергией. Ниже 35% полоса краснеет.	Your health next to the energy. Below 35% the bar turns red.
+27	Ваше здоровье. Ниже 35% полоса краснеет.	Your health. Below 35% the bar turns red.
+28	Великий крестоносец	Grand Crusader
+29	Вернуть настройки и профили из резервной копии? Текущие настройки заменятся. Интерфейс перезагрузится.	Restore settings and profiles from the backup? The current settings will be replaced. The interface will reload.
+30	Вид засечки	Tick style
+31	Видимость	Opacity
+32	Видна несколько секунд после парирования. Горит, когда приём готов и энергии хватает.	Visible for a few seconds after a parry. Lit when the ability is ready and you have enough energy.
+33	Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда приём готов и энергии хватает.	Visible from the chosen number of combo points. Sits at the ability's cost. Lit when the ability is ready and you have enough energy.
+34	Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает.	Visible from the chosen number of combo points. Sits at the ability's cost. Lit when you have enough energy.
+35	Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает. Висит ли бафф, аддон не учитывает.	Visible from the chosen number of combo points. Sits at the ability's cost. Lit when you have enough energy. The addon does not check whether the buff is up.
+36	Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает. Висит ли дебафф на цели, аддон не учитывает.	Visible from the chosen number of combo points. Sits at the ability's cost. Lit when you have enough energy. The addon does not check whether the debuff is on the target.
+37	Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает. Висит ли кровотечение на цели, аддон не учитывает.	Visible from the chosen number of combo points. Sits at the ability's cost. Lit when you have enough energy. The addon does not check whether the bleed is already on the target.
+38	Видна с кинжалом в правой руке. Стоит на цене приёма. Горит, когда энергии хватает. Аддон не проверяет стоите ли вы за спиной цели.	Visible with a dagger in your main hand. Sits at the ability cost. Lit when you have enough energy. The addon does not check whether you are behind the target.
+39	Видна с кинжалом в правой руке. Стоит на цене удара. Горит, когда энергии хватает.	Visible with a dagger in your main hand. Sits at the strike cost. Lit when you have enough energy.
+40	Видна с кинжалом в правой руке. Стоит на цене удара. Горит, когда энергии хватает. Аддон не проверяет стоите ли вы за спиной цели.	Visible with a dagger in your main hand. Sits at the strike's cost. Lit when you have enough energy. The addon does not check whether you are behind the target.
+41	Видна, пока цель кастует (кроме непрерываемых кастов). Горит, когда Kick готов и энергии хватает.	Visible while the target is casting (except uninterruptible casts). Lit when Kick is ready and you have enough energy.
+42	Видна, пока цель не в бою (если игра это скрывает — не учитывается). Стоит на цене приёма. Горит, когда энергии хватает. Подходит ли цель для Ошеломления, аддон не проверяет.	Visible while the target is out of combat (ignored if the game hides it). Sits at the ability cost. Lit when you have enough energy. The addon does not check whether the target can be sapped.
+43	Видно, только пока указатель мыши над индикаторами над целью или над её полоской здоровья. Место остаётся.	Shown only while the mouse pointer is over the indicators above the target or over its health bar. The space stays.
+44	Включите их клавишей V.	Turn them on with the V key.
+45	Включить аддон	Enable addon
+46	Включён	Enabled
+47	Вне боя этот элемент скрыт, остальные сдвигаются на его место.	Out of combat this element is hidden and the others move into its place.
+48	Внезапная смерть	Sudden Death
+49	Внезапный рок	Sudden Doom
+50	Внезапный удар	Ambush
+51	Воин	Warrior
+52	Все элементы в предпросмотре на любой вкладке.	Every element in the preview, on any tab.
+53	Всегда	Always
+54	Вскипание крови	Blood Boil
+55	Вход на поле боя	Battleground ready
+56	Выберите готовый профиль	Choose a ready profile
+57	Выбрать готовый профиль…	Choose a ready profile…
+58	Выброс адреналина	Adrenaline Rush
+59	Выключен	Disabled
+60	Выравнивание	Alignment
+61	Высота полосы	Bar height
+62	Выше	Up
+63	Гаррота	Garrote
+64	Горит с этого числа комбо-поинтов, если энергии хватает.	Lit from this many combo points if you have enough energy.
+65	Горит, пока можно бить без потери энергии.	Lit while you can strike without wasting energy.
+66	Да	Yes
+67	Деление шкалы опыта	Experience bar notch
+68	Демоническое ядро	Demonic Core
+69	Демоническое ядро (стоячее)	Demonic Core (upright)
+70	Длань света	Hand of Light
+71	Длинное имя обрезается до заданного числа знаков, в конце ставится многоточие.	A long name is cut to the set number of characters, with an ellipsis at the end.
+72	Добро пожаловать в Gazeline!	Welcome to Gazeline!
+73	Друид	Druid
+74	Дуга 1	Arc 1
+75	Дуга 2	Arc 2
+76	Дуга 3	Arc 3
+77	Дуга 4	Arc 4
+78	Дуга 5	Arc 5
+79	Дуга 6	Arc 6
+80	Жрец	Priest
+81	Загрузить	Load
+82	Загрузить профиль «%s»? Текущие настройки заменятся.	Load profile “%s”? Current settings will be replaced.
+83	Задание выполнено	Quest complete
+84	Заклинание врага	Enemy spell
+85	Заморозка мозгов	Brain Freeze
+86	Запустить аддон как в первый раз? Настройки и свои профили сохранятся в резервной копии, вернуть их — /gz restore. Интерфейс перезагрузится.	Start the addon as if for the first time? Your settings and profiles will be kept in a backup; bring them back with /gz restore. The interface will reload.
+87	Засечка Kick	Kick tick
+88	Засечка Riposte	Riposte tick
+89	Засечка Shank	Shank tick
+90	Засечка Внезапного удара	Ambush tick
+91	Засечка Гарроты	Garrote tick
+92	Засечка Коварного удара	Sinister Strike tick
+93	Засечка Кровоизлияния	Hemorrhage tick
+94	Засечка Метки смерти	Death Mark tick
+95	Засечка Мясорубки	Slice and Dice tick
+96	Засечка Ослабления доспеха	Expose Armor tick
+97	Засечка Ослепления	Blind tick
+98	Засечка Ошеломления	Sap tick
+99	Засечка Парализующего удара	Gouge tick
+100	Засечка Подлого трюка	Cheap Shot tick
+101	Засечка Потрошения	Eviscerate tick
+102	Засечка Призрачного удара	Ghostly Strike tick
+103	Засечка Расправы	Mutilate tick
+104	Засечка Рваной раны	Rupture tick
+105	Засечка Удара в спину	Backstab tick
+106	Засечка Удара по почкам	Kidney Shot tick
+107	Засечка Шквала клинков	Blade Flurry tick
+108	Засечка видна	Tick visible
+109	Засечка на шкале энергии	Tick on the energy bar
+110	Засечка рамки	Frame tick
+111	Засечка цены на шкале энергии. Видна в незаметности, горит, когда энергии хватает.	Cost tick on the energy bar. Visible in stealth, lit when you have enough energy.
+112	Засечка цены на шкале энергии. Видна с кинжалом в правой руке, горит, когда энергии хватает.	Cost tick on the energy bar. Visible with a dagger in your main hand, lit when you have enough energy.
+113	Засечка цены на шкале энергии. Свечение и звук, когда энергии хватает.	Cost tick on the energy bar. Glow and sound when you have enough energy.
+114	Засечка цены с нужного числа комбо-поинтов и ожидаемый урон на полосе здоровья врага.	Cost tick from the chosen number of combo points and the expected damage on the enemy health bar.
+115	Засечка цены с нужного числа комбо-поинтов. Горит, когда приём готов и энергии хватает.	Cost tick from the chosen number of combo points. Lit when the ability is ready and you have enough energy.
+116	Засечка цены с нужного числа комбо-поинтов. Горит, когда энергии хватает.	Cost tick from the chosen number of combo points. Lit when you have enough energy.
+117	Засечка цены — всегда или пока цель кастует. Горит, когда приём готов и энергии хватает.	Cost tick, always or while the target is casting. Lit when the ability is ready and you have enough energy.
+118	Засечка цены, пока цель кастует. Горит, когда Kick готов.	Cost tick while the target is casting. Lit when Kick is ready.
+119	Засечка цены. Видна в незаметности с кинжалом в правой руке, горит, когда энергии хватает.	Cost tick. Visible in stealth with a dagger in your main hand, lit when you have enough energy.
+120	Засечка цены. Видна в незаметности, пока цель не в бою, горит, когда энергии хватает.	Cost tick. Visible in stealth while the target is out of combat, lit when you have enough energy.
+121	Засечка цены. Горит, когда приём готов и энергии хватает.	Cost tick. Lit when the ability is ready and you have enough energy.
+122	Засечка цены. Горит, когда приём готов, энергии хватает и есть Ослепляющий порошок.	Cost tick. Lit when the ability is ready, you have enough energy and you carry Blinding Powder.
+123	Засечка, цвет полосы, кнопка и оверлей — только в незаметности. Без галочки приём виден всегда, остальные условия остаются.	Tick, bar color, button and overlay only in stealth. Unchecked, the ability is shown always; its other conditions still apply.
+124	Засечка: ниже неё бейте — энергия от удара не пропадёт.	Tick: strike below it and no energy from the hit is wasted.
+125	Засечки цен приёмов настраиваются на вкладке «Приёмы».	Ability cost ticks are set up on the “Abilities” tab.
+126	Звук	Sound
+127	Звук оверлея из ретейла. Заменяет звуковой сигнал засечки.	The retail overlay sound. Replaces the tick sound alert.
+128	Звук, когда засечка загорается	Sound when the tick lights up
+129	Звук, когда здоровье опускается ниже порога	Sound when health drops below the threshold
+130	Звуковой сигнал	Sound alert
+131	Здесь — основное: язык, включение аддона и клавиша, которая показывает и прячет индикаторы (по умолчанию Caps Lock). «Расположение» — порядок полос над целью: перетаскивайте строки или двигайте стрелками. «Профили» — готовые и свои наборы настроек: сохранить, загрузить, удалить.	The basics: language, turning the addon on and off, and the key that shows and hides the indicators (Caps Lock by default). Layout is the order of the bars above your target: drag the rows or move them with the arrows. Profiles are ready-made and your own sets of settings: save, load, delete.
+132	Здоровье ниже	Health below
+133	Здоровье ниже порога, зелье есть в сумках и не на перезарядке.	Health below the threshold, a potion in your bags and off cooldown.
+134	Здоровье ниже порога, приём выучен и не на перезарядке.	Health below the threshold, the ability learned and off cooldown.
+135	Здоровье цели. Остальное стоит над ней или под ней.	Target health. Everything else goes above or below it.
+136	Зелье из ваших сумок. Сигнал — при малом здоровье, пока зелье есть и не на перезарядке.	A potion from your bags. Alert at low health while you have one and it is off cooldown.
+138	Змей	Serpent
+139	Знамение ясности	Omen of Clarity
+140	Импульс	Impact
+141	Имя видно, только пока указатель мыши над индикаторами над целью или над её полоской здоровья. Место под имя остаётся.	The name shows only while the mouse pointer is over the indicators above the target or over its health bar. The space for the name stays.
+142	Имя врага	Enemy name
+143	Имя цели. Его рисует игра, аддон может переставить.	Target name. Drawn by the game; the addon can move it.
+144	Имя, которое шире полос над целью, обрезается по их ширине, в конце ставится многоточие.	A name wider than the bars above the target is cut to their width, with an ellipsis at the end.
+145	Индикатор виден, только когда его показали клавишей («Общее» → «Основное») или /gz toggle. Вместе с «Только при наведении» — виден и при наведении.	The indicator shows only after you show it with the key (General → Main) or /gz toggle. Together with “Only on mouseover” it also shows on mouseover.
+146	Иней	Rime
+147	Искра	Spark
+148	Искра полосы	Bar pip
+149	Искусство войны	Art of War
+150	Исчезновение	Vanish
+151	Какое зелье	Which potion
+152	Какой звук	Which sound
+153	Картинка	Image
+154	Картинка вокруг центра экрана, как у срабатываний в ретейле. Горит, пока условие выполнено.	An image around the screen center, like retail proc alerts. Stays lit while the condition holds.
+155	Картинки подсветок из игры, по классам. Наведите на название — она покажется на экране.	Spell alert images from the game, by class. Hover over a name to see it on screen.
+156	Каст врага. Его рисует игра, аддон может переставить.	Enemy cast. Drawn by the game; the addon can move it.
+157	Кастбар врага	Enemy cast bar
+158	Клавиша показа индикаторов	Indicator toggle key
+159	Клавиша показывает и прячет индикаторы и кнопки с галочкой «Отображать по нажатию клавиши». Без этой галочки они видны как обычно.	The key shows and hides indicators and buttons that have “Show on key press” ticked. Without this tick they show as usual.
+160	Клик — Riposte по цели. Серая, пока засечка не горит.	Click — Riposte on the target. Grey while the tick is not lit.
+161	Клик — Shank по цели. Серая, пока засечка не горит.	Click — Shank on the target. Grey while the tick is not lit.
+162	Клик — «Исчезновение». Видна при малом здоровье.	Click to use Vanish. Shown at low health.
+163	Клик — «Спринт». Видна при малом здоровье.	Click to use Sprint. Shown at low health.
+164	Клик — «Ускользание». Видна при малом здоровье.	Click to use Evasion. Shown at low health.
+165	Клик — Внезапный удар по цели. Серая, пока засечка не горит.	Click — Ambush on the target. Grey while the tick is not lit.
+166	Клик — Выброс адреналина. Серая, пока приём не готов.	Click — Adrenaline Rush. Grey while the ability is not ready.
+167	Клик — Гаррота по цели. Серая, пока засечка не горит.	Click — Garrote on the target. Grey while the tick is not lit.
+168	Клик — Коварный удар по цели. Серая, пока засечка не горит.	Click — Sinister Strike on the target. Grey while the tick is not lit.
+169	Клик — Кровоизлияние по цели. Серая, пока засечка не горит.	Click — Hemorrhage on the target. Grey while the tick is not lit.
+170	Клик — Метка смерти по цели. Серая, пока засечка не горит.	Click — Death Mark on the target. Grey while the tick is not lit.
+171	Клик — Мясорубка. Серая, пока засечка не горит.	Click — Slice and Dice. Grey while the tick is not lit.
+172	Клик — Ослабление доспеха по цели. Серая, пока засечка не горит.	Click — Expose Armor on the target. Grey while the tick is not lit.
+173	Клик — Ослепление по цели. Серая, пока засечка не горит.	Click — Blind on the target. Grey while the tick is not lit.
+174	Клик — Ошеломление по цели. Серая, пока засечка не горит.	Click — Sap on the target. Grey while the tick is not lit.
+175	Клик — Парализующий удар по цели. Серая, пока засечка не горит.	Click — Gouge on the target. Grey while the tick is not lit.
+176	Клик — Подготовка. Серая, пока приём не готов.	Click — Preparation. Grey while the ability is not ready.
+177	Клик — Подлый трюк по цели. Серая, пока засечка не горит.	Click — Cheap Shot on the target. Grey while the tick is not lit.
+178	Клик — Потрошение по цели. Серая, пока засечка не горит.	Click — Eviscerate on the target. Grey while the tick is not lit.
+179	Клик — Призрачный удар по цели. Серая, пока засечка не горит.	Click — Ghostly Strike on the target. Grey while the tick is not lit.
+180	Клик — Расправа по цели. Серая, пока засечка не горит.	Click — Mutilate on the target. Grey while the tick is not lit.
+181	Клик — Рваная рана по цели. Серая, пока засечка не горит.	Click — Rupture on the target. Grey while the tick is not lit.
+182	Клик — Удар в спину по цели. Серая, пока засечка не горит.	Click — Backstab on the target. Grey while the tick is not lit.
+183	Клик — Удар по почкам по цели. Серая, пока засечка не горит.	Click — Kidney Shot on the target. Grey while the tick is not lit.
+184	Клик — Умысел по цели. Серая, пока приём не готов.	Click — Premeditation on the target. Grey while the ability is not ready.
+185	Клик — Хладнокровие. Серая, пока приём не готов.	Click — Cold Blood. Grey while the ability is not ready.
+186	Клик — Шквал клинков. Серая, пока засечка не горит.	Click — Blade Flurry. Grey while the tick is not lit.
+187	Клик — выпить зелье. Число — сколько осталось.	Click to drink the potion. The number is how many are left.
+188	Клик — открыть эту настройку.	Click to open this setting.
+189	Клыки и когти	Tooth and Claw
+190	Кнопка	Button
+191	Кнопка Kick	Kick button
+192	Кнопка Riposte	Riposte button
+193	Кнопка Shank	Shank button
+194	Кнопка «Исчезновение»	"Vanish" button
+195	Кнопка «Спринт»	"Sprint" button
+196	Кнопка «Ускользание»	"Evasion" button
+197	Кнопка Внезапного удара	Ambush button
+198	Кнопка Выброса адреналина	Adrenaline Rush button
+199	Кнопка Гарроты	Garrote button
+200	Кнопка Коварного удара	Sinister Strike button
+201	Кнопка Кровоизлияния	Hemorrhage button
+202	Кнопка Метки смерти	Death Mark button
+203	Кнопка Мясорубки	Slice and Dice button
+204	Кнопка Ослабления доспеха	Expose Armor button
+205	Кнопка Ослепления	Blind button
+206	Кнопка Ошеломления	Sap button
+207	Кнопка Парализующего удара	Gouge button
+208	Кнопка Подготовки	Preparation button
+209	Кнопка Подлого трюка	Cheap Shot button
+210	Кнопка Потрошения	Eviscerate button
+211	Кнопка Призрачного удара	Ghostly Strike button
+212	Кнопка Расправы	Mutilate button
+213	Кнопка Рваной раны	Rupture button
+214	Кнопка Удара в спину	Backstab button
+215	Кнопка Удара по почкам	Kidney Shot button
+216	Кнопка Умысла	Premeditation button
+217	Кнопка Хладнокровия	Cold Blood button
+218	Кнопка Шквала клинков	Blade Flurry button
+219	Кнопка видна, пока приём выбран и выучен. Горит, когда Выброс адреналина готов.	The button is shown while the ability is chosen and learned. Lit when Adrenaline Rush is ready.
+220	Кнопка видна, пока приём выбран и выучен. Горит, когда Подготовка готова.	The button is shown while the ability is chosen and learned. Lit when Preparation is ready.
+221	Кнопка видна, пока приём выбран и выучен. Горит, когда Умысел готов.	The button is shown while the ability is chosen and learned. Lit when Premeditation is ready.
+222	Кнопка видна, пока приём выбран и выучен. Горит, когда Хладнокровие готово.	The button is shown while the ability is chosen and learned. Lit when Cold Blood is ready.
+223	Кнопка видна, только когда индикаторы показали клавишей («Общее» → «Основное») или /gz toggle. Меняется и в бою.	The button shows only after the indicators are shown with the key (General → Main) or /gz toggle. Works in combat too.
+224	Кнопка зелья	Potion button
+225	Кнопка и оверлей в незаметности, когда приём готов.	A button and an overlay in stealth when the ability is ready.
+226	Кнопка и оверлей — только в незаметности. Без галочки — всегда.	Button and overlay only in stealth. Unchecked — always.
+227	Кнопка и оверлей, когда приём готов.	A button and an overlay when the ability is ready.
+228	Кнопка у выбранной полосы, пока цель кастует. Клик — Kick по цели.	A button by the chosen bar while the target is casting. Click — Kick on the target.
+229	Кнопка у выбранной полосы. Клик — Riposte по цели.	A button by the chosen bar. Click — Riposte on the target.
+230	Кнопка у выбранной полосы. Клик — Shank по цели.	A button by the chosen bar. Click — Shank on the target.
+231	Кнопка у выбранной полосы. Клик — Внезапный удар по цели.	A button by the chosen bar. Click — Ambush on the target.
+232	Кнопка у выбранной полосы. Клик — Выброс адреналина.	A button by the chosen bar. Click — Adrenaline Rush.
+233	Кнопка у выбранной полосы. Клик — Гаррота по цели.	A button by the chosen bar. Click — Garrote on the target.
+234	Кнопка у выбранной полосы. Клик — Коварный удар по цели.	A button by the chosen bar. Click — Sinister Strike on the target.
+235	Кнопка у выбранной полосы. Клик — Кровоизлияние по цели.	A button by the chosen bar. Click — Hemorrhage on the target.
+236	Кнопка у выбранной полосы. Клик — Метка смерти по цели.	A button by the chosen bar. Click — Death Mark on the target.
+237	Кнопка у выбранной полосы. Клик — Мясорубка.	A button by the chosen bar. Click — Slice and Dice.
+238	Кнопка у выбранной полосы. Клик — Ослабление доспеха по цели.	A button by the chosen bar. Click — Expose Armor on the target.
+239	Кнопка у выбранной полосы. Клик — Ослепление по цели.	A button by the chosen bar. Click — Blind on the target.
+240	Кнопка у выбранной полосы. Клик — Ошеломление по цели.	A button by the chosen bar. Click — Sap on the target.
+241	Кнопка у выбранной полосы. Клик — Парализующий удар по цели.	A button by the chosen bar. Click — Gouge on the target.
+242	Кнопка у выбранной полосы. Клик — Подготовка.	A button by the chosen bar. Click — Preparation.
+243	Кнопка у выбранной полосы. Клик — Подлый трюк по цели.	A button by the chosen bar. Click — Cheap Shot on the target.
+244	Кнопка у выбранной полосы. Клик — Потрошение по цели.	A button by the chosen bar. Click — Eviscerate on the target.
+245	Кнопка у выбранной полосы. Клик — Призрачный удар по цели.	A button by the chosen bar. Click — Ghostly Strike on the target.
+246	Кнопка у выбранной полосы. Клик — Расправа по цели.	A button by the chosen bar. Click — Mutilate on the target.
+247	Кнопка у выбранной полосы. Клик — Рваная рана по цели.	A button by the chosen bar. Click — Rupture on the target.
+248	Кнопка у выбранной полосы. Клик — Удар в спину по цели.	A button by the chosen bar. Click — Backstab on the target.
+249	Кнопка у выбранной полосы. Клик — Удар по почкам по цели.	A button by the chosen bar. Click — Kidney Shot on the target.
+250	Кнопка у выбранной полосы. Клик — Умысел по цели.	A button by the chosen bar. Click — Premeditation on the target.
+251	Кнопка у выбранной полосы. Клик — Хладнокровие.	A button by the chosen bar. Click — Cold Blood.
+252	Кнопка у выбранной полосы. Клик — Шквал клинков.	A button by the chosen bar. Click — Blade Flurry.
+253	Кнопка у выбранной полосы. Клик — выпить зелье. Серая — зелий нет или перезарядка.	Button by the chosen bar. Click to drink the potion. Grey: no potions or on cooldown.
+254	Кнопка у выбранной полосы. Клик — приём. Серая — на перезарядке.	Button by the chosen bar. Click to use the ability. Grey: on cooldown.
+255	Кнопка у миникарты	Minimap button
+256	Кнопка, оверлей и звук — только когда здоровья меньше. 100% — всегда.	Button, overlay and sound only when health is lower. 100% means always.
+257	Кнопки всех включённых приёмов и у полосы здоровья, всегда видны — удобно расставлять их относительно друг друга.	Buttons of all enabled skills and by the health bar, always visible — handy for arranging them relative to each other.
+258	Коварный удар	Sinister Strike
+259	Когда видна	When shown
+260	Колокольчик	Chime
+261	Комбо-поинты	Combo Points
+262	Комбо-поинты на цели. На пяти — свечение и звук.	Combo points on the target. At five: glow and sound.
+263	Комбо-поинты над целью: выравнивание, масштаб, сдвиг и отступ, показ только в бою, при наведении или по клавише. Ниже — сигнал на 5 комбо-поинтах: свечение, вспышка и звук.	Combo points above your target: alignment, scale, shift and offset, showing them only in combat, on mouseover or on the key. Below: the 5 combo point alert — glow, flash and sound.
+264	Конец отсчёта	Countdown finished
+265	Концентрированный огонь	Focus Fire
+266	Корона 1	Crown 1
+267	Корона 2	Crown 2
+268	Красная рамка, если убьёт	Red frame if it kills
+269	Кровоизлияние	Hemorrhage
+270	Лапа тигра	Tiger Palm
+271	Левый клик	Left-click
+272	Ледяные пальцы	Fingers of Frost
+273	Лечебное зелье	Healing potion
+274	Ликвидация	Assassination
+275	Личное сообщение	Whisper
+276	Ловушка готова	Trap ready
+277	Лунное затмение	Lunar Eclipse
+278	Маг	Mage
+279	Мастер-стрелок	Master Marksman
+280	Масштаб	Scale
+281	Машина смерти	Killing Machine
+282	Меняется только вне боя. Кнопка видна только у цели. Место кнопки не пропускает клики, даже пустое.	Changes only out of combat. The button shows on your target only. Its spot blocks clicks even when empty.
+283	Метка на карте	Map ping
+284	Метка смерти	Death Mark
+285	Меч и щит	Sword and Board
+286	Монах	Monk
+287	Мясорубка	Slice and Dice
+288	На изготовку	Lock and Load
+289	Нажмите клавишу…	Press a key…
+290	Название профиля:	Profile name:
+291	Настроить	Configure
+292	Настройки приёма: засечка его цены на шкале энергии и её свечение, цвет полосы энергии, когда приём можно применить, кнопка у выбранной полосы и сигнальный оверлей у центра экрана. «Показать все кнопки» в предпросмотре помогает расставить кнопки разных приёмов. «Отключить» внизу — перестать следить за приёмом.	Ability settings: the cost tick on the energy bar and its glow, the energy bar colour when the ability can be used, a button next to the chosen bar and a spell alert near the centre of the screen. Show all buttons in the preview helps you arrange the buttons of different abilities. Disable at the bottom stops tracking the ability.
+293	Настройки сэйва: порог здоровья, кнопка (полоса, размер, сдвиги, показ по клавише), звук и сигнальный оверлей. Кнопка серая и не нажимается, пока сэйв на перезарядке или его нечем применить (нет зелий или реагента).	Save settings: the health threshold, the button (bar, size, shifts, showing on the key), the sound and the spell alert. The button is grey and cannot be clicked while the save is on cooldown or cannot be used (no potions or reagent).
+294	Настройки — в отдельном окне: кнопка у миникарты или /gz.	Settings are in a separate window: the minimap button or /gz.
+295	Не изучен	Not learned
+296	Не назначена	Not set
+297	Не шире полос	No wider than the bars
+298	Некрополь	Necropolis
+299	Нет	No
+300	Нет зелий в сумках	No potions in your bags
+301	Ниже	Down
+302	Обличение	Denounce
+303	Обратный поток	Backlash
+304	Обратный поток (зелёный)	Backlash (green)
+305	Общее	General
+306	Общие	Generic
+307	Огненная полоса	Hot Streak
+308	Оружие водоворота	Maelstrom Weapon
+309	Оружие водоворота 1	Maelstrom Weapon 1
+310	Оружие водоворота 2	Maelstrom Weapon 2
+311	Оружие водоворота 3	Maelstrom Weapon 3
+312	Оружие водоворота 4	Maelstrom Weapon 4
+313	Ослабление доспеха	Expose Armor
+314	Ослепление	Blind
+315	Основное	Main
+316	Остановить	Pause
+317	Остановить анимацию и показать все элементы сразу.	Freeze the animation and show every element at once.
+318	Отключить	Disable
+319	Открыть настройки Gazeline	Open Gazeline settings
+320	Отмена	Cancel
+321	Отметьте приёмы, за которыми следить. У каждого отмеченного справа от окна появится значок — там его настройки: засечка цены на шкале энергии, цвет полосы, кнопка и сигнальный оверлей. Невыученные приёмы помечены «Не изучен».	Tick the abilities to track. Each ticked one gets an icon to the right of the window with its settings: the cost tick on the energy bar, the bar colour, the button and the spell alert. Abilities you have not learned are marked Not learned.
+322	Отметьте приёмы. У каждого справа от окна появится значок с его настройками.	Check the abilities. Each gets an icon on the right side of the window with its settings.
+323	Отметьте сэйвы. Когда здоровье ниже порога и сэйв готов — кнопка, оверлей и звук. У каждого справа от окна появится значок с его настройками.	Tick the saves. When health is below the threshold and the save is ready: button, overlay and sound. Each one gets an icon with its settings on the right of the window.
+324	Отображать по нажатию клавиши	Show on key press
+325	Отступ	Offset
+326	Охотник	Hunter
+327	Очень длинное имя врага	A very long enemy name
+328	Ошеломление	Sap
+329	Падающие звёзды	Shooting Stars
+330	Паладин	Paladin
+331	Парализующий удар	Gouge
+332	Переключать отображение индикаторов по нажатию клавиши	Toggle indicator display with a key
+333	Перекрашивать полосу энергии	Recolor the energy bar
+334	Перетаскивайте строки или двигайте стрелками.	Drag the rows or move them with the arrows.
+335	Перетащить	Drag
+336	По бокам	Sides
+337	По бокам снаружи	Sides, outer
+338	По левому краю	Left edge
+339	По правому краю	Right edge
+340	По умолчанию	Default
+341	По центру	Center
+342	Подготовка	Preparation
+343	Подлый трюк	Cheap Shot
+344	Подсвечивает здоровье, которое снимет Потрошение. Оценка: без брони и крита.	Highlights the health Eviscerate will take. Estimate: no armor or crits.
+345	Пока видна засечка	While the tick is visible
+346	Пока горит засечка	While the tick is lit
+347	Пока засечка горит.	While the tick is lit.
+348	Пока цель кастует	While the target is casting
+349	Показать все индикации	Show all indicators
+350	Показать все кнопки	Show all buttons
+351	Показать подсказку	Show tip
+352	Показывать	Show
+353	Показывать ваше здоровье	Show your health
+354	Показывать засечку	Show the tick
+355	Показывать кнопку	Show the button
+356	Показывать комбо-поинты	Show combo points
+357	Показывать оверлей	Show the overlay
+358	Показывать ожидаемый урон	Show expected damage
+359	Показывать полосу энергии	Show the energy bar
+360	Показывать только в незаметности	Show only in stealth
+361	Положение	Position
+362	Полоса врага стоит на месте. Ставьте остальное выше или ниже неё.	The enemy bar stays put. Place the rest above or below it.
+363	Полоса здоровья врага	Enemy health bar
+364	Полоса энергии	Energy bar
+365	Полосы	Bars
+366	Полосы над целью: энергия, ваше здоровье, кастбар и имя врага. У каждой можно выбрать высоту, текст, рамку и отступ, а также показывать её только в бою, при наведении мыши или по клавише. Изменения сразу видны в предпросмотре.	Bars above your target: energy, your health, the enemy cast bar and name. For each you can set the height, text, border and offset, and show it only in combat, on mouseover or on the key. Changes show up in the preview at once.
+367	После парирования, пока Riposte готов, — даже если энергии мало.	After a parry, while Riposte is ready — even if energy is low.
+368	Потрошение	Eviscerate
+369	Появляется, пока цель кастует. Клик — сбить каст.	Shows while the target is casting. Click to interrupt.
+370	Правый клик	Right-click
+371	Предпросмотр	Preview
+372	Предупреждение рейда	Raid warning
+373	Приглашение в группу	Group invite
+374	Призрачный удар	Ghostly Strike
+375	Прилив	High Tide
+376	Прилив крови	Blood Surge
+377	Прилив света	Surge of Light
+378	Прилив тьмы	Surge of Darkness
+379	Приёмы	Abilities
+380	Проверка готовности	Ready check
+381	Прозорливость	Serendipity
+382	Пропустить	Skip
+383	Прослушать	Play
+384	Простая линия	Plain line
+385	Профили	Profiles
+386	Профиль «%s» уже есть. Заменить?	Profile “%s” already exists. Replace it?
+387	Проценты	Percent
+388	Разбойник	Rogue
+389	Размер	Size
+390	Размер кнопки	Button size
+391	Размер полосы врага примерный — возьмите врага в цель.	The enemy bar size is approximate — target an enemy.
+393	Рамка вокруг полосы врага, если Потрошение его добьёт (оценка).	A frame around the enemy bar if Eviscerate would finish it (estimate).
+394	Расплавленное ядро	Molten Core
+395	Расплавленное ядро (зелёное)	Molten Core (green)
+396	Расположение	Layout
+397	Расправа	Mutilate
+398	Рассвет	Daybreak
+399	Расстояние до соседа со стороны полосы врага. Меньше нуля — элементы налезут друг на друга.	Gap to the neighbor on the enemy bar's side. Below zero, elements overlap.
+400	Рваная рана	Rupture
+401	Риска полосы заклинаний	Cast bar tick
+402	Родной звук оверлея	Built-in overlay sound
+403	Русский	Русский
+404	Рыцарь смерти	Death Knight
+405	Рядом с полосой	Next to bar
+406	С какого числа комбо-поинтов	From combo points
+407	С нуля	From scratch
+408	С этого числа поинтов засечка видна. Цвет полосы и кнопка — тоже.	From this many points the tick is visible. So are the bar color and the button.
+409	Сбросить все настройки	Reset all settings
+410	Сбросить настройки? Всё выключится. Язык и профили останутся.	Reset settings? Everything will be turned off. Language and profiles stay.
+411	Сверкание	Fulmination
+412	Сверху	Top
+413	Свечение	Glow
+414	Свечение и вспышка	Glow and flash
+415	Свечение, когда засечка горит	Glow while the tick is lit
+416	Сдвиг влево / вправо	Offset left / right
+417	Сдвиг от выбранного выравнивания, в пикселях.	Offset from the chosen alignment, in pixels.
+418	Сдвиг по вертикали	Vertical offset
+419	Сдвиг по горизонтали	Horizontal offset
+420	Сдвиги — от середины этой полосы. Нет полосы на экране — нет и кнопки.	Offsets are from the middle of this bar. No bar on screen, no button.
+421	Серая — засечка видна, но ещё не горит.	Grey: the tick is visible but not lit yet.
+422	Серая — приём не готов.	Grey — the ability is not ready.
+423	Сигнал на 5 комбо-поинтах	Alert at 5 combo points
+424	Сигнальный оверлей	Alert overlay
+425	Сколько здоровья снимет Потрошение (оценка).	How much health Eviscerate takes (estimate).
+426	Скрытность	Subtlety
+427	Скрыть подсказку	Hide tip
+428	Слева	Left
+429	Слово Тьмы: Безумие	Shadow Word: Insanity
+430	Снизу	Bottom
+431	Снять	Clear
+432	Сокращать до числа знаков	Shorten to a number of characters
+433	Солнечное затмение	Solar Eclipse
+434	Сообщение Battle.net	Battle.net message
+435	Сообщение ГМ	GM message
+436	Сохранить текущий профиль	Save current profile
+437	Сохранённых профилей пока нет.	No saved profiles yet.
+438	Справа	Right
+439	Спринт	Sprint
+440	Срабатывание эффекта	Power aura
+441	Ставить по списку	Place by the list
+442	Ставить по списку «Расположение»	Place by the Layout list
+443	Стоит на «максимум энергии минус прибавка Shank» (15 или 25). Видна, если приём выучен и в левой руке оружие. Горит, когда приём готов и прибавка не уйдёт в потолок.	Sits at "max energy minus the Shank gain" (15 or 25). Visible if you know the ability and hold an off-hand weapon. Lit when it is ready and the gain won't hit the cap.
+444	Стоит на цене приёма. Горит, когда приём готов и энергии хватает.	Sits at the ability cost. Lit when the ability is ready and you have enough energy.
+445	Стоит на цене приёма. Горит, когда приём готов и энергии хватает. Цель должна стоять к вам лицом — это аддон не проверяет.	Sits at the ability's cost. Lit when the ability is ready and you have enough energy. The target must face you; the addon cannot check that.
+446	Стоит на цене приёма. Горит, когда приём готов, энергии хватает и в сумках есть Ослепляющий порошок (без него засечка серая).	Sits at the ability cost. Lit when the ability is ready, you have enough energy and Blinding Powder is in your bags (without it the tick stays grey).
+447	Стоит на цене приёма. Горит, когда энергии хватает.	Sits at the ability cost. Lit when you have enough energy.
+448	Стоит на цене приёма. Горит, когда энергии хватает. Аддон не проверяет стоите ли вы за спиной цели.	Sits at the ability cost. Lit when you have enough energy. The addon does not check whether you are behind the target.
+449	Стоит на цене удара (из игры — с учётом талантов). Горит, когда энергии хватает.	Sits at the strike's cost (from the game, talents included). Lit when you have enough energy.
+450	Сумерки	Nightfall
+451	Сэйвы	Saves
+453	Текст	Text
+454	Тень смерти	Shadow of Death
+455	Тигр	Tiger
+456	Тик отсчёта	Countdown tick
+457	Толщина свечения	Glow width
+458	Только в бою	In combat only
+459	Только вне боя: в бою игра скрывает ваше здоровье от аддонов. Оверлей и кнопка работают и в бою.	Out of combat only: in combat the game hides your health from addons. The overlay and button work in combat too.
+460	Только после парирования: засечка, цвет полосы энергии, звук и оверлей.	Only after a parry: tick, energy bar color, sound and overlay.
+461	Только при наведении	Only on mouseover
+462	Только у цели. Вкл — по списку «Расположение», выкл — как ставит игра.	Your target only. On: by the Layout list. Off: where the game puts it.
+464	Тёмное превращение	Dark Transformation
+465	Тёмный тигр	Dark Tiger
+466	Убежать. Сигнал — при малом здоровье, пока приём готов.	Run away. Alert at low health while the ability is ready.
+467	Удалить	Delete
+468	Удалить профиль «%s»?	Delete profile “%s”?
+469	Удар в спину	Backstab
+470	Удар по почкам	Kidney Shot
+471	Удар чёрного быка	Blackout Kick
+472	Уйти из боя в незаметность. Сигнал — при малом здоровье, пока приём готов.	Drop combat into stealth. Alert at low health while the ability is ready.
+473	Уклонение от атак. Кнопка, оверлей и звук — при малом здоровье, пока приём готов.	Dodge attacks. Button, overlay and sound at low health while the ability is ready.
+474	Ультиматум	Ultimatum
+475	Умысел	Premeditation
+476	Урон Потрошения	Eviscerate damage
+477	Урон на полосе здоровья врага	Damage on the enemy health bar
+478	Усиление беса	Imp Empowerment
+479	Усиление беса (зелёное)	Imp Empowerment (green)
+480	Ускользание	Evasion
+481	Условие	Condition
+482	Хитрость бандита	Bandit's Guile
+483	Хищная стремительность	Predatory Swiftness
+484	Хищная стремительность (зелёная)	Predatory Swiftness (green)
+485	Хладнокровие	Cold Blood
+486	Цвет горящей засечки. Пока не горит — вдвое темнее.	Color of the lit tick. Twice as dark while not lit.
+487	Цвет засечки	Tick color
+488	Цвет полосы	Bar color
+489	Цвет полосы энергии при срабатывании	Energy bar color when triggered
+490	Цвет свечения	Glow color
+491	Цель начала каст, а Kick готов и энергии хватает.	The target started casting, Kick is ready and you have the energy.
+492	Цена Kick. Видна, пока цель кастует.	Kick cost. Shown while the target is casting.
+493	Цена Riposte. Видна несколько секунд после парирования.	Riposte cost. Shown for a few seconds after you parry.
+494	Цена Внезапного удара. Видна в незаметности с кинжалом в правой руке, горит, когда энергии хватает.	Ambush cost. Visible in stealth with a dagger in your main hand, lit when you have enough energy.
+495	Цена Гарроты. Видна в незаметности, горит, когда энергии хватает.	Garrote cost. Visible in stealth, lit when you have enough energy.
+496	Цена Коварного удара. Горит, когда энергии хватает.	Sinister Strike cost. Lit when you have enough energy.
+497	Цена Кровоизлияния. Горит, когда энергии хватает.	Hemorrhage cost. Lit when you have enough energy.
+498	Цена Метки смерти. Видна с нужного числа комбо-поинтов, горит, когда приём готов и энергии хватает.	Death Mark cost. Visible from the chosen number of combo points, lit when the ability is ready and you have enough energy.
+499	Цена Мясорубки. Видна с нужного числа комбо-поинтов, горит, когда энергии хватает.	Slice and Dice cost. Visible from the chosen number of combo points, lit when you have enough energy.
+500	Цена Ослабления доспеха. Видна с нужного числа комбо-поинтов, горит, когда энергии хватает.	Expose Armor cost. Visible from the chosen number of combo points, lit when you have enough energy.
+501	Цена Ослепления. Горит, когда приём готов, энергии хватает и есть Ослепляющий порошок.	Blind cost. Lit when the ability is ready, you have enough energy and you carry Blinding Powder.
+502	Цена Ошеломления. Видна в незаметности, пока цель не в бою, горит, когда энергии хватает.	Sap cost. Visible in stealth while the target is out of combat, lit when you have enough energy.
+503	Цена Парализующего удара. Горит, когда приём готов и энергии хватает.	Gouge cost. Lit when the ability is ready and you have enough energy.
+504	Цена Подлого трюка. Видна в незаметности, горит, когда энергии хватает.	Cheap Shot cost. Visible in stealth, lit when you have enough energy.
+505	Цена Потрошения. Видна с нужного числа комбо-поинтов, горит, когда энергии хватает.	Eviscerate cost. Shown from the chosen combo points, lit when you have enough energy.
+506	Цена Призрачного удара. Горит, когда приём готов и энергии хватает.	Ghostly Strike cost. Lit when the ability is ready and you have enough energy.
+507	Цена Расправы. Видна с кинжалом в правой руке, горит, когда энергии хватает.	Mutilate cost. Visible with a dagger in your main hand, lit when you have enough energy.
+508	Цена Рваной раны. Видна с нужного числа комбо-поинтов, горит, когда энергии хватает.	Rupture cost. Visible from the chosen number of combo points, lit when you have enough energy.
+509	Цена Удара в спину. Видна с кинжалом в правой руке, горит, когда энергии хватает.	Backstab cost. Visible with a dagger in your main hand, lit when you have enough energy.
+510	Цена Удара по почкам. Видна с нужного числа комбо-поинтов, горит, когда приём готов и энергии хватает.	Kidney Shot cost. Visible from the chosen number of combo points, lit when the ability is ready and you have enough energy.
+511	Цена Шквала клинков. Горит, когда приём готов и энергии хватает.	Blade Flurry cost. Lit when the ability is ready and you have enough energy.
+512	Чародейские стрелы	Arcane Missiles
+513	Чародейские стрелы 1	Arcane Missiles 1
+514	Чародейские стрелы 2	Arcane Missiles 2
+515	Чародейские стрелы 3	Arcane Missiles 3
+516	Чернокнижник	Warlock
+517	Число	Number
+518	Число знаков	Characters
+519	Шаман	Shaman
+520	Шквал клинков	Blade Flurry
+521	Шёпот босса	Boss whisper
+522	Щелчок — назначить (можно с Shift, Ctrl, Alt), Esc — отмена. То же — команда /gz toggle.	Click to set (Shift, Ctrl, Alt allowed), Esc to cancel. The /gz toggle command does the same.
+523	Эмоция босса	Boss emote
+524	Эпическая добыча	Epic loot
+525	Эхо стихий	Echo of the Elements
+526	Язык / Language	Language / Язык
+527	Яркость свечения	Glow brightness
+528	Яростный выпад	Raging Blow
+529	Ярость Громовой Ярости	Fury of Stormrage
+530	введите название профиля.	enter a profile name.
+531	включить / выключить	enable / disable
+532	включён.	enabled.
+533	выключен.	disabled.
+534	игра не даёт аддону двигать кастбар и имя врага — до перезагрузки их ставит игра.	the game doesn't let the addon move the enemy cast bar and name — the game places them until reload.
+535	клавиша %s была назначена на «%s» — пока она у аддона, это действие с неё не работает.	key %s was bound to “%s”; while the addon uses it, that action does not work from it.
+536	клавиша заработает после боя.	the key will start working after combat.
+537	кнопка у миникарты показана.	minimap button shown.
+538	кнопка у миникарты скрыта.	minimap button hidden.
+539	окно настроек	settings window
+540	ошибок в журнале: %d (последняя: %s)	errors in log: %d (last: %s)
+541	полосы здоровья врагов выключены — аддону не к чему крепиться. 	enemy nameplates are turned off, so the addon has nothing to attach to. 
+542	профиль «%s» загружен.	profile “%s” loaded.
+543	профиль «%s» сохранён.	profile “%s” saved.
+544	работает только для разбойника.	works for rogues only.
+545	резервной копии нет — нечего возвращать.	there is no backup to restore.
+546	сдвинуть кнопку	move the button
+547	Камень здоровья	Healthstone
+548	Камень здоровья из ваших сумок (его делает чернокнижник). Сигнал — при малом здоровье, пока камень есть и не на перезарядке.	A healthstone from your bags (a warlock makes it). Alert at low health while you have one and it is off cooldown.
+549	Сэйвы — приёмы, зелье и камень здоровья на случай малого здоровья. Отметьте нужные: когда здоровье ниже порога, появятся кнопка у выбранной полосы, сигнальный оверлей и звук. Настройки каждого сэйва — на его значке справа от окна.	Saves are abilities, a potion and a healthstone for low health. Tick the ones you want: when your health drops below the threshold you get a button next to the chosen bar, a spell alert and a sound. Each save's settings are on its icon to the right of the window.
+550	Кнопка камня здоровья	Healthstone button
+551	Клик — использовать камень здоровья. Число — сколько осталось.	Click to use the healthstone. The number is how many are left.
+552	Лучшее из сумок	Best from your bags
+553	Здоровье ниже порога, камень здоровья есть в сумках и не на перезарядке. Берётся самый сильный.	Health below the threshold, a healthstone in your bags and off cooldown. The strongest one is used.
+554	«Лучшее из сумок» — самое сильное лечебное зелье, которое есть в сумках и подходит по уровню. Кнопка показывает, сколько их осталось.	“Best from your bags” is the strongest healing potion in your bags that suits your level. The button shows how many are left.
+555	Кнопка у выбранной полосы. Клик — использовать камень здоровья. Серая — камня нет или перезарядка.	Button by the chosen bar. Click to use the healthstone. Grey: no healthstone or on cooldown.
+556	Ретейл	Retail
+557	Одноцветная	Solid color
+558	Полоса ретейла	Retail bar
+559	Полоса задания	Quest bar
+560	Кастбар	Cast bar
+561	Подсказка	Tooltip
+562	Без фона	No background
+563	Тёмный	Dark
+564	Подложка ретейла	Retail backing
+565	Вид рамки вокруг полосы. «Одноцветная» — простая линия: цвет, толщина и фон настраиваются ниже.	The look of the border around the bar. “Solid color” is a plain line: its color, thickness and background are set below.
+566	Рамка	Border
+567	Цвет рамки	Border color
+568	Толщина рамки	Border thickness
+569	Фон	Background
+570	работает только для разбойника — на этом персонаже выключен.	works for rogues only — it is off on this character.
+571	Только для разбойника — на этом персонаже аддон не работает.	Rogues only — the addon does not work on this character.

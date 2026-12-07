@@ -1,0 +1,12 @@
+== plain exit=0 diff=0 pcall-caught errors: 0
+== secret exit=0 diff=0 pcall-caught errors: 0
+== nousable exit=0 diff=0 pcall-caught errors: 0
+== nodesc exit=0 diff=0 pcall-caught errors: 0
+== comboplain exit=0 diff=0 pcall-caught errors: 0
+== notemplates exit=0 diff=0 pcall-caught errors: 0
+== longnote exit=0 diff=0 pcall-caught errors: 0
+== english exit=0 diff=0 pcall-caught errors: 0
+== de exit=0 diff=0 pcall-caught errors: 0
+== es exit=0 diff=0 pcall-caught errors: 0
+== fr exit=0 diff=0 pcall-caught errors: 0
+== warrior exit=0 diff=0 

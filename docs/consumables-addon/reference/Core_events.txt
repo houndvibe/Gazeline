@@ -1,0 +1,41 @@
+-- Выдержка из Rock'nRogue 1.14.0 Core.lua: события, которые обновляют расходники.
+36-    ns.Options:Sync()
+37-    if HUD.ready then HUD:Refresh() end
+38-    ns.Stealth:Refresh()
+39:    ns.Consumables:Refresh()
+40-    ns.CombatHide:Refresh()
+--
+64-    HUD:ApplyLayout()
+65-    ns.Minimap:Init()
+66-    ns.Stealth:Init()
+67:    ns.Consumables:Init()
+68-    ns.CombatHide:Init()
+--
+106-    HUD:OnSpellsChanged()
+107-    HUD:RefreshSoon()
+108-    ns.Stealth:Refresh()
+109:    ns.Consumables:Refresh()
+110-    ns.CombatHide:Refresh() -- рамки интерфейса уже созданы
+--
+147-end
+148-
+149-function handlers.PLAYER_REGEN_DISABLED()
+150:    ns.Consumables:OnCombatStart() -- до включения запрета: сбросить защищённую кнопку
+151-    ns.CombatHide:OnCombatStart()  -- тоже до запрета: выключить мышь у кнопок спрятанных панелей
+--
+156-function handlers.PLAYER_REGEN_ENABLED()
+157-    HUD.inCombat = false
+158-    HUD:ApplyLayout()
+159:    ns.Consumables:Refresh()
+160-    ns.CombatHide:OnCombatEnd()
+--
+180--- Poised и подобные эффекты меняют цену удара через ауры.
+181-function handlers.UNIT_AURA()
+182-    HUD:UpdateCost()
+183:    ns.Consumables:OnAura()
+184-end
+185:function handlers.WEAPON_ENCHANT_CHANGED() ns.Consumables:OnEnchantChanged() end
+186:function handlers.UNIT_INVENTORY_CHANGED() ns.Consumables:OnEnchantChanged() end
+187-function handlers.BAG_UPDATE_DELAYED()
+188:    ns.Consumables:Refresh()
+189-    HUD:UpdateMarkers() -- 1.7.0: реагент Ослепления

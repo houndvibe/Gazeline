@@ -1,0 +1,238 @@
+SECRET+NOUSABLE | preset window on first run: pending=true shown=true rows=7 head=Добро пожаловать в Gazeline! (expect true true 7 Добро пожаловать в Gazeline!)
+SECRET+NOUSABLE | preset window skipped: pending=nil (expect nil)
+SECRET+NOUSABLE | first run default preset (2.10.0): Бой + индикации + сэйвы vanish=true potionHealth=40 nameOffset=11 (expect Бой + индикации + сэйвы true 40 11)
+SECRET+NOUSABLE | key defaults: enabled=true key=CAPSLOCK kick=true evasion=true bars=true/true/true name=false (expect true CAPSLOCK true true bars=true/true/true name=false)
+SECRET+NOUSABLE | key shown after login (2.10.1): true (expect true)
+SECRET+NOUSABLE | target: shown=true seg found=true
+SECRET+NOUSABLE | c=0 evisHolder shown=true alpha=1
+SECRET+NOUSABLE | e=30 c=2 glow ss=true/0 evis=true/1 (ss must be alpha 0)
+SECRET+NOUSABLE | e=30 c=2 ss=0.50,0.13,0.13 evis=0.20,0.80,1.00 pts=h:oh:oh:oh:oh:o evisHolder shown=true alpha=1
+SECRET+NOUSABLE |    dmg (expect ~508): seg[w=0 max=1 val=0] number=none kill[nil..nil val=-]
+SECRET+NOUSABLE | e=40 c=4 ss=0.50,0.13,0.13 evis=0.20,0.80,1.00 evisHolder shown=true alpha=1 sounds=
+SECRET+NOUSABLE | e=30->40 c=5 (evis sound on) ss=0.50,0.13,0.13 evis=0.20,0.80,1.00 evisHolder shown=true alpha=1 sounds=
+SECRET+NOUSABLE |    dmg (expect ~1108): seg[w=0 max=1 val=0] number=none kill[nil..nil val=-]
+SECRET+NOUSABLE | e=50 c=5 glow ss=true/0 evis=true/1 (ss alpha 1)
+SECRET+NOUSABLE | e=50 c=5 ss=0.50,0.13,0.13 evis=0.20,0.80,1.00 sounds=
+SECRET+NOUSABLE | health=900 (kill expected) dmg: seg[w=0 max=1 val=0] number=none kill[nil..nil val=-]
+SECRET+NOUSABLE | evisMinCombo=3, c=3 ss=0.50,0.13,0.13 evis=0.20,0.80,1.00 evisHolder shown=true alpha=1
+SECRET+NOUSABLE | evisDamage off -> seg[w=0 max=1 val=0] number=none kill[nil..nil val=-] (expect number=none)
+SECRET+NOUSABLE | /gz off shown=false
+SECRET+NOUSABLE | /gz opened=nil shown=true
+SECRET+NOUSABLE | window: title=Gazeline shown=true tabs=5 selected=nil
+SECRET+NOUSABLE | preview animated: true
+SECRET+NOUSABLE | offset sliders=5 (expect 3); first -> energyOffset=7 (expect 7) old offset=nil comboY=nil
+SECRET+NOUSABLE | dropdown radios=20 pick #3 -> comboSoundId=8960 last sound=8960
+SECRET+NOUSABLE | bottom tabs=5: Общее,Приёмы,Сэйвы,nil side9=table: 0x16a7a (expect 5: Общее,Приёмы,Сэйвы,nil nil)
+SECRET+NOUSABLE | bottom saves click: lastTab=30 bottom selected=5 (expect 30 5)
+SECRET+NOUSABLE | side tabs: all on shown=15 first=5 gap=-6 | cap 4: shown=4 first=5 | wheel down first=15 | select Riposte shown=4 riposte=true checked=true | restored shown=5 (expect 15 = window fits 16, more icons -> arrows; first=5 gap=-6 | 4 first=5 | first=15 | 4 true true | defaults)
+SECRET+NOUSABLE | side tab 6 click: lastTab=6 bottom selected=0 (expect 6, 0 — 2.0.0: у страницы приёма нижняя вкладка не горит) checked=true ss checked=false icon=132292 tip=Потрошение point=BOTTOMLEFT
+SECRET+NOUSABLE | bottom Приёмы click: lastTab=4 side 6 checked=false
+SECRET+NOUSABLE | skill cards: n=30 heights=62,62,62 (taller than 62 when the note needs more lines)
+SECRET+NOUSABLE |   card3 text w=0 h=12 Потрошение
+SECRET+NOUSABLE |   card3 text w=0 h=12 Не изучен
+SECRET+NOUSABLE |   card3 text w=302 h=24 Засечка цены с н�
+SECRET+NOUSABLE | skill sections: Общие=true Бой=true Ликвидация=true Скрытность=true | open true/true | close Общие false/true saved=false | reopen true saved=nil | not learned labels=23 (expect Общие=true Бой=true Ликвидация=true Скрытность=true | true/false (last card sits in Скрытность, closed by default) | false/false saved=false | true saved=nil | mock knows few spells)
+SECRET+NOUSABLE | evis off: evisEnabled=false tab6 shown=false selected=4 evisHolder shown=true alpha=1 number=none
+SECRET+NOUSABLE | ss off: ssEnabled=false ssHolder shown=false
+SECRET+NOUSABLE | minimap: exists=true shown=true point=-56.6,-56.6
+SECRET+NOUSABLE | minimap drag (cursor straight up) -> angle=90.0
+SECRET+NOUSABLE | minimap right click: enabled true -> false
+SECRET+NOUSABLE | minimap left click: window true -> false
+SECRET+NOUSABLE | compartment click: window -> true
+SECRET+NOUSABLE | /gz minimap -> hidden=true button shown=false
+SECRET+NOUSABLE | window saved pos: CENTER,CENTER,12,34
+SECRET+NOUSABLE | after reset: ss=false energy=false castMove=false kickBtn=false minimapHide=true window kept=true evasion=false hud shown=true tab=1 tab6 shown=false (expect false false false false true true false; hud shown=true — пустая рамка, полосы скрыты)
+SECRET+NOUSABLE | align right -> pip point=BOTTOMRIGHT; ss style line -> width=6 atlas=UI-HUD-CoolDownManager-Bar-Pip; evis style -> width=6 atlas=UI-HUD-CoolDownManager-Bar-Pip
+SECRET+NOUSABLE | align left -> pip point=BOTTOMLEFT
+SECRET+NOUSABLE | comboOffset +20 -> pip y 91.666666666667 -> 125.0 (expect |diff|=20/scale)
+SECRET+NOUSABLE | preview scale: max settings=0.62 default=1.60
+SECRET+NOUSABLE | color pick -> ssGlowColor=bf4dff HUD ss layers: 1.00,0.20,0.20,a1.00 | 1.00,0.20,0.20,a0.50 | 1.00,0.20,0.20,a0.00
+SECRET+NOUSABLE | cancel -> bf4dff; bright 300 -> layers 1.00,0.20,0.20,a1.00 | 1.00,0.20,0.20,a0.50 | 1.00,0.20,0.20,a0.00
+SECRET+NOUSABLE | player hp: bar=true value=S color=0.90,0.10,0.10 text=secret-fmt shown=true
+SECRET+NOUSABLE |   number text=S
+SECRET+NOUSABLE |   none shown=false
+SECRET+NOUSABLE |   stack: health anchor y=26
+SECRET+NOUSABLE | layout arrows -> energy,name,combo,health,enemy,cast (expect energy,name,combo,health,enemy,cast) up-disabled-top=true
+SECRET+NOUSABLE |   hud anchors: energy BOTTOMRIGHT>TOPRIGHT y=39.0 | health BOTTOMRIGHT>TOPRIGHT y=3 | combo BOTTOMLEFT>TOPLEFT y=20.0
+SECRET+NOUSABLE |   drag energy to bottom -> name,combo,health,enemy,cast,energy (expect name,combo,health,enemy,cast,energy)
+SECRET+NOUSABLE |   health hidden -> checkbox=false name grey=0.5
+SECRET+NOUSABLE |   default button -> combo,health,energy,name,enemy,cast (expect combo,health,energy,name,enemy,cast)
+SECRET+NOUSABLE | combat-only energy: out of combat shown=false in combat shown=true hud shown=true
+SECRET+NOUSABLE | spoiler: energy height row hidden=true -> after click shown=true saved=true
+SECRET+NOUSABLE | energy text (number): secret-fmt shown=true
+SECRET+NOUSABLE |   percent: secret-fmt
+SECRET+NOUSABLE |   none shown=false
+SECRET+NOUSABLE | section: layout bar shown=true list hidden=true -> open shown=true
+SECRET+NOUSABLE | saves tab: preview bar shown=true
+SECRET+NOUSABLE | preview bar on tab 2 shown=true click -> previewOpen=false
+SECRET+NOUSABLE | pause: db=false energy text 80=false health 70%=false
+SECRET+NOUSABLE |   resume: db=false still 80=false
+SECRET+NOUSABLE | overlay out of combat (combat-only): ss=false evis=false combo=false
+SECRET+NOUSABLE |   in combat e=60 c=5: ss=true evis=true combo=true sounds=8960
+SECRET+NOUSABLE |   e=10 c=2: ss=true evis=true combo=true
+SECRET+NOUSABLE |   ss combat-only off, out of combat e=60: ss=true evis=false combo=false
+SECRET+NOUSABLE | native sound click (combo tab): comboOverlaySound=true comboSound true->false checkbox synced=true
+SECRET+NOUSABLE |   5 points with native sound: combo=true sounds= (expect file:568016 only once)
+SECRET+NOUSABLE | pinned evis out of combat: test rows=0 evis=true sounds=file:568016 (expect 0, true, file:568016)
+SECRET+NOUSABLE |   pin survives conditions: evis=true
+SECRET+NOUSABLE |   debug: overlay root true LOW x1.00 | ss on=false test=false tex=449492 shown=true vis=true a=1.00/1.00/1.00 size=table: 0x4cdaexnil | evis on=true test=true tex=449490 shown=true vis=true a=0.00/1.00/1.00 size=table: 0x4cdb9xnil | combo on=false test=false tex=449493 shown=true vis=true a=1.00/1.00/1.00 size=table: 0x4cdc4xnil | shank on=false test=false tex=450924 shown=true vis=true a=1.00/1.00/1.00 size=table: 0x4cdcfxnil | riposte on=false test=false tex=449494 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4cddaxnil | kick on=false test=false tex=627610 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4cde5xnil | gouge on=false test=false tex=450917 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4cdf0xnil | kidney on=false test=false tex=450919 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4cdfbxnil | rupture on=false test=false tex=450921 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ce06xnil | snd on=false test=false tex=450931 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ce11xnil | expose on=false test=false tex=450920 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ce1cxnil | backstab on=false test=false tex=1030393 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ce27xnil | garrote on=false test=false tex=450918 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ce32xnil | ambush on=false test=false tex=450923 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ce3dxnil | cheapshot on=false test=false tex=450922 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ce48xnil | sap on=false test=false tex=424570 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ce53xnil | blind on=false test=false tex=450917 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ce5exnil | bladeflurry on=false test=false tex=449487 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ce69xnil | adrenaline on=false test=false tex=962497 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ce74xnil | mutilate on=false test=false tex=458740 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ce7fxnil | coldblood on=false test=false tex=449489 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ce8axnil | hemorrhage on=false test=false tex=450921 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ce95xnil | ghostly on=false test=false tex=627609 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4cea0xnil | deathmark on=false test=false tex=656728 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ceabxnil | premeditation on=false test=false tex=603338 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ceb6xnil | preparation on=false test=false tex=592058 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4cec1xnil | evasion on=false test=false tex=450918 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ceccxnil | vanish on=false test=false tex=450922 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ced7xnil | sprint on=false test=false tex=450923 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4cee2xnil | potion on=false test=false tex=450933 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4ceedxnil | healthstone on=false test=false tex=450920 shown=false vis=false a=1.00/1.00/1.00 size=table: 0x4cef8xnil
+SECRET+NOUSABLE |   restyle: part tex=449492 size=102.4
+SECRET+NOUSABLE |   texture dropdown: radios=82 submenus=12 scroll=nil (expect 82, 12, nil)
+SECRET+NOUSABLE |   hover Внезапный рок: shown=evis,combo tex=450932 sounds= (expect combo, 450932, none)
+SECRET+NOUSABLE |   hover survives HUD updates: combo=true
+SECRET+NOUSABLE |   menu closed -> preview off: combo=false tex back=shadow_of_death
+SECRET+NOUSABLE |   enter+leave -> off: combo=false
+SECRET+NOUSABLE |   picked Тень смерти -> nightfall/hot_streak/shadow_of_death
+SECRET+NOUSABLE |   detach hides (pin stays): ss=false evis=true combo=false
+SECRET+NOUSABLE |   window closed -> pin off: evis=false (expect false)
+SECRET+NOUSABLE | evis overlay from 3 points, marker off: c=2 -> true, c=3 -> true, c=4 e=20 -> true (plain: false, true, false; secret: curves decide)
+SECRET+NOUSABLE |   'С какого числа комбо-поинтов' rows: 7 (expect 7: two on Eviscerate + Kidney, Rupture, Slice and Dice, Expose Armor, Death Mark)
+SECRET+NOUSABLE | shank e=90 -> true, e=60 -> true sounds= (expect false, true, 8960 unless secret)
+SECRET+NOUSABLE |   on cooldown: false
+SECRET+NOUSABLE |   cooldown over: true
+SECRET+NOUSABLE |   no off-hand weapon: false
+SECRET+NOUSABLE |   side7=Заточка side8=Riposte
+SECRET+NOUSABLE | riposte closed: overlay=false bar=1.00,1.00,0.00
+SECRET+NOUSABLE |   parry, e=60: overlay=false bar=1.00,1.00,0.00 sounds= (expect true, 1.00,0.50,0.00, 8960)
+SECRET+NOUSABLE |   e=5: overlay=false bar=1.00,1.00,0.00 (expect false, still orange)
+SECRET+NOUSABLE |   e=30 again: overlay=false sounds= (expect true, 8960)
+SECRET+NOUSABLE |   window closed: overlay=false bar=1.00,1.00,0.00 (expect false, 1.00,1.00,0.00)
+SECRET+NOUSABLE |   side8=Riposte side9=Пинок (1.6.0: 9 — нижняя вкладка, значка нет)
+SECRET+NOUSABLE | spec without Shank/Riposte: hud=true energy=nil shank=false riposte=false bar=1.00,1.00,0.00 sounds= (expect true, 60 unless secret, false, false, 1.00,1.00,0.00, no 8960 from shank/riposte)
+SECRET+NOUSABLE |   combat again: shank=true (expect true)
+SECRET+NOUSABLE | kick, no cast: overlay=false sounds= (expect false, none)
+SECRET+NOUSABLE |   cast starts, e=60: overlay=true sounds= (expect true, 8959)
+SECRET+NOUSABLE |   cast ends: overlay=false (expect false)
+SECRET+NOUSABLE |   channel: overlay=true sounds= (expect true, 8959)
+SECRET+NOUSABLE |   kick on cooldown: overlay=false (expect false)
+SECRET+NOUSABLE |   e=10: overlay=true (expect false)
+SECRET+NOUSABLE |   e=60 again: overlay=true sounds= (expect true, 8959)
+SECRET+NOUSABLE |   can't interrupt (plain flag): overlay=false (expect false)
+SECRET+NOUSABLE |   can't interrupt (hidden flag): overlay=true alpha-from-boolean regions=2 (expect >=1)
+SECRET+NOUSABLE |   kick off in settings: overlay=false side10=Парализующий удар(hidden) (expect false, hidden)
+SECRET+NOUSABLE |   side10=Парализующий удар(hidden)
+SECRET+NOUSABLE | gouge: always e=60 true/nil overlay=true tint=gouge | e=20 true/nil overlay=true | cast mode, no cast false/false overlay=false | uninterruptible cast true/nil sounds= | cast ends false/false | not learned false/false | side12=Рваная рана(hidden) (expect true/true overlay=true tint=gouge (secret: lit nil, curve) | true/false overlay=false | false/false overlay=false | true/true sounds=8960 | false/false | false/false | hidden)
+SECRET+NOUSABLE | finishers: c=0 k=nil/nil r=nil/nil | c=1 e=60 k=nil/nil r=nil/nil ovK=true | c=1 e=20 k=nil/nil r=nil/nil | c=4 k=nil/nil r=nil/nil | c=5 k=nil/nil r=nil/nil ovR=true | kidney from 3, c=2 nil/nil | not learned k=false/false r=false/false | side13=Мясорубка(hidden) side14=Ослабление доспеха(hidden) (expect plain: k=false r=false | k=true/true r=false ovK=true | k=true/false | k=true/true r=false | k=true/true r=true/true ovR=true | false | k=false r=false | hidden hidden; secret: curves decide)
+SECRET+NOUSABLE | snd/expose: c=0 s=nil/nil x=nil/nil | c=1 e=60 s=nil/nil x=nil/nil ovS=true | c=1 e=20 s=nil/nil x=nil/nil | c=4 s=nil/nil x=nil/nil | c=5 s=nil/nil x=nil/nil ovX=true | not learned s=false/false x=false/false | side15=Удар в спину(hidden) side16=Гаррота(hidden) (expect plain: s=false x=false | s=true/true x=false ovS=true | s=true/false | s=true/true x=false | s=true/true x=true/true ovX=true | s=false x=false | hidden hidden; secret: curves decide)
+SECRET+NOUSABLE | backstab: mace false/false | dagger e=100 true/nil ov=true | e=40 true/nil ov=true | empty hand false/false | not learned false/false | side17=Внезапный удар(hidden) (expect false/false | true/true ov=true (secret: lit nil, curve) | true/false ov=false | false/false | false/false | hidden)
+SECRET+NOUSABLE | blind reagent economy (2.11.0): no powder + talent true/nil | no talent true/false (expect true/true | true/false)
+SECRET+NOUSABLE | spec skills: no stealth garrote false/false sap false/false cheap(off) false/false blind true/nil | stealth garrote true/nil ov=true sap true/nil | e=40 garrote true/nil sap true/nil | ambush mace false/false dagger true/nil | sap target in combat false/false | garrote unchecked, no stealth true/nil | blind no powder true/false ov=false | powder true/nil ov=true | side18=Подлый трюк(hidden) side22=Выброс адреналина(hidden) (expect plain: false/false false/false false/false true/true | true/true ov=true true/true | true/false true/false | false/false true/true | false/false | true/true | true/false ov=false | true/true ov=true | hidden hidden)
+SECRET+NOUSABLE | combat skills: e=100 flurry true/nil adr true/true ov=true | e=10 flurry true/nil adr true/true | cooldown flurry true/false adr true/false ov=false | side23=Расправа(hidden) side24=Хладнокровие(hidden) (expect true/true true/true ov=true | true/false true/true | true/false true/false ov=false | hidden hidden)
+SECRET+NOUSABLE | assassination skills: dagger e=100 mut true/nil cb true/true | e=30 mut true/nil cb true/true | mace mut false/false | cooldown cb true/false | side25=Кровоизлияние(hidden) side26=Призрачный удар(hidden) (expect true/true true/true | true/false true/true | false/false | true/false | hidden hidden)
+SECRET+NOUSABLE | subtlety skills: e=100 cp=2 hemo true/nil ghost true/nil mark nil/nil ov=true premed false/false prep true/true | cp=3 mark nil/nil ov=true | e=30 hemo true/nil ghost true/nil mark nil/nil | stealth premed true/true | cooldown ghost true/false prep true/false | side27=Метка смерти(hidden) side31=Evasion(hidden) (expect plain: true/true true/true false/false ov=false false/false true/true | true/true ov=true | false/false false/false true/true | true/true | true/false true/false | hidden hidden; secret: curves decide)
+SECRET+NOUSABLE | plate measured: 205x12 (expect 205x12)
+SECRET+NOUSABLE | plate measure after target lost: 205 | target again 150 | restored 205 (expect 205 | 150 | 205)
+SECRET+NOUSABLE | plate behind camera: field 205 | api 205 | in front 160 | restored 205 (expect 205 | 205 | 160 | 205)
+SECRET+NOUSABLE | plate off screen: hidden 205 | off 205 | on 170 | restored 205 | log true (expect 205 | 205 | 170 | 205 | true)
+SECRET+NOUSABLE | plate without UnitFrame: bare 205 | jitter 205 | back 205 (expect 205 | 205 | 205)
+SECRET+NOUSABLE | align right -> comboAlign=right comboX=0 (expect 0)
+SECRET+NOUSABLE | tabs visible=5 total width=301.0 cap=nil (window 560)
+SECRET+NOUSABLE | after reset plate kept: 205
+SECRET+NOUSABLE |   preview tab 1: energy,health,combo,dmg,ss,evis,shank,riposte,kick OK
+SECRET+NOUSABLE |   preview tab 2: energy,health,combo OK
+SECRET+NOUSABLE |   preview tab 3: energy,health,combo OK
+SECRET+NOUSABLE |   preview tab 4: energy,health,combo,dmg,ss,evis,shank,riposte,kick OK
+SECRET+NOUSABLE |   preview tab 5: energy,health,combo,ss OK
+SECRET+NOUSABLE |   preview tab 6: energy,health,combo,dmg,evis OK
+SECRET+NOUSABLE |   preview tab 9: energy,health,combo,kick OK
+SECRET+NOUSABLE |   riposte tab, marker per step: true,false,true,true,false,true (expect 2 of 3 true)
+SECRET+NOUSABLE |   kick tab, marker per step: false,true,false,false,true,false (expect 2 of 3 true)
+SECRET+NOUSABLE |   evis tab (min 4), marker/damage per step: true/true,true/true,true/true,true/true,true/true,true/true (expect all true/true)
+SECRET+NOUSABLE |   general tab, riposte per step: true,false,false,true,false,false (expect 1 of 3 true)
+SECRET+NOUSABLE |   overlay sections: 31/31 ss collapsible=true (expect N/N true)
+SECRET+NOUSABLE |   ss tab, section closed, per step: false,false,false,false,false,false (expect all false)
+SECRET+NOUSABLE |   ss section open, per step: true,true,true,true,true,true (expect all true)
+SECRET+NOUSABLE |   ss section collapsed: false (expect false)
+SECRET+NOUSABLE |   ss open: general tab false | back to ss true (expect false | true)
+SECRET+NOUSABLE |   riposte tab (its section closed) per step: false,false,false,false,false,false | ss meanwhile false (expect all false | false)
+SECRET+NOUSABLE |   combo section open, per step: true,true,true,true (expect all true)
+SECRET+NOUSABLE |   ss open but «Показывать оверлей» off: false,false,false,false,false,false (expect all false)
+SECRET+NOUSABLE |   window closed: before true after false (expect true after false)
+SECRET+NOUSABLE | plate moved: cast=TOPLEFT/other/-4.0 (expect TOPLEFT/other/-4) hc=BOTTOMLEFT/other/2 (expect BOTTOMLEFT/other/2 — подставка) name=BOTTOM/other/1.0+none justify=CENTER (expect BOTTOM/other/1+none, CENTER)
+SECRET+NOUSABLE | plate measured: cast=28 name=11 (expect 28, 11)
+SECRET+NOUSABLE | proxy sits where cast was: BOTTOMRIGHT/true/-12 h=28 (expect BOTTOMRIGHT/true/-12 h=28)
+SECRET+NOUSABLE | after game re-anchor: cast=TOPLEFT/other/-4.0 hc=BOTTOMLEFT/other/2 name=BOTTOM/other/1.0 calls=1 (expect moved again)
+SECRET+NOUSABLE | name align left -> game name BOTTOMLEFT/other/1.0 to TOPLEFT points=1 justify=LEFT | preview BOTTOMLEFT to TOPLEFT justify=LEFT
+SECRET+NOUSABLE | name align right -> game name BOTTOMRIGHT/other/1.0 to TOPRIGHT points=1 justify=RIGHT | preview BOTTOMRIGHT to TOPRIGHT justify=RIGHT
+SECRET+NOUSABLE | name align center -> game name BOTTOM/other/1.0 to TOP points=1 justify=CENTER | preview BOTTOM to TOP justify=CENTER
+SECRET+NOUSABLE | name unticked: name=BOTTOMLEFT/hc/2 justify=CENTER (expect BOTTOMLEFT/hc/2, CENTER) cast still=TOPLEFT/other/-4.0
+SECRET+NOUSABLE | target changed: cast=BOTTOMLEFT/uf/0 (expect BOTTOMLEFT/uf/0) hc=BOTTOMLEFT/cast/2 (expect BOTTOMLEFT/cast/2)
+SECRET+NOUSABLE | cast unticked: cast=BOTTOMLEFT/uf/0 hc=BOTTOMLEFT/cast/2 (expect game places)
+SECRET+NOUSABLE |   debug: plate: moveCast=true moveName=false castOffset=2 nameOffset=2 castH=28 nameH=11 layout=combo,health,energy,name,enemy,cast 
+SECRET+NOUSABLE |   debug:  stack: above:energy@2 above:health@13 above:combo@22 below:cast@2 
+SECRET+NOUSABLE |   debug:  trace: cast=placed y=2 below name=not in stack places=60 hooks=1 blocked=false err=nil 
+SECRET+NOUSABLE |   debug:  target plate=true uf=true movedUf=true hudShown=true hudParentIsPlate=true hooked=true UpdateAnchors=function 
+SECRET+NOUSABLE |   debug:  cast: pts=1 size=181 x 28 scale=1 shown=true 
+SECRET+NOUSABLE |   debug:  hc: pts=2 size=205 x 0 scale=1 shown=true 
+SECRET+NOUSABLE |   debug:  name: pts=2 size=0 x 0 scale=1 shown=true 
+SECRET+NOUSABLE |   debug:  name text: align=center justify=CENTER stringW=table: 0x7fabb 
+SECRET+NOUSABLE |   debug:  preview name: justify=table: 0x7fac1 w=0 stringW=table: 0x7fac6 
+SECRET+NOUSABLE |   debug:  HUD: pts=table: 0x7facd size=0 x 0 scale=1 shown=true 
+SECRET+NOUSABLE |   debug:  uf children: CastBarsContainer,HealthBarsContainer 
+SECRET+NOUSABLE |   debug:  measures: ? cast 0->28 scale plate=1.000 uf=- hc=1.000 hud=1.000 ; ? name 0->11 scale plate=1.000 uf=- hc=1.000 hud=1.000 ; ? bar 205x12->150x12 scale plate=1.000 uf=- hc=1.000 hud=1.000 ; ? bar 150x12->205x12 scale plate=1.000 uf=- hc=1.000 hud=1.000 ; ? bar 205x12->160x12 scale plate=1.000 uf=- hc=1.000 hud=1.000 ; ? bar 160x12->205x12 scale plate=1.000 uf=- hc=1.000 hud=1.000 ; ? bar 205x12->170x12 scale plate=1.000 uf=- hc=1.000 hud=1.000 ; ? bar 170x12->205x12 scale plate=1.000 uf=- hc=1.000 hud=1.000 ; ? cast 0->28 scale plate=1.000 uf=- hc=1.000 hud=1.000 ; ? name 0->11 scale plate=1.000 uf=- hc=1.000 hud=1.000
+SECRET+NOUSABLE | profile ask: shown=true text='' focus=true okEnabled=false label=Название профиля: buttons=OK/Отмена max=32 (expect true '' true false Название профиля: OK/Cancel-ish 32)
+SECRET+NOUSABLE | profile save: okEnabled=true closed=true saved=true h=17 lang=nil rows=1 line=Тест del=true h=32 (expect true true true 17 nil 1 Тест true 32)
+SECRET+NOUSABLE | profile overwrite (Enter): count=1 h=20 closed=true confirm=true (expect 1 20 true true)
+SECRET+NOUSABLE | profile empty name: okEnabled=false stillOpen=true count=1 hint=true (expect false true 1 true)
+SECRET+NOUSABLE | profile ask escape: closed=true count=1 (expect true 1)
+SECRET+NOUSABLE | profile list (own only): rows=1 line1=Тест del=true line2=nil h=32 (expect 1 Тест true nil/false 32)
+SECRET+NOUSABLE | profile load: own=20 lang=ru layout=true (expect 20 ru true)
+SECRET+NOUSABLE | profile delete: own=false rows=0 line1shown=false (expect false 0 false)
+SECRET+NOUSABLE | profile real stock not listed: rows=0 (expect 0)
+SECRET+NOUSABLE | safe: ok=false entries=1 count=2 msg=true (expect false 1 2 true)
+SECRET+NOUSABLE | icon feedback with secret alpha: ok=true  overAlpha=0 fadeDone=true (expect true 0 true)
+SECRET+NOUSABLE | pressed inset from stored size: -2,2 (expect -2,2)
+SECRET+NOUSABLE | plate blocked: flag=true castShown=false printed=1 retriesAfterBlock=0 debugBlocked=true logged=true (expect true false 1 0 true true)
+SECRET+NOUSABLE | kick buttons: no button (kickButtons=0 plates=0 kick=0 skills=0 health=0 mismatch=0 deferred=2 kickSpell=nil noname evasion=nil potion=0 on=false/false/false/false items=nil/nil) (secret: lockdown always on — expected)
+SECRET+NOUSABLE | preview show all: found=true general false kick/btn | ss off true -/- | ss on true kick/btn | bars true kick/btn | general again false (expect true general false kick/btn | ss off true -/- | ss on true kick/btn | bars true kick/btn | general again false)
+SECRET+NOUSABLE | preview buttons: general=111 bars=000 kick=100 ss=000 saves=011 potion=001 | kick CENTER/CENTER x=93 left shifted CENTER/CENTER x=10 y-diff=-5.0 | evasion CENTER/CENTER x=137 potion x=233 icon=Interface\Icons\INV_Potion_54 | kick off 011 (expect general=111 bars=000 kick=100 ss=000 saves=011 potion=001 | CENTER/CENTER x=0 (93 in secret: defaults) left CENTER/CENTER x=10 y-diff=-5 | CENTER/CENTER x=137 potion x=233 icon=100118 | 011)
+SECRET+NOUSABLE | preview skill buttons: general=1 ss=1 kick=0 | y energy=25.0 cast=-22.0 | lit only (paused, energy enough) 1 | goto ssBtn=Кнопка (expect general=1 ss=1 kick=0 | energy above cast | 1 | Кнопка)
+SECRET+NOUSABLE | disable skill button: count=30/30 on ss page=true | before tab=5 after ss=false tab=4 kick still true (expect count=N/N on ss page=true | before tab=5 after ss=false tab=4 kick still true)
+SECRET+NOUSABLE | preview show buttons: found=true anchor=LEFT | ss off 10000 | ss on true 11110 | kick tab true 11110 | general false 11110 | bars false 00000 | combo false | skills true 11110 | saves true 11110 (expect found=true anchor=LEFT | ss off 10000 | ss on true 11110 | kick tab true 11110 | general false 11110 | bars false 00000 | combo false | skills true 11110 | saves true 11110; gouge disabled stays 0)
+SECRET+NOUSABLE | settings control x: 226:666 (expect only 226)
+SECRET+NOUSABLE | settings notes measured: 3 wrong height=0 (expect >=3, 0)
+SECRET+NOUSABLE | preview tips: energy=Полоса энергии | ss over energy=Засечка Коварного удара | cast=Кастбар врага | empty=none | outside box=none
+SECRET+NOUSABLE | preview tip anchor: ANCHOR_CURSOR_RIGHT
+SECRET+NOUSABLE | preview click: cast tab=2 open=true | drag tab=1 | empty tab=1 | missing sections: none (expect tab=2 open=true | tab=1 | tab=1 | none)
+SECRET+NOUSABLE | ss line color: green lines before=0 hud=1 (expect 1) hud+preview=2 (expect 2)
+SECRET+NOUSABLE | ss line color restored: green lines=0 (expect 0)
+SECRET+NOUSABLE | preview geometry [default, plate by list]: ok
+SECRET+NOUSABLE | preview geometry [default, plate by game]: ok
+SECRET+NOUSABLE | preview geometry [all below, plate by list]: ok
+SECRET+NOUSABLE | preview geometry [all below, plate by game]: ok
+SECRET+NOUSABLE | preview geometry [bars below, combo above, plate by list]: ok
+SECRET+NOUSABLE | preview geometry [bars below, combo above, plate by game]: ok
+SECRET+NOUSABLE | preview geometry [name below, cast above, plate by list]: ok
+SECRET+NOUSABLE | preview geometry [name below, cast above, plate by game]: ok
+SECRET+NOUSABLE | preview geometry [plate parts outermost, plate by list]: ok
+SECRET+NOUSABLE | preview geometry [plate parts outermost, plate by game]: ok
+SECRET+NOUSABLE | preview geometry problems: 0 (expect 0)
+SECRET+NOUSABLE | language at load=ru tab1=Общее
+SECRET+NOUSABLE | after English: language=en tabs=General,Combo Points,nil,Saves no subtitle=true chat=|cffb36bffGazeline:|r disabled.
+SECRET+NOUSABLE | back to Russian: tab1=Общее subtitle=nil
+SECRET+NOUSABLE | presets window: shown=true rows=7 first=Только комбо поинты last=С нуля width=470 head=Выберите готовый профиль (expect true 7 Только комбо поинты, С нуля, Выберите готовый профиль)
+SECRET+NOUSABLE |   preset 1 Только комбо поинты: energy=false health=false combo=true cast=false kick=false scale=1.14
+SECRET+NOUSABLE |   preset 2 Комбо поинты + энергия: energy=true health=false combo=true cast=false kick=false scale=1.14
+SECRET+NOUSABLE |   preset 3 Комбо + энергия + hp: energy=true health=true combo=true cast=true kick=false scale=0.72
+SECRET+NOUSABLE |   preset 4 Ликвидация + индикации + сэйвы: energy=true health=true combo=true cast=true kick=false scale=0.54
+SECRET+NOUSABLE |   preset 5 Бой + индикации + сэйвы: energy=true health=true combo=true cast=true kick=false scale=0.54
+SECRET+NOUSABLE |   preset 6 Скрытность + индикации + сэйвы: energy=true health=true combo=true cast=true kick=false scale=0.54
+SECRET+NOUSABLE |   preset 7 С нуля: energy=false health=false combo=false cast=false kick=false scale=1.14
+SECRET+NOUSABLE | presets scenes match their profiles: problems=0  (expect 0)
+SECRET+NOUSABLE | preset chosen (from button): asked=true energyH=8/8 showEnergy=false window=false options=true tab=1 msg=профиль «Только комбо поинты» загружен. (expect true same false false true 1 загружен)
+SECRET+NOUSABLE | key shown after preset chosen (2.10.1): true (expect true)
+SECRET+NOUSABLE | preset chosen on first run (blank): asked=false combo=false energy=false pending=nil msg=профиль «С нуля» загружен. (expect false false false nil «С нуля»)
+SECRET+NOUSABLE | /gz presets: window=true (expect true)
+SECRET+NOUSABLE | presets probe: new caught errors=0 (expect 0)
+SECRET+NOUSABLE | saves: 'Здоровье ниже' rows=5 'Рядом с полосой' rows=30 vanish tab false->true tip=Исчезновение at BOTTOMLEFT/window/BOTTOMRIGHT y=24 select=32/0 off -> lastTab 30 evasion ready=true->false (expect 4, skills+4, false->true, Исчезновение at BOTTOMLEFT/window/BOTTOMRIGHT y=24, 32/0, 30, true->false)
+SECRET+NOUSABLE | profile buttons: same row=true widths=220/220 short layout note=true (expect true 220/220 true)
+SECRET+NOUSABLE | enemy name: Капитан... | Разбойн... | Разбойник Скверноликий | fit w=205.0 wrap=false | off Разбойник Скверноликий w=0 | unticked Разбойник Скверноликий wrap=false | preview Очень дл... w=205 -> Очень длинное имя врага (expect Капитан... | Разбойн... | Разбойник Скверноликий | fit w=bar wrap=false | off full w=0 | unticked full wrap=nil(mock) | preview Очень дл... w=bar -> full)
+SECRET+NOUSABLE | bar frames: styles=24/24 textures after rounds 1/3=3631/3631 | retail base=true | mono base=false line=true w=2 c=1.0 bar layer=false | mono+retail bg base=true | old tick: style=mono bg=retail | frames above bar=0 (expect 24/24, equal counts | true | false true w=2 c=1.0 false | true | mono retail | 0)
+SECRET+NOUSABLE | name on hover: hidden=0 mouse=true click=false over=1 left=0 off=1 mouse=false unticked=1 preview=0->1 (expect 0 true false 1 0 1 false 1 preview 0->1)
+SECRET+NOUSABLE | bars on hover: hidden children=2 preview e/h/c=0/1/0 hovered hidden=0 off hidden=0 preview 1/1 (expect 2, 0/1/0, 0, 0, 1/1)
+SECRET+NOUSABLE | toggle key: Не назначена -> Нажмите клавишу… | after LCTRL key= | key=CTRL-F bound=nil text=txt:CTRL-F | hidden=1 preview=0 | pressed hidden=0 preview=1 | slash keyShown=false | in combat applied=false F5=nil after=nil | cleared binds=0 | prints=2 клавиша заработает после боя. (expect Не назначена -> Нажмите клавишу… | after LCTRL key= | key=CTRL-F bound=GazelineToggleButton text=txt:CTRL-F | hidden=1 preview=0 | pressed hidden=0 preview=1 | slash keyShown=false | in combat applied=false F5=nil after=GazelineToggleButton (secret: nil) | cleared binds=0 | prints=1 …Карта мира…)
+SECRET+NOUSABLE | buttons on key: hidden=false after key=true bound=nil | master row=true off: master=false F6=nil button=true (expect false true GazelineToggleButton | true off: false nil true; secret: bound nil)
+SECRET+NOUSABLE | page hint (2.12.0): closed Показать подсказку box=false bar@true | open Скрыть подсказку box=true bar@hint text=Здесь — основно� | tabs checked=9 without text=0  | en Hide tip | The basics: language, turning  | closed again Показать подсказку box=false bar@inset (expect Показать подсказку box=false bar@true | Скрыть подсказку box=true bar@hint text=Здесь — основное | без текста 0 | Hide tip | The basics | Показать подсказку box=false bar@inset)
+SECRET+NOUSABLE | firstrun (2.13.0): asked=true first run true same=true energyH=nil backupH=21 reload=1 | restore energyH=21 backup=nil reloads=2 | restore again: резервной копии нет — нечего возвращать. (expect true true same=true energyH=nil backupH=21 1 | energyH=21 backup=nil reloads=2 | резервной копии нет)
+SECRET+NOUSABLE | save items (2.15.0): auto potion nil x0 -> nil | healthstone nil empty -> nil empty | manual nil empty | new errors=0 (expect 929 x2 -> 118 | 5509 ready -> nil empty | 3928 empty | 0)
+SECRET+NOUSABLE | pcall-caught errors: 0 (missing-template probes: 0)

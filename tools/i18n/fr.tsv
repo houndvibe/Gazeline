@@ -1,0 +1,567 @@
+1	/gz — cette fenêtre,  /gz on / off — activer / désactiver,  /gz presets — profils prédéfinis
+2	0 correspond au milieu de la barre choisie. Modifiable uniquement hors combat.
+3	0 correspond au centre de la barre. Modifiable uniquement hors combat.
+4	Pour Coup de pied, « Toujours » signifie : tant que la cible incante. Gris : Coup de pied n'est pas prêt.
+5	« Tant que la cible incante » : une interruption de secours pendant la recharge de Coup de pied.
+6	Addon désactivé
+7	Frisson de la chasse 1
+8	Frisson de la chasse 2
+9	Frisson de la chasse 3
+10	Sans le bouton, ouvrez cette fenêtre avec /gz.
+11	Aucun texte
+12	Tigre blanc
+13	Berserk
+14	Grâce de la nature
+15	Combat
+16	Grande lueur
+17	Réveil
+18	Réveil 2
+19	Réveil 3
+20	Buffle
+21	Buffle 2
+22	Buffle 3
+23	Dans l'aperçu, survolez n'importe quel élément pour voir une astuce ; cliquez dessus pour ouvrir son réglage.
+24	Votre énergie. Les repères dessus sont les coûts des techniques.
+25	Votre vie
+26	Votre vie à côté de l'énergie. Sous 35 %, la barre devient rouge.
+27	Votre vie. Sous 35 %, la barre devient rouge.
+28	Grand croisé
+29	Restaurer les réglages et les profils depuis la sauvegarde ? Les réglages actuels seront remplacés. L'interface va se recharger.
+30	Style du repère
+31	Opacité
+32	Visible quelques secondes après une parade. S'allume quand la technique est prête et que l'énergie suffit.
+33	Visible à partir du nombre de points de combo choisi. Placé au coût de la technique. S'allume quand la technique est prête et que l'énergie suffit.
+34	Visible à partir du nombre de points de combo choisi. Placé au coût de la technique. S'allume quand l'énergie suffit.
+35	Visible à partir du nombre de points de combo choisi. Placé au coût de la technique. S'allume quand l'énergie suffit. L'addon ne vérifie pas si l'effet bénéfique est actif.
+36	Visible à partir du nombre de points de combo choisi. Placé au coût de la technique. S'allume quand l'énergie suffit. L'addon ne vérifie pas si l'effet néfaste est sur la cible.
+37	Visible à partir du nombre de points de combo choisi. Placé au coût de la technique. S'allume quand l'énergie suffit. L'addon ne vérifie pas si le saignement est déjà sur la cible.
+38	Visible avec une dague en main droite. Placé au coût de la technique. S'allume quand l'énergie suffit. L'addon ne vérifie pas si vous êtes derrière la cible.
+39	Visible avec une dague en main droite. Placé au coût de la frappe. S'allume quand l'énergie suffit.
+40	Visible avec une dague en main droite. Placé au coût de la frappe. S'allume quand l'énergie suffit. L'addon ne vérifie pas si vous êtes derrière la cible.
+41	Visible tant que la cible incante (sauf les sorts non interruptibles). S'allume quand Coup de pied est prêt et que l'énergie suffit.
+42	Visible tant que la cible est hors combat (ignoré si le jeu le cache). Placé au coût de la technique. S'allume quand l'énergie suffit. L'addon ne vérifie pas si la cible peut être assommée.
+43	Visible uniquement quand le pointeur survole les indicateurs au-dessus de la cible ou sa barre de vie. L'espace reste réservé.
+44	Activez-les avec la touche V.
+45	Activer l'addon
+46	Activé
+47	Hors combat, cet élément est masqué et les autres prennent sa place.
+48	Mort soudaine
+49	Malédiction soudaine
+50	Embuscade
+51	Guerrier
+52	Tous les éléments dans l'aperçu, sur n'importe quel onglet.
+53	Toujours
+54	Ebullition
+55	Champ de bataille prêt
+56	Choisissez un profil prédéfini
+57	Choisir un profil prédéfini…
+58	Poussée d'adrénaline
+59	Désactivé
+60	Alignement
+61	Hauteur de la barre
+62	Monter
+63	Garrot
+64	S'allume à partir de ce nombre de points de combo si l'énergie suffit.
+65	Allumé tant que vous pouvez frapper sans gaspiller d'énergie.
+66	Oui
+67	Encoche de la barre d'expérience
+68	Cœur démoniaque
+69	Cœur démoniaque (vertical)
+70	Main de lumière
+71	Un nom long est coupé au nombre de caractères choisi, avec des points de suspension à la fin.
+72	Bienvenue dans Gazeline !
+73	Druide
+74	Arc 1
+75	Arc 2
+76	Arc 3
+77	Arc 4
+78	Arc 5
+79	Arc 6
+80	Prêtre
+81	Charger
+82	Charger le profil « %s » ? Les réglages actuels seront remplacés.
+83	Quête terminée
+84	Sort ennemi
+85	Gel mental
+86	Lancer l'addon comme la première fois ? Vos réglages et profils seront sauvegardés ; récupérez-les avec /gz restore. L'interface va se recharger.
+87	Repère : Coup de pied
+88	Repère : Riposte
+89	Repère : Surin
+90	Repère : Embuscade
+91	Repère : Garrot
+92	Repère : Attaque pernicieuse
+93	Repère : Hémorragie
+94	Repère : Marque de mort
+95	Repère : Débiter
+96	Repère : Exposer l'armure
+97	Repère : Cécité
+98	Repère : Assommer
+99	Repère : Suriner
+100	Repère : Coup bas
+101	Repère : Éviscération
+102	Repère : Frappe fantomatique
+103	Repère : Estropier
+104	Repère : Rupture
+105	Repère : Attaque sournoise
+106	Repère : Aiguillon perfide
+107	Repère : Déluge de lames
+108	Repère visible
+109	Repère sur la barre d'énergie
+110	Repère du cadre
+111	Repère de coût sur la barre d'énergie. Visible en camouflage, s'allume quand l'énergie suffit.
+112	Repère de coût sur la barre d'énergie. Visible avec une dague en main droite, s'allume quand l'énergie suffit.
+113	Repère de coût sur la barre d'énergie. Lueur et son quand l'énergie suffit.
+114	Repère de coût à partir du nombre de points de combo choisi et dégâts prévus sur la barre de vie de l'ennemi.
+115	Repère de coût à partir du nombre de points de combo choisi. S'allume quand la technique est prête et que l'énergie suffit.
+116	Repère de coût à partir du nombre de points de combo choisi. S'allume quand l'énergie suffit.
+117	Repère de coût, toujours ou tant que la cible incante. S'allume quand la technique est prête et que l'énergie suffit.
+118	Repère de coût tant que la cible incante. S'allume quand Coup de pied est prêt.
+119	Repère de coût. Visible en camouflage avec une dague en main droite, s'allume quand l'énergie suffit.
+120	Repère de coût. Visible en camouflage tant que la cible est hors combat, s'allume quand l'énergie suffit.
+121	Repère de coût. S'allume quand la technique est prête et que l'énergie suffit.
+122	Repère de coût. S'allume quand la technique est prête, que l'énergie suffit et que vous avez de la Poudre aveuglante.
+123	Repère, couleur de barre, bouton et alerte uniquement en camouflage. Décoché, la technique est toujours affichée ; ses autres conditions s'appliquent toujours.
+124	Repère : frappez en dessous et l'énergie du coup ne sera pas perdue.
+125	Les repères de coût des techniques se règlent dans l'onglet « Techniques ».
+126	Son
+127	Le son d'alerte de sort de Retail. Remplace le signal sonore du repère.
+128	Son quand le repère s'allume
+129	Son quand la vie passe sous le seuil
+130	Signal sonore
+131	L'essentiel : la langue, l'activation de l'addon et la touche qui affiche et masque les indicateurs (Verr. Maj par défaut). « Disposition » est l'ordre des barres au-dessus de la cible : faites glisser les lignes ou déplacez-les avec les flèches. « Profils » sont des ensembles de réglages prédéfinis ou personnels : enregistrer, charger, supprimer.
+132	Vie sous
+133	Vie sous le seuil, une potion dans les sacs et pas en recharge.
+134	Vie sous le seuil, technique apprise et pas en recharge.
+135	Vie de la cible. Tout le reste se place au-dessus ou en dessous.
+136	Une potion de vos sacs. Alerte quand la vie est basse, tant que vous en avez une et qu'elle n'est pas en recharge.
+138	Serpent
+139	Augure de clarté
+140	Impact
+141	Le nom n'est visible que quand le pointeur survole les indicateurs au-dessus de la cible ou sa barre de vie. L'espace du nom reste réservé.
+142	Nom de l'ennemi
+143	Nom de la cible. Dessiné par le jeu ; l'addon peut le déplacer.
+144	Un nom plus large que les barres au-dessus de la cible est coupé à leur largeur, avec des points de suspension à la fin.
+145	L'indicateur n'apparaît qu'après l'avoir affiché avec la touche (Général → Principal) ou /gz toggle. Avec « Uniquement au survol », il apparaît aussi au survol.
+146	Frimas
+147	Étincelle
+148	Point de barre
+149	L'art de la guerre
+150	Disparition
+151	Quelle potion
+152	Quel son
+153	Image
+154	Une image autour du centre de l'écran, comme les alertes de Retail. Reste allumée tant que la condition est remplie.
+155	Images d'alertes de sort du jeu, par classe. Survolez un nom pour la voir à l'écran.
+156	Incantation de l'ennemi. Dessinée par le jeu ; l'addon peut la déplacer.
+157	Barre d'incantation de l'ennemi
+158	Touche d'affichage des indicateurs
+159	La touche affiche et masque les indicateurs et boutons cochés « Afficher par touche ». Sans cette case, ils s'affichent normalement.
+160	Clic : Riposte sur la cible. Gris tant que le repère n'est pas allumé.
+161	Clic : Surin sur la cible. Gris tant que le repère n'est pas allumé.
+162	Clic : Disparition. Affiché quand la vie est basse.
+163	Clic : Sprint. Affiché quand la vie est basse.
+164	Clic : Evasion. Affiché quand la vie est basse.
+165	Clic : Embuscade sur la cible. Gris tant que le repère n'est pas allumé.
+166	Clic : Poussée d'adrénaline. Gris tant que la technique n'est pas prête.
+167	Clic : Garrot sur la cible. Gris tant que le repère n'est pas allumé.
+168	Clic : Attaque pernicieuse sur la cible. Gris tant que le repère n'est pas allumé.
+169	Clic : Hémorragie sur la cible. Gris tant que le repère n'est pas allumé.
+170	Clic : Marque de mort sur la cible. Gris tant que le repère n'est pas allumé.
+171	Clic : Débiter. Gris tant que le repère n'est pas allumé.
+172	Clic : Exposer l'armure sur la cible. Gris tant que le repère n'est pas allumé.
+173	Clic : Cécité sur la cible. Gris tant que le repère n'est pas allumé.
+174	Clic : Assommer sur la cible. Gris tant que le repère n'est pas allumé.
+175	Clic : Suriner sur la cible. Gris tant que le repère n'est pas allumé.
+176	Clic : Préparation. Gris tant que la technique n'est pas prête.
+177	Clic : Coup bas sur la cible. Gris tant que le repère n'est pas allumé.
+178	Clic : Éviscération sur la cible. Gris tant que le repère n'est pas allumé.
+179	Clic : Frappe fantomatique sur la cible. Gris tant que le repère n'est pas allumé.
+180	Clic : Estropier sur la cible. Gris tant que le repère n'est pas allumé.
+181	Clic : Rupture sur la cible. Gris tant que le repère n'est pas allumé.
+182	Clic : Attaque sournoise sur la cible. Gris tant que le repère n'est pas allumé.
+183	Clic : Aiguillon perfide sur la cible. Gris tant que le repère n'est pas allumé.
+184	Clic : Préméditation sur la cible. Gris tant que la technique n'est pas prête.
+185	Clic : Sang froid. Gris tant que la technique n'est pas prête.
+186	Clic : Déluge de lames. Gris tant que le repère n'est pas allumé.
+187	Clic : boire la potion. Le nombre indique combien il en reste.
+188	Clic : ouvrir ce réglage.
+189	Griffes et crocs
+190	Bouton
+191	Bouton : Coup de pied
+192	Bouton : Riposte
+193	Bouton : Surin
+194	Bouton : Disparition
+195	Bouton : Sprint
+196	Bouton : Evasion
+197	Bouton : Embuscade
+198	Bouton : Poussée d'adrénaline
+199	Bouton : Garrot
+200	Bouton : Attaque pernicieuse
+201	Bouton : Hémorragie
+202	Bouton : Marque de mort
+203	Bouton : Débiter
+204	Bouton : Exposer l'armure
+205	Bouton : Cécité
+206	Bouton : Assommer
+207	Bouton : Suriner
+208	Bouton : Préparation
+209	Bouton : Coup bas
+210	Bouton : Éviscération
+211	Bouton : Frappe fantomatique
+212	Bouton : Estropier
+213	Bouton : Rupture
+214	Bouton : Attaque sournoise
+215	Bouton : Aiguillon perfide
+216	Bouton : Préméditation
+217	Bouton : Sang froid
+218	Bouton : Déluge de lames
+219	Le bouton est affiché tant que la technique est choisie et apprise. S'allume quand Poussée d'adrénaline est prête.
+220	Le bouton est affiché tant que la technique est choisie et apprise. S'allume quand Préparation est prête.
+221	Le bouton est affiché tant que la technique est choisie et apprise. S'allume quand Préméditation est prête.
+222	Le bouton est affiché tant que la technique est choisie et apprise. S'allume quand Sang froid est prêt.
+223	Le bouton n'apparaît qu'après avoir affiché les indicateurs avec la touche (Général → Principal) ou /gz toggle. Fonctionne aussi en combat.
+224	Bouton de potion
+225	Un bouton et une alerte en camouflage quand la technique est prête.
+226	Bouton et alerte uniquement en camouflage. Décoché : toujours.
+227	Un bouton et une alerte quand la technique est prête.
+228	Un bouton près de la barre choisie tant que la cible incante. Clic : Coup de pied sur la cible.
+229	Un bouton près de la barre choisie. Clic : Riposte sur la cible.
+230	Un bouton près de la barre choisie. Clic : Surin sur la cible.
+231	Un bouton près de la barre choisie. Clic : Embuscade sur la cible.
+232	Un bouton près de la barre choisie. Clic : Poussée d'adrénaline.
+233	Un bouton près de la barre choisie. Clic : Garrot sur la cible.
+234	Un bouton près de la barre choisie. Clic : Attaque pernicieuse sur la cible.
+235	Un bouton près de la barre choisie. Clic : Hémorragie sur la cible.
+236	Un bouton près de la barre choisie. Clic : Marque de mort sur la cible.
+237	Un bouton près de la barre choisie. Clic : Débiter.
+238	Un bouton près de la barre choisie. Clic : Exposer l'armure sur la cible.
+239	Un bouton près de la barre choisie. Clic : Cécité sur la cible.
+240	Un bouton près de la barre choisie. Clic : Assommer sur la cible.
+241	Un bouton près de la barre choisie. Clic : Suriner sur la cible.
+242	Un bouton près de la barre choisie. Clic : Préparation.
+243	Un bouton près de la barre choisie. Clic : Coup bas sur la cible.
+244	Un bouton près de la barre choisie. Clic : Éviscération sur la cible.
+245	Un bouton près de la barre choisie. Clic : Frappe fantomatique sur la cible.
+246	Un bouton près de la barre choisie. Clic : Estropier sur la cible.
+247	Un bouton près de la barre choisie. Clic : Rupture sur la cible.
+248	Un bouton près de la barre choisie. Clic : Attaque sournoise sur la cible.
+249	Un bouton près de la barre choisie. Clic : Aiguillon perfide sur la cible.
+250	Un bouton près de la barre choisie. Clic : Préméditation sur la cible.
+251	Un bouton près de la barre choisie. Clic : Sang froid.
+252	Un bouton près de la barre choisie. Clic : Déluge de lames.
+253	Bouton près de la barre choisie. Clic : boire la potion. Gris : pas de potion ou en recharge.
+254	Bouton près de la barre choisie. Clic : utiliser la technique. Gris : en recharge.
+255	Bouton de la minicarte
+256	Bouton, alerte et son uniquement quand la vie est plus basse. 100 % signifie toujours.
+257	Boutons de toutes les techniques activées et près de la barre de vie, toujours visibles : pratique pour les placer les uns par rapport aux autres.
+258	Attaque pernicieuse
+259	Quand l'afficher
+260	Carillon
+261	Points de combo
+262	Points de combo sur la cible. À cinq : lueur et son.
+263	Points de combo au-dessus de la cible : alignement, échelle, décalage et écart ; affichage uniquement en combat, au survol ou par touche. En dessous : l'alerte à 5 points de combo — lueur, éclair et son.
+264	Fin du compte à rebours
+265	Focalisation du feu
+266	Couronne 1
+267	Couronne 2
+268	Cadre rouge si cela tue
+269	Hémorragie
+270	Paume du tigre
+271	Clic gauche
+272	Doigts de givre
+273	Potion de soins
+274	Assassinat
+275	Chuchotement
+276	Piège prêt
+277	Éclipse lunaire
+278	Mage
+279	Maître tireur
+280	Échelle
+281	Machine à tuer
+282	Modifiable uniquement hors combat. Le bouton n'apparaît que sur votre cible. Son emplacement bloque les clics, même vide.
+283	Signal sur la carte
+284	Marque de mort
+285	Épée et bouclier
+286	Moine
+287	Débiter
+288	Prêt à tirer
+289	Appuyez sur une touche…
+290	Nom du profil :
+291	Configurer
+292	Réglages de la technique : le repère de coût sur la barre d'énergie et sa lueur, la couleur de la barre d'énergie quand la technique est utilisable, un bouton près de la barre choisie et une alerte de sort près du centre de l'écran. « Afficher tous les boutons » dans l'aperçu aide à placer les boutons des différentes techniques. « Désactiver » en bas arrête le suivi de la technique.
+293	Réglages du secours : seuil de vie, bouton (barre, taille, décalages, affichage par touche), son et alerte de sort. Le bouton est gris et inactif tant que le secours est en recharge ou inutilisable (pas de potion ou de composant).
+294	Les réglages sont dans une fenêtre à part : bouton de la minicarte ou /gz.
+295	Non apprise
+296	Non assignée
+297	Pas plus large que les barres
+298	Nécropole
+299	Non
+300	Aucune potion dans les sacs
+301	Descendre
+302	Dénoncer
+303	Contrecoup
+304	Contrecoup (vert)
+305	Général
+306	Génériques
+307	Chaleur continue
+308	Arme du Maelström
+309	Arme du Maelström 1
+310	Arme du Maelström 2
+311	Arme du Maelström 3
+312	Arme du Maelström 4
+313	Exposer l'armure
+314	Cécité
+315	Principal
+316	Pause
+317	Arrêter l'animation et afficher tous les éléments à la fois.
+318	Désactiver
+319	Ouvrir les réglages de Gazeline
+320	Annuler
+321	Cochez les techniques à suivre. Chacune reçoit une icône à droite de la fenêtre avec ses réglages : repère de coût sur la barre d'énergie, couleur de la barre, bouton et alerte de sort. Les techniques non apprises sont marquées « Non apprise ».
+322	Cochez les techniques. Chacune reçoit une icône à droite de la fenêtre avec ses réglages.
+323	Cochez les secours. Quand la vie est sous le seuil et que le secours est prêt : bouton, alerte et son. Chacun reçoit une icône avec ses réglages à droite de la fenêtre.
+324	Afficher par touche
+325	Écart
+326	Chasseur
+327	Un nom d'ennemi très long
+328	Assommer
+329	Étoiles filantes
+330	Paladin
+331	Suriner
+332	Afficher/masquer les indicateurs avec une touche
+333	Recolorer la barre d'énergie
+334	Faites glisser les lignes ou déplacez-les avec les flèches.
+335	Glisser
+336	Sur les côtés
+337	Sur les côtés, à l'extérieur
+338	Bord gauche
+339	Bord droit
+340	Par défaut
+341	Centre
+342	Préparation
+343	Coup bas
+344	Met en évidence la vie que retirera Éviscération. Estimation : sans armure ni critiques.
+345	Tant que le repère est visible
+346	Tant que le repère est allumé
+347	Tant que le repère est allumé.
+348	Tant que la cible incante
+349	Afficher tous les indicateurs
+350	Afficher tous les boutons
+351	Afficher l'astuce
+352	Afficher
+353	Afficher votre vie
+354	Afficher le repère
+355	Afficher le bouton
+356	Afficher les points de combo
+357	Afficher l'alerte
+358	Afficher les dégâts prévus
+359	Afficher la barre d'énergie
+360	Afficher uniquement en camouflage
+361	Position
+362	La barre de l'ennemi reste en place. Placez le reste au-dessus ou en dessous.
+363	Barre de vie de l'ennemi
+364	Barre d'énergie
+365	Barres
+366	Barres au-dessus de la cible : énergie, votre vie, barre d'incantation et nom de l'ennemi. Pour chacune, réglez la hauteur, le texte, la bordure et l'écart, et affichez-la uniquement en combat, au survol ou par touche. Les changements apparaissent aussitôt dans l'aperçu.
+367	Après une parade, tant que Riposte est prête — même avec peu d'énergie.
+368	Éviscération
+369	Apparaît tant que la cible incante. Clic : interrompre l'incantation.
+370	Clic droit
+371	Aperçu
+372	Avertissement de raid
+373	Invitation de groupe
+374	Frappe fantomatique
+375	Marée haute
+376	Vague de sang
+377	Vague de Lumière
+378	Vague de ténèbres
+379	Techniques
+380	Appel
+381	Heureux hasard
+382	Passer
+383	Écouter
+384	Ligne simple
+385	Profils
+386	Le profil « %s » existe déjà. Le remplacer ?
+387	Pourcentage
+388	Voleur
+389	Taille
+390	Taille du bouton
+391	La taille de la barre de l'ennemi est approximative — ciblez un ennemi.
+393	Un cadre autour de la barre de l'ennemi si Éviscération l'achèverait (estimation).
+394	Cœur de la fournaise
+395	Cœur de la fournaise (vert)
+396	Disposition
+397	Estropier
+398	Aube
+399	Écart avec le voisin du côté de la barre de l'ennemi. Sous zéro, les éléments se chevauchent.
+400	Rupture
+401	Encoche de la barre d'incantation
+402	Son d'alerte intégré
+403	Русский
+404	Chevalier de la mort
+405	Près de la barre
+406	À partir de points de combo
+407	Partir de zéro
+408	À partir de ce nombre de points, le repère est visible. La couleur de la barre et le bouton aussi.
+409	Réinitialiser tous les réglages
+410	Réinitialiser les réglages ? Tout sera désactivé. La langue et les profils sont conservés.
+411	Fulmination
+412	En haut
+413	Lueur
+414	Lueur et éclair
+415	Lueur tant que le repère est allumé
+416	Décalage gauche / droite
+417	Décalage depuis l'alignement choisi, en pixels.
+418	Décalage vertical
+419	Décalage horizontal
+420	Les décalages partent du milieu de cette barre. Sans barre à l'écran, pas de bouton.
+421	Gris : le repère est visible mais pas encore allumé.
+422	Gris : la technique n'est pas prête.
+423	Alerte à 5 points de combo
+424	Alerte de sort
+425	Combien de vie retirera Éviscération (estimation).
+426	Finesse
+427	Masquer l'astuce
+428	Gauche
+429	Mot de l'ombre : Insanité
+430	En bas
+431	Effacer
+432	Raccourcir à un nombre de caractères
+433	Éclipse solaire
+434	Message Battle.net
+435	Message de MJ
+436	Enregistrer le profil actuel
+437	Aucun profil enregistré pour l'instant.
+438	Droite
+439	Sprint
+440	Effet déclenché
+441	Placer selon la liste
+442	Placer selon la liste « Disposition »
+443	Placé à « énergie max moins le gain de Surin » (15 ou 25). Visible si vous connaissez la technique et avez une arme en main gauche. S'allume quand elle est prête et que le gain ne dépassera pas le maximum.
+444	Placé au coût de la technique. S'allume quand la technique est prête et que l'énergie suffit.
+445	Placé au coût de la technique. S'allume quand la technique est prête et que l'énergie suffit. La cible doit vous faire face — l'addon ne peut pas le vérifier.
+446	Placé au coût de la technique. S'allume quand la technique est prête, que l'énergie suffit et que vous avez de la Poudre aveuglante dans vos sacs (sinon le repère reste gris).
+447	Placé au coût de la technique. S'allume quand l'énergie suffit.
+448	Placé au coût de la technique. S'allume quand l'énergie suffit. L'addon ne vérifie pas si vous êtes derrière la cible.
+449	Placé au coût de la frappe (donné par le jeu, talents compris). S'allume quand l'énergie suffit.
+450	Crépuscule
+451	Secours
+453	Texte
+454	Ombre de la mort
+455	Tigre
+456	Tic du compte à rebours
+457	Épaisseur de la lueur
+458	Uniquement en combat
+459	Uniquement hors combat : en combat, le jeu cache votre vie aux addons. L'alerte et le bouton fonctionnent aussi en combat.
+460	Uniquement après une parade : repère, couleur de la barre d'énergie, son et alerte.
+461	Uniquement au survol
+462	Uniquement sur votre cible. Activé : selon la liste « Disposition ». Désactivé : là où le jeu le place.
+464	Sombre transformation
+465	Tigre sombre
+466	Fuir. Alerte quand la vie est basse, tant que la technique est prête.
+467	Supprimer
+468	Supprimer le profil « %s » ?
+469	Attaque sournoise
+470	Aiguillon perfide
+471	Frappe du voile noir
+472	Quitter le combat en camouflage. Alerte quand la vie est basse, tant que la technique est prête.
+473	Esquiver les attaques. Bouton, alerte et son quand la vie est basse, tant que la technique est prête.
+474	Ultimatum
+475	Préméditation
+476	Dégâts d'Éviscération
+477	Dégâts sur la barre de vie de l'ennemi
+478	Renforcement du diablotin
+479	Renforcement du diablotin (vert)
+480	Evasion
+481	Condition
+482	Ruse du bandit
+483	Rapidité du prédateur
+484	Rapidité du prédateur (vert)
+485	Sang froid
+486	Couleur du repère allumé. Deux fois plus sombre tant qu'il ne l'est pas.
+487	Couleur du repère
+488	Couleur de la barre
+489	Couleur de la barre d'énergie au déclenchement
+490	Couleur de la lueur
+491	La cible a commencé une incantation, Coup de pied est prêt et l'énergie suffit.
+492	Coût de Coup de pied. Affiché tant que la cible incante.
+493	Coût de Riposte. Affiché quelques secondes après une parade.
+494	Coût d'Embuscade. Visible en camouflage avec une dague en main droite, s'allume quand l'énergie suffit.
+495	Coût de Garrot. Visible en camouflage, s'allume quand l'énergie suffit.
+496	Coût d'Attaque pernicieuse. S'allume quand l'énergie suffit.
+497	Coût d'Hémorragie. S'allume quand l'énergie suffit.
+498	Coût de Marque de mort. Visible à partir du nombre de points de combo choisi, s'allume quand la technique est prête et que l'énergie suffit.
+499	Coût de Débiter. Visible à partir du nombre de points de combo choisi, s'allume quand l'énergie suffit.
+500	Coût d'Exposer l'armure. Visible à partir du nombre de points de combo choisi, s'allume quand l'énergie suffit.
+501	Coût de Cécité. S'allume quand la technique est prête, que l'énergie suffit et que vous avez de la Poudre aveuglante.
+502	Coût d'Assommer. Visible en camouflage tant que la cible est hors combat, s'allume quand l'énergie suffit.
+503	Coût de Suriner. S'allume quand la technique est prête et que l'énergie suffit.
+504	Coût de Coup bas. Visible en camouflage, s'allume quand l'énergie suffit.
+505	Coût d'Éviscération. Visible à partir du nombre de points de combo choisi, s'allume quand l'énergie suffit.
+506	Coût de Frappe fantomatique. S'allume quand la technique est prête et que l'énergie suffit.
+507	Coût d'Estropier. Visible avec une dague en main droite, s'allume quand l'énergie suffit.
+508	Coût de Rupture. Visible à partir du nombre de points de combo choisi, s'allume quand l'énergie suffit.
+509	Coût d'Attaque sournoise. Visible avec une dague en main droite, s'allume quand l'énergie suffit.
+510	Coût d'Aiguillon perfide. Visible à partir du nombre de points de combo choisi, s'allume quand la technique est prête et que l'énergie suffit.
+511	Coût de Déluge de lames. S'allume quand la technique est prête et que l'énergie suffit.
+512	Projectiles des arcanes
+513	Projectiles des arcanes 1
+514	Projectiles des arcanes 2
+515	Projectiles des arcanes 3
+516	Démoniste
+517	Nombre
+518	Caractères
+519	Chaman
+520	Déluge de lames
+521	Chuchotement de boss
+522	Cliquez pour assigner (Maj, Ctrl, Alt possibles), Échap pour annuler. La commande /gz toggle fait de même.
+523	Emote de boss
+524	Butin épique
+525	Écho des éléments
+526	Langue / Language
+527	Intensité de la lueur
+528	Coup déchaîné
+529	Fureur de Hurlorage
+530	saisissez un nom de profil.
+531	activer / désactiver
+532	activé.
+533	désactivé.
+534	le jeu ne laisse pas l'addon déplacer la barre d'incantation et le nom de l'ennemi — le jeu les place jusqu'au rechargement.
+535	la touche %s était assignée à « %s » ; tant que l'addon l'utilise, cette action ne fonctionne pas avec elle.
+536	la touche fonctionnera après le combat.
+537	bouton de la minicarte affiché.
+538	bouton de la minicarte masqué.
+539	fenêtre des réglages
+540	erreurs dans le journal : %d (dernière : %s)
+541	les barres de vie des ennemis sont désactivées, l'addon n'a rien à quoi s'attacher. 
+542	profil « %s » chargé.
+543	profil « %s » enregistré.
+544	ne fonctionne que pour les voleurs.
+545	aucune sauvegarde à restaurer.
+546	déplacer le bouton
+547	Pierre de soins
+548	Une Pierre de soins de vos sacs (un démoniste la crée). Alerte quand la vie est basse, tant que vous en avez une et qu'elle n'est pas en recharge.
+549	Les secours sont des techniques, une potion et une Pierre de soins pour quand la vie est basse. Cochez ceux que vous voulez : quand votre vie passe sous le seuil, un bouton près de la barre choisie, une alerte de sort et un son apparaissent. Les réglages de chaque secours sont sur son icône à droite de la fenêtre.
+550	Bouton : Pierre de soins
+551	Clic : utiliser la Pierre de soins. Le nombre indique combien il en reste.
+552	La meilleure des sacs
+553	Vie sous le seuil, une Pierre de soins dans les sacs et pas en recharge. La plus puissante est utilisée.
+554	« La meilleure des sacs » est la potion de soins la plus puissante de vos sacs adaptée à votre niveau. Le bouton indique combien il en reste.
+555	Bouton près de la barre choisie. Clic : utiliser la Pierre de soins. Gris : pas de Pierre de soins ou en recharge.
+556	Retail
+557	Couleur unie
+558	Barre de Retail
+559	Barre de quête
+560	Barre d'incantation
+561	Infobulle
+562	Sans fond
+563	Sombre
+564	Fond de Retail
+565	Apparence de la bordure autour de la barre. « Couleur unie » est une simple ligne : sa couleur, son épaisseur et son fond se règlent en dessous.
+566	Bordure
+567	Couleur de la bordure
+568	Épaisseur de la bordure
+569	Fond
+570	ne fonctionne que pour les voleurs — il est désactivé sur ce personnage.
+571	Voleurs uniquement — l'addon ne fonctionne pas sur ce personnage.

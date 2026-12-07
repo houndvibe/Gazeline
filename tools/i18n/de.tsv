@@ -1,0 +1,567 @@
+1	/gz — dieses Fenster,  /gz on / off — aktivieren / deaktivieren,  /gz presets — fertige Profile
+2	0 ist die Mitte der gewählten Leiste. Nur außerhalb des Kampfes änderbar.
+3	0 ist die Mitte der Leiste. Nur außerhalb des Kampfes änderbar.
+4	Bei Tritt bedeutet „Immer“: solange das Ziel zaubert. Grau: Tritt ist nicht bereit.
+5	„Solange das Ziel zaubert“: eine Ersatz-Unterbrechung, während Tritt abklingt.
+6	Addon deaktiviert
+7	Jagdfieber 1
+8	Jagdfieber 2
+9	Jagdfieber 3
+10	Ohne den Button öffnest du dieses Fenster mit /gz.
+11	Kein Text
+12	Weißer Tiger
+13	Berserker
+14	Anmut der Natur
+15	Kampf
+16	Großes Leuchten
+17	Wecker
+18	Wecker 2
+19	Wecker 3
+20	Ochse
+21	Ochse 2
+22	Ochse 3
+23	Fahre in der Vorschau mit der Maus über ein Element, um einen Tipp zu sehen; klicke darauf, um seine Einstellung zu öffnen.
+24	Deine Energie. Die Markierungen darauf sind Fähigkeitskosten.
+25	Deine Gesundheit
+26	Deine Gesundheit neben der Energie. Unter 35 % wird die Leiste rot.
+27	Deine Gesundheit. Unter 35 % wird die Leiste rot.
+28	Oberster Kreuzzügler
+29	Einstellungen und Profile aus der Sicherung wiederherstellen? Die aktuellen Einstellungen werden ersetzt. Das Interface wird neu geladen.
+30	Markierungsstil
+31	Deckkraft
+32	Einige Sekunden nach einer Parade sichtbar. Leuchtet, wenn die Fähigkeit bereit ist und die Energie reicht.
+33	Ab der gewählten Zahl an Combopunkten sichtbar. Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Fähigkeit bereit ist und die Energie reicht.
+34	Ab der gewählten Zahl an Combopunkten sichtbar. Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Energie reicht.
+35	Ab der gewählten Zahl an Combopunkten sichtbar. Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Energie reicht. Ob der Buff aktiv ist, prüft das Addon nicht.
+36	Ab der gewählten Zahl an Combopunkten sichtbar. Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Energie reicht. Ob der Debuff auf dem Ziel liegt, prüft das Addon nicht.
+37	Ab der gewählten Zahl an Combopunkten sichtbar. Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Energie reicht. Ob die Blutung schon auf dem Ziel liegt, prüft das Addon nicht.
+38	Mit einem Dolch in der Waffenhand sichtbar. Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Energie reicht. Ob du hinter dem Ziel stehst, prüft das Addon nicht.
+39	Mit einem Dolch in der Waffenhand sichtbar. Steht bei den Kosten des Angriffs. Leuchtet, wenn die Energie reicht.
+40	Mit einem Dolch in der Waffenhand sichtbar. Steht bei den Kosten des Angriffs. Leuchtet, wenn die Energie reicht. Ob du hinter dem Ziel stehst, prüft das Addon nicht.
+41	Sichtbar, solange das Ziel zaubert (außer bei nicht unterbrechbaren Zaubern). Leuchtet, wenn Tritt bereit ist und die Energie reicht.
+42	Sichtbar, solange das Ziel nicht im Kampf ist (wird ignoriert, wenn das Spiel es verbirgt). Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Energie reicht. Ob das Ziel für Kopfnuss geeignet ist, prüft das Addon nicht.
+43	Nur sichtbar, solange der Mauszeiger über den Anzeigen über dem Ziel oder über seiner Gesundheitsleiste ist. Der Platz bleibt frei.
+44	Aktiviere sie mit der Taste V.
+45	Addon aktivieren
+46	Aktiviert
+47	Außerhalb des Kampfes ist dieses Element verborgen, die anderen rücken an seine Stelle.
+48	Plötzlicher Tod
+49	Hereinbrechende Verdammnis
+50	Hinterhalt
+51	Krieger
+52	Alle Elemente in der Vorschau, auf jedem Reiter.
+53	Immer
+54	Siedeblut
+55	Schlachtfeld bereit
+56	Wähle ein fertiges Profil
+57	Fertiges Profil wählen…
+58	Adrenalinrausch
+59	Deaktiviert
+60	Ausrichtung
+61	Leistenhöhe
+62	Nach oben
+63	Erdrosseln
+64	Leuchtet ab dieser Zahl an Combopunkten, wenn die Energie reicht.
+65	Leuchtet, solange du ohne Energieverlust zuschlagen kannst.
+66	Ja
+67	Kerbe der Erfahrungsleiste
+68	Dämonischer Kern
+69	Dämonischer Kern (aufrecht)
+70	Hand des Lichts
+71	Ein langer Name wird auf die eingestellte Zeichenzahl gekürzt, am Ende steht ein Auslassungszeichen.
+72	Willkommen bei Gazeline!
+73	Druide
+74	Bogen 1
+75	Bogen 2
+76	Bogen 3
+77	Bogen 4
+78	Bogen 5
+79	Bogen 6
+80	Priester
+81	Laden
+82	Profil „%s“ laden? Die aktuellen Einstellungen werden ersetzt.
+83	Quest abgeschlossen
+84	Feindlicher Zauber
+85	Hirnfrost
+86	Das Addon wie beim ersten Mal starten? Deine Einstellungen und Profile werden gesichert; zurückholen mit /gz restore. Das Interface wird neu geladen.
+87	Markierung: Tritt
+88	Markierung: Riposte
+89	Markierung: Scharfe Klinge
+90	Markierung: Hinterhalt
+91	Markierung: Erdrosseln
+92	Markierung: Finsterer Stoß
+93	Markierung: Blutsturz
+94	Markierung: Todesmal
+95	Markierung: Zerhäckseln
+96	Markierung: Rüstung schwächen
+97	Markierung: Blenden
+98	Markierung: Kopfnuss
+99	Markierung: Solarplexus
+100	Markierung: Fieser Trick
+101	Markierung: Ausweiden
+102	Markierung: Geisterhafter Stoß
+103	Markierung: Verstümmeln
+104	Markierung: Blutung
+105	Markierung: Meucheln
+106	Markierung: Nierenhieb
+107	Markierung: Klingenwirbel
+108	Markierung sichtbar
+109	Markierung auf der Energieleiste
+110	Rahmen-Markierung
+111	Kostenmarkierung auf der Energieleiste. Sichtbar in Verstohlenheit, leuchtet, wenn die Energie reicht.
+112	Kostenmarkierung auf der Energieleiste. Sichtbar mit einem Dolch in der Waffenhand, leuchtet, wenn die Energie reicht.
+113	Kostenmarkierung auf der Energieleiste. Leuchten und Ton, wenn die Energie reicht.
+114	Kostenmarkierung ab der gewählten Zahl an Combopunkten und erwarteter Schaden auf der Gesundheitsleiste des Gegners.
+115	Kostenmarkierung ab der gewählten Zahl an Combopunkten. Leuchtet, wenn die Fähigkeit bereit ist und die Energie reicht.
+116	Kostenmarkierung ab der gewählten Zahl an Combopunkten. Leuchtet, wenn die Energie reicht.
+117	Kostenmarkierung – immer oder solange das Ziel zaubert. Leuchtet, wenn die Fähigkeit bereit ist und die Energie reicht.
+118	Kostenmarkierung, solange das Ziel zaubert. Leuchtet, wenn Tritt bereit ist.
+119	Kostenmarkierung. Sichtbar in Verstohlenheit mit einem Dolch in der Waffenhand, leuchtet, wenn die Energie reicht.
+120	Kostenmarkierung. Sichtbar in Verstohlenheit, solange das Ziel nicht im Kampf ist, leuchtet, wenn die Energie reicht.
+121	Kostenmarkierung. Leuchtet, wenn die Fähigkeit bereit ist und die Energie reicht.
+122	Kostenmarkierung. Leuchtet, wenn die Fähigkeit bereit ist, die Energie reicht und du Blendungspulver dabeihast.
+123	Markierung, Leistenfarbe, Button und Zauberwarnung nur in Verstohlenheit. Ohne Haken ist die Fähigkeit immer sichtbar; ihre übrigen Bedingungen gelten weiter.
+124	Markierung: Schlägst du unterhalb davon zu, geht keine Energie aus dem Treffer verloren.
+125	Kostenmarkierungen der Fähigkeiten stellst du im Reiter „Fähigkeiten“ ein.
+126	Ton
+127	Der Ton der Zauberwarnung aus Retail. Ersetzt den Signalton der Markierung.
+128	Ton, wenn die Markierung aufleuchtet
+129	Ton, wenn die Gesundheit unter die Schwelle fällt
+130	Signalton
+131	Das Wichtigste: Sprache, Addon an/aus und die Taste, die die Anzeigen zeigt und verbirgt (standardmäßig Feststelltaste). „Anordnung“ ist die Reihenfolge der Leisten über dem Ziel: Zeilen ziehen oder mit den Pfeilen verschieben. „Profile“ sind fertige und eigene Einstellungssätze: speichern, laden, löschen.
+132	Gesundheit unter
+133	Gesundheit unter der Schwelle, ein Trank in den Taschen und nicht in Abklingzeit.
+134	Gesundheit unter der Schwelle, Fähigkeit erlernt und nicht in Abklingzeit.
+135	Gesundheit des Ziels. Alles andere steht darüber oder darunter.
+136	Ein Trank aus deinen Taschen. Signal bei niedriger Gesundheit, solange du einen hast und er nicht abklingt.
+138	Schlange
+139	Omen der Klarsicht
+140	Einschlag
+141	Der Name ist nur sichtbar, solange der Mauszeiger über den Anzeigen über dem Ziel oder über seiner Gesundheitsleiste ist. Der Platz für den Namen bleibt frei.
+142	Name des Gegners
+143	Name des Ziels. Wird vom Spiel gezeichnet; das Addon kann ihn verschieben.
+144	Ein Name, der breiter als die Leisten über dem Ziel ist, wird auf ihre Breite gekürzt, am Ende steht ein Auslassungszeichen.
+145	Die Anzeige erscheint erst, wenn du sie mit der Taste (Allgemein → Grundlegendes) oder /gz toggle einblendest. Zusammen mit „Nur bei Mauskontakt“ erscheint sie auch bei Mauskontakt.
+146	Raureif
+147	Funke
+148	Leistenpunkt
+149	Die Kunst des Krieges
+150	Verschwinden
+151	Welcher Trank
+152	Welcher Ton
+153	Bild
+154	Ein Bild um die Bildschirmmitte, wie die Procs in Retail. Leuchtet, solange die Bedingung erfüllt ist.
+155	Bilder der Zauberwarnungen aus dem Spiel, nach Klassen. Fahre mit der Maus über einen Namen, um es auf dem Bildschirm zu sehen.
+156	Zauber des Gegners. Wird vom Spiel gezeichnet; das Addon kann ihn verschieben.
+157	Zauberleiste des Gegners
+158	Taste zum Einblenden der Anzeigen
+159	Die Taste zeigt und verbirgt Anzeigen und Buttons mit dem Haken „Per Tastendruck anzeigen“. Ohne diesen Haken sind sie wie gewohnt sichtbar.
+160	Klick: Riposte auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+161	Klick: Scharfe Klinge auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+162	Klick: Verschwinden. Bei niedriger Gesundheit sichtbar.
+163	Klick: Sprinten. Bei niedriger Gesundheit sichtbar.
+164	Klick: Entrinnen. Bei niedriger Gesundheit sichtbar.
+165	Klick: Hinterhalt auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+166	Klick: Adrenalinrausch. Grau, solange die Fähigkeit nicht bereit ist.
+167	Klick: Erdrosseln auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+168	Klick: Finsterer Stoß auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+169	Klick: Blutsturz auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+170	Klick: Todesmal auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+171	Klick: Zerhäckseln. Grau, solange die Markierung nicht leuchtet.
+172	Klick: Rüstung schwächen auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+173	Klick: Blenden auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+174	Klick: Kopfnuss auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+175	Klick: Solarplexus auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+176	Klick: Vorbereitung. Grau, solange die Fähigkeit nicht bereit ist.
+177	Klick: Fieser Trick auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+178	Klick: Ausweiden auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+179	Klick: Geisterhafter Stoß auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+180	Klick: Verstümmeln auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+181	Klick: Blutung auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+182	Klick: Meucheln auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+183	Klick: Nierenhieb auf das Ziel. Grau, solange die Markierung nicht leuchtet.
+184	Klick: Konzentration auf das Ziel. Grau, solange die Fähigkeit nicht bereit ist.
+185	Klick: Kaltblütigkeit. Grau, solange die Fähigkeit nicht bereit ist.
+186	Klick: Klingenwirbel. Grau, solange die Markierung nicht leuchtet.
+187	Klick: Trank trinken. Die Zahl zeigt, wie viele noch übrig sind.
+188	Klick: diese Einstellung öffnen.
+189	Mit Klauen und Zähnen
+190	Button
+191	Button: Tritt
+192	Button: Riposte
+193	Button: Scharfe Klinge
+194	Button: Verschwinden
+195	Button: Sprinten
+196	Button: Entrinnen
+197	Button: Hinterhalt
+198	Button: Adrenalinrausch
+199	Button: Erdrosseln
+200	Button: Finsterer Stoß
+201	Button: Blutsturz
+202	Button: Todesmal
+203	Button: Zerhäckseln
+204	Button: Rüstung schwächen
+205	Button: Blenden
+206	Button: Kopfnuss
+207	Button: Solarplexus
+208	Button: Vorbereitung
+209	Button: Fieser Trick
+210	Button: Ausweiden
+211	Button: Geisterhafter Stoß
+212	Button: Verstümmeln
+213	Button: Blutung
+214	Button: Meucheln
+215	Button: Nierenhieb
+216	Button: Konzentration
+217	Button: Kaltblütigkeit
+218	Button: Klingenwirbel
+219	Der Button ist sichtbar, solange die Fähigkeit gewählt und erlernt ist. Leuchtet, wenn Adrenalinrausch bereit ist.
+220	Der Button ist sichtbar, solange die Fähigkeit gewählt und erlernt ist. Leuchtet, wenn Vorbereitung bereit ist.
+221	Der Button ist sichtbar, solange die Fähigkeit gewählt und erlernt ist. Leuchtet, wenn Konzentration bereit ist.
+222	Der Button ist sichtbar, solange die Fähigkeit gewählt und erlernt ist. Leuchtet, wenn Kaltblütigkeit bereit ist.
+223	Der Button erscheint erst, wenn die Anzeigen mit der Taste (Allgemein → Grundlegendes) oder /gz toggle eingeblendet sind. Funktioniert auch im Kampf.
+224	Trank-Button
+225	Ein Button und eine Zauberwarnung in Verstohlenheit, wenn die Fähigkeit bereit ist.
+226	Button und Zauberwarnung nur in Verstohlenheit. Ohne Haken: immer.
+227	Ein Button und eine Zauberwarnung, wenn die Fähigkeit bereit ist.
+228	Ein Button an der gewählten Leiste, solange das Ziel zaubert. Klick: Tritt auf das Ziel.
+229	Ein Button an der gewählten Leiste. Klick: Riposte auf das Ziel.
+230	Ein Button an der gewählten Leiste. Klick: Scharfe Klinge auf das Ziel.
+231	Ein Button an der gewählten Leiste. Klick: Hinterhalt auf das Ziel.
+232	Ein Button an der gewählten Leiste. Klick: Adrenalinrausch.
+233	Ein Button an der gewählten Leiste. Klick: Erdrosseln auf das Ziel.
+234	Ein Button an der gewählten Leiste. Klick: Finsterer Stoß auf das Ziel.
+235	Ein Button an der gewählten Leiste. Klick: Blutsturz auf das Ziel.
+236	Ein Button an der gewählten Leiste. Klick: Todesmal auf das Ziel.
+237	Ein Button an der gewählten Leiste. Klick: Zerhäckseln.
+238	Ein Button an der gewählten Leiste. Klick: Rüstung schwächen auf das Ziel.
+239	Ein Button an der gewählten Leiste. Klick: Blenden auf das Ziel.
+240	Ein Button an der gewählten Leiste. Klick: Kopfnuss auf das Ziel.
+241	Ein Button an der gewählten Leiste. Klick: Solarplexus auf das Ziel.
+242	Ein Button an der gewählten Leiste. Klick: Vorbereitung.
+243	Ein Button an der gewählten Leiste. Klick: Fieser Trick auf das Ziel.
+244	Ein Button an der gewählten Leiste. Klick: Ausweiden auf das Ziel.
+245	Ein Button an der gewählten Leiste. Klick: Geisterhafter Stoß auf das Ziel.
+246	Ein Button an der gewählten Leiste. Klick: Verstümmeln auf das Ziel.
+247	Ein Button an der gewählten Leiste. Klick: Blutung auf das Ziel.
+248	Ein Button an der gewählten Leiste. Klick: Meucheln auf das Ziel.
+249	Ein Button an der gewählten Leiste. Klick: Nierenhieb auf das Ziel.
+250	Ein Button an der gewählten Leiste. Klick: Konzentration auf das Ziel.
+251	Ein Button an der gewählten Leiste. Klick: Kaltblütigkeit.
+252	Ein Button an der gewählten Leiste. Klick: Klingenwirbel.
+253	Button an der gewählten Leiste. Klick: Trank trinken. Grau: keine Tränke oder Abklingzeit.
+254	Button an der gewählten Leiste. Klick: Fähigkeit einsetzen. Grau: in Abklingzeit.
+255	Minikarten-Button
+256	Button, Zauberwarnung und Ton nur, wenn die Gesundheit niedriger ist. 100 % heißt: immer.
+257	Buttons aller aktivierten Fähigkeiten und an der Gesundheitsleiste, immer sichtbar – praktisch, um sie zueinander anzuordnen.
+258	Finsterer Stoß
+259	Wann sichtbar
+260	Glockenspiel
+261	Combopunkte
+262	Combopunkte auf dem Ziel. Bei fünf: Leuchten und Ton.
+263	Combopunkte über dem Ziel: Ausrichtung, Skalierung, Versatz und Abstand, nur im Kampf, bei Mauskontakt oder per Taste anzeigen. Darunter: das Signal bei 5 Combopunkten – Leuchten, Aufblitzen und Ton.
+264	Countdown beendet
+265	Fokussiertes Feuer
+266	Krone 1
+267	Krone 2
+268	Roter Rahmen, wenn es tötet
+269	Blutsturz
+270	Tigerklaue
+271	Linksklick
+272	Eisige Finger
+273	Heiltrank
+274	Meucheln
+275	Flüstern
+276	Falle bereit
+277	Mondfinsternis
+278	Magier
+279	Meister der Treffsicherheit
+280	Skalierung
+281	Tötungsmaschine
+282	Nur außerhalb des Kampfes änderbar. Der Button erscheint nur bei deinem Ziel. Sein Platz blockiert Klicks, auch wenn er leer ist.
+283	Kartenmarkierung
+284	Todesmal
+285	Schwert und Schild
+286	Mönch
+287	Zerhäckseln
+288	Sichern und Laden
+289	Taste drücken…
+290	Profilname:
+291	Einstellen
+292	Einstellungen der Fähigkeit: die Kostenmarkierung auf der Energieleiste und ihr Leuchten, die Farbe der Energieleiste, wenn die Fähigkeit einsetzbar ist, ein Button an der gewählten Leiste und eine Zauberwarnung nahe der Bildschirmmitte. „Alle Buttons zeigen“ in der Vorschau hilft, die Buttons verschiedener Fähigkeiten anzuordnen. „Deaktivieren“ unten beendet die Überwachung der Fähigkeit.
+293	Einstellungen der Notfallfähigkeit: Gesundheitsschwelle, Button (Leiste, Größe, Versatz, Anzeige per Taste), Ton und Zauberwarnung. Der Button ist grau und nicht klickbar, solange die Notfallfähigkeit abklingt oder nicht einsetzbar ist (keine Tränke oder kein Reagenz).
+294	Die Einstellungen sind in einem eigenen Fenster: Minikarten-Button oder /gz.
+295	Nicht erlernt
+296	Nicht belegt
+297	Nicht breiter als die Leisten
+298	Nekropole
+299	Nein
+300	Keine Tränke in den Taschen
+301	Nach unten
+302	Denunzierung
+303	Heimzahlen
+304	Heimzahlen (grün)
+305	Allgemein
+306	Allgemeine
+307	Kampfeshitze
+308	Waffe des Mahlstroms
+309	Waffe des Mahlstroms 1
+310	Waffe des Mahlstroms 2
+311	Waffe des Mahlstroms 3
+312	Waffe des Mahlstroms 4
+313	Rüstung schwächen
+314	Blenden
+315	Grundlegendes
+316	Anhalten
+317	Animation anhalten und alle Elemente gleichzeitig zeigen.
+318	Deaktivieren
+319	Gazeline-Einstellungen öffnen
+320	Abbrechen
+321	Hake die Fähigkeiten an, die überwacht werden sollen. Jede angehakte bekommt rechts vom Fenster ein Symbol mit ihren Einstellungen: Kostenmarkierung auf der Energieleiste, Leistenfarbe, Button und Zauberwarnung. Nicht erlernte Fähigkeiten sind mit „Nicht erlernt“ gekennzeichnet.
+322	Hake die Fähigkeiten an. Jede bekommt rechts vom Fenster ein Symbol mit ihren Einstellungen.
+323	Hake die Notfallfähigkeiten an. Ist die Gesundheit unter der Schwelle und die Fähigkeit bereit: Button, Zauberwarnung und Ton. Jede bekommt rechts vom Fenster ein Symbol mit ihren Einstellungen.
+324	Per Tastendruck anzeigen
+325	Abstand
+326	Jäger
+327	Ein sehr langer Gegnername
+328	Kopfnuss
+329	Sternschnuppen
+330	Paladin
+331	Solarplexus
+332	Anzeigen per Tastendruck ein- und ausblenden
+333	Energieleiste umfärben
+334	Zeilen ziehen oder mit den Pfeilen verschieben.
+335	Ziehen
+336	Seitlich
+337	Seitlich, außen
+338	Linker Rand
+339	Rechter Rand
+340	Standard
+341	Mitte
+342	Vorbereitung
+343	Fieser Trick
+344	Hebt die Gesundheit hervor, die Ausweiden abzieht. Schätzung: ohne Rüstung und kritische Treffer.
+345	Solange die Markierung sichtbar ist
+346	Solange die Markierung leuchtet
+347	Solange die Markierung leuchtet.
+348	Solange das Ziel zaubert
+349	Alle Anzeigen zeigen
+350	Alle Buttons zeigen
+351	Tipp anzeigen
+352	Anzeigen
+353	Deine Gesundheit anzeigen
+354	Markierung anzeigen
+355	Button anzeigen
+356	Combopunkte anzeigen
+357	Zauberwarnung anzeigen
+358	Erwarteten Schaden anzeigen
+359	Energieleiste anzeigen
+360	Nur in Verstohlenheit anzeigen
+361	Position
+362	Die Leiste des Gegners bleibt an ihrem Platz. Setze den Rest darüber oder darunter.
+363	Gesundheitsleiste des Gegners
+364	Energieleiste
+365	Leisten
+366	Leisten über dem Ziel: Energie, deine Gesundheit, Zauberleiste und Name des Gegners. Für jede kannst du Höhe, Text, Rahmen und Abstand einstellen und sie nur im Kampf, bei Mauskontakt oder per Taste anzeigen. Änderungen siehst du sofort in der Vorschau.
+367	Nach einer Parade, solange Riposte bereit ist – auch bei wenig Energie.
+368	Ausweiden
+369	Erscheint, solange das Ziel zaubert. Klick: Zauber unterbrechen.
+370	Rechtsklick
+371	Vorschau
+372	Schlachtzugswarnung
+373	Gruppeneinladung
+374	Geisterhafter Stoß
+375	Hochwasser
+376	Blutwoge
+377	Woge des Lichts
+378	Woge der Nacht
+379	Fähigkeiten
+380	Bereitschaftscheck
+381	Glücksfall
+382	Überspringen
+383	Abspielen
+384	Einfache Linie
+385	Profile
+386	Profil „%s“ gibt es schon. Ersetzen?
+387	Prozent
+388	Schurke
+389	Größe
+390	Buttongröße
+391	Die Größe der Gegnerleiste ist ungefähr – nimm einen Gegner ins Ziel.
+393	Ein Rahmen um die Gegnerleiste, wenn Ausweiden ihn erledigen würde (Schätzung).
+394	Geschmolzener Kern
+395	Geschmolzener Kern (grün)
+396	Anordnung
+397	Verstümmeln
+398	Tagesanbruch
+399	Abstand zum Nachbarn auf der Seite der Gegnerleiste. Unter null überlappen sich die Elemente.
+400	Blutung
+401	Kerbe der Zauberleiste
+402	Eingebauter Ton der Zauberwarnung
+403	Русский
+404	Todesritter
+405	Neben der Leiste
+406	Ab Combopunkten
+407	Von Grund auf
+408	Ab dieser Zahl an Punkten ist die Markierung sichtbar. Leistenfarbe und Button ebenso.
+409	Alle Einstellungen zurücksetzen
+410	Einstellungen zurücksetzen? Alles wird ausgeschaltet. Sprache und Profile bleiben.
+411	Entladung
+412	Oben
+413	Leuchten
+414	Leuchten und Aufblitzen
+415	Leuchten, solange die Markierung leuchtet
+416	Versatz links / rechts
+417	Versatz von der gewählten Ausrichtung, in Pixeln.
+418	Vertikaler Versatz
+419	Horizontaler Versatz
+420	Versatz gilt ab der Mitte dieser Leiste. Keine Leiste auf dem Bildschirm, kein Button.
+421	Grau: Die Markierung ist sichtbar, leuchtet aber noch nicht.
+422	Grau: Die Fähigkeit ist nicht bereit.
+423	Signal bei 5 Combopunkten
+424	Zauberwarnung
+425	Wie viel Gesundheit Ausweiden abzieht (Schätzung).
+426	Täuschung
+427	Tipp ausblenden
+428	Links
+429	Schattenwort: Wahnsinn
+430	Unten
+431	Leeren
+432	Auf Zeichenzahl kürzen
+433	Sonnenfinsternis
+434	Battle.net-Nachricht
+435	GM-Nachricht
+436	Aktuelles Profil speichern
+437	Noch keine gespeicherten Profile.
+438	Rechts
+439	Sprinten
+440	Effekt ausgelöst
+441	Nach der Liste platzieren
+442	Nach der Liste „Anordnung“ platzieren
+443	Steht bei „maximale Energie minus Energiegewinn von Scharfe Klinge“ (15 oder 25). Sichtbar, wenn die Fähigkeit erlernt ist und eine Waffe in der Schildhand liegt. Leuchtet, wenn sie bereit ist und der Gewinn nicht über das Maximum geht.
+444	Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Fähigkeit bereit ist und die Energie reicht.
+445	Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Fähigkeit bereit ist und die Energie reicht. Das Ziel muss dir zugewandt sein – das prüft das Addon nicht.
+446	Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Fähigkeit bereit ist, die Energie reicht und Blendungspulver in den Taschen ist (sonst bleibt die Markierung grau).
+447	Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Energie reicht.
+448	Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Energie reicht. Ob du hinter dem Ziel stehst, prüft das Addon nicht.
+449	Steht bei den Kosten des Angriffs (aus dem Spiel, inklusive Talenten). Leuchtet, wenn die Energie reicht.
+450	Einbruch der Nacht
+451	Notfall
+453	Text
+454	Schatten des Todes
+455	Tiger
+456	Countdown-Tick
+457	Leuchtbreite
+458	Nur im Kampf
+459	Nur außerhalb des Kampfes: Im Kampf verbirgt das Spiel deine Gesundheit vor Addons. Zauberwarnung und Button funktionieren auch im Kampf.
+460	Nur nach einer Parade: Markierung, Farbe der Energieleiste, Ton und Zauberwarnung.
+461	Nur bei Mauskontakt
+462	Nur beim Ziel. An: nach der Liste „Anordnung“. Aus: wo das Spiel ihn hinsetzt.
+464	Dunkle Transformation
+465	Dunkler Tiger
+466	Weglaufen. Signal bei niedriger Gesundheit, solange die Fähigkeit bereit ist.
+467	Löschen
+468	Profil „%s“ löschen?
+469	Meucheln
+470	Nierenhieb
+471	Blackout-Tritt
+472	Den Kampf in Verstohlenheit verlassen. Signal bei niedriger Gesundheit, solange die Fähigkeit bereit ist.
+473	Angriffen ausweichen. Button, Zauberwarnung und Ton bei niedriger Gesundheit, solange die Fähigkeit bereit ist.
+474	Ultimatum
+475	Konzentration
+476	Schaden von Ausweiden
+477	Schaden auf der Gesundheitsleiste des Gegners
+478	Wichtelstärkung
+479	Wichtelstärkung (grün)
+480	Entrinnen
+481	Bedingung
+482	Arglist des Banditen
+483	Schnelligkeit des Raubtiers
+484	Schnelligkeit des Raubtiers (grün)
+485	Kaltblütigkeit
+486	Farbe der leuchtenden Markierung. Solange sie nicht leuchtet, halb so hell.
+487	Markierungsfarbe
+488	Leistenfarbe
+489	Farbe der Energieleiste beim Auslösen
+490	Leuchtfarbe
+491	Das Ziel hat einen Zauber begonnen, Tritt ist bereit und die Energie reicht.
+492	Kosten von Tritt. Sichtbar, solange das Ziel zaubert.
+493	Kosten von Riposte. Einige Sekunden nach einer Parade sichtbar.
+494	Kosten von Hinterhalt. Sichtbar in Verstohlenheit mit einem Dolch in der Waffenhand, leuchtet, wenn die Energie reicht.
+495	Kosten von Erdrosseln. Sichtbar in Verstohlenheit, leuchtet, wenn die Energie reicht.
+496	Kosten von Finsterer Stoß. Leuchtet, wenn die Energie reicht.
+497	Kosten von Blutsturz. Leuchtet, wenn die Energie reicht.
+498	Kosten von Todesmal. Sichtbar ab der gewählten Zahl an Combopunkten, leuchtet, wenn die Fähigkeit bereit ist und die Energie reicht.
+499	Kosten von Zerhäckseln. Sichtbar ab der gewählten Zahl an Combopunkten, leuchtet, wenn die Energie reicht.
+500	Kosten von Rüstung schwächen. Sichtbar ab der gewählten Zahl an Combopunkten, leuchtet, wenn die Energie reicht.
+501	Kosten von Blenden. Leuchtet, wenn die Fähigkeit bereit ist, die Energie reicht und du Blendungspulver dabeihast.
+502	Kosten von Kopfnuss. Sichtbar in Verstohlenheit, solange das Ziel nicht im Kampf ist, leuchtet, wenn die Energie reicht.
+503	Kosten von Solarplexus. Leuchtet, wenn die Fähigkeit bereit ist und die Energie reicht.
+504	Kosten von Fieser Trick. Sichtbar in Verstohlenheit, leuchtet, wenn die Energie reicht.
+505	Kosten von Ausweiden. Sichtbar ab der gewählten Zahl an Combopunkten, leuchtet, wenn die Energie reicht.
+506	Kosten von Geisterhafter Stoß. Leuchtet, wenn die Fähigkeit bereit ist und die Energie reicht.
+507	Kosten von Verstümmeln. Sichtbar mit einem Dolch in der Waffenhand, leuchtet, wenn die Energie reicht.
+508	Kosten von Blutung. Sichtbar ab der gewählten Zahl an Combopunkten, leuchtet, wenn die Energie reicht.
+509	Kosten von Meucheln. Sichtbar mit einem Dolch in der Waffenhand, leuchtet, wenn die Energie reicht.
+510	Kosten von Nierenhieb. Sichtbar ab der gewählten Zahl an Combopunkten, leuchtet, wenn die Fähigkeit bereit ist und die Energie reicht.
+511	Kosten von Klingenwirbel. Leuchtet, wenn die Fähigkeit bereit ist und die Energie reicht.
+512	Arkane Geschosse
+513	Arkane Geschosse 1
+514	Arkane Geschosse 2
+515	Arkane Geschosse 3
+516	Hexenmeister
+517	Zahl
+518	Zeichenzahl
+519	Schamane
+520	Klingenwirbel
+521	Flüstern eines Bosses
+522	Klicken zum Belegen (Umschalt, Strg, Alt möglich), Esc zum Abbrechen. Dasselbe macht der Befehl /gz toggle.
+523	Emote eines Bosses
+524	Epische Beute
+525	Echo der Elemente
+526	Sprache / Language
+527	Leuchtstärke
+528	Wütender Schlag
+529	Furor von Sturmgrimm
+530	Gib einen Profilnamen ein.
+531	aktivieren / deaktivieren
+532	aktiviert.
+533	deaktiviert.
+534	Das Spiel lässt das Addon Zauberleiste und Name des Gegners nicht verschieben – bis zum Neuladen setzt sie das Spiel.
+535	Taste %s war mit „%s“ belegt; solange das Addon sie nutzt, funktioniert diese Aktion damit nicht.
+536	Die Taste funktioniert nach dem Kampf.
+537	Minikarten-Button eingeblendet.
+538	Minikarten-Button ausgeblendet.
+539	Einstellungsfenster
+540	Fehler im Protokoll: %d (letzter: %s)
+541	Die Namensplaketten der Gegner sind ausgeschaltet, das Addon kann sich an nichts anheften. 
+542	Profil „%s“ geladen.
+543	Profil „%s“ gespeichert.
+544	funktioniert nur für Schurken.
+545	Es gibt keine Sicherung zum Wiederherstellen.
+546	Button verschieben
+547	Gesundheitsstein
+548	Ein Gesundheitsstein aus deinen Taschen (ein Hexenmeister stellt ihn her). Signal bei niedriger Gesundheit, solange du einen hast und er nicht abklingt.
+549	Notfallfähigkeiten sind Fähigkeiten, ein Trank und ein Gesundheitsstein für niedrige Gesundheit. Hake die gewünschten an: Fällt deine Gesundheit unter die Schwelle, erscheinen ein Button an der gewählten Leiste, eine Zauberwarnung und ein Ton. Die Einstellungen jeder Notfallfähigkeit findest du an ihrem Symbol rechts vom Fenster.
+550	Button: Gesundheitsstein
+551	Klick: Gesundheitsstein benutzen. Die Zahl zeigt, wie viele noch übrig sind.
+552	Bester aus den Taschen
+553	Gesundheit unter der Schwelle, ein Gesundheitsstein in den Taschen und nicht in Abklingzeit. Der stärkste wird benutzt.
+554	„Bester aus den Taschen“ ist der stärkste Heiltrank in deinen Taschen, der zu deiner Stufe passt. Der Button zeigt, wie viele noch übrig sind.
+555	Button an der gewählten Leiste. Klick: Gesundheitsstein benutzen. Grau: kein Gesundheitsstein oder Abklingzeit.
+556	Retail
+557	Einfarbig
+558	Retail-Leiste
+559	Questleiste
+560	Zauberleiste
+561	Tooltip
+562	Kein Hintergrund
+563	Dunkel
+564	Retail-Hintergrund
+565	Aussehen des Rahmens um die Leiste. „Einfarbig“ ist eine schlichte Linie: Farbe, Stärke und Hintergrund stellst du darunter ein.
+566	Rahmen
+567	Rahmenfarbe
+568	Rahmenstärke
+569	Hintergrund
+570	funktioniert nur für Schurken – auf diesem Charakter ist es aus.
+571	Nur für Schurken – auf diesem Charakter funktioniert das Addon nicht.

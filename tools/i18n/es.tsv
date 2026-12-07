@@ -1,0 +1,567 @@
+1	/gz — esta ventana,  /gz on / off — activar / desactivar,  /gz presets — perfiles predefinidos
+2	0 es el centro de la barra elegida. Solo se cambia fuera de combate.
+3	0 es el centro de la barra. Solo se cambia fuera de combate.
+4	En Patada, «Siempre» significa mientras el objetivo lanza un hechizo. Gris: Patada no está lista.
+5	«Mientras el objetivo lanza»: una interrupción de reserva mientras Patada se reutiliza.
+6	Accesorio desactivado
+7	Emoción de la caza 1
+8	Emoción de la caza 2
+9	Emoción de la caza 3
+10	Sin el botón, abre esta ventana con /gz.
+11	Sin texto
+12	Tigre blanco
+13	Rabia
+14	Gracia de la naturaleza
+15	Combate
+16	Brillo grande
+17	Despertador
+18	Despertador 2
+19	Despertador 3
+20	Buey
+21	Buey 2
+22	Buey 3
+23	En la vista previa, pasa el ratón por cualquier parte para ver una pista; haz clic para abrir su ajuste.
+24	Tu energía. Las marcas sobre ella son costes de habilidades.
+25	Tu salud
+26	Tu salud junto a la energía. Por debajo del 35 % la barra se vuelve roja.
+27	Tu salud. Por debajo del 35 % la barra se vuelve roja.
+28	Gran cruzado
+29	¿Restaurar ajustes y perfiles desde la copia de seguridad? Los ajustes actuales se sustituirán. La interfaz se recargará.
+30	Estilo de marca
+31	Opacidad
+32	Visible unos segundos tras una parada. Se ilumina cuando la habilidad está lista y tienes energía suficiente.
+33	Visible desde el número de puntos de combo elegido. Se sitúa en el coste de la habilidad. Se ilumina cuando la habilidad está lista y tienes energía suficiente.
+34	Visible desde el número de puntos de combo elegido. Se sitúa en el coste de la habilidad. Se ilumina cuando tienes energía suficiente.
+35	Visible desde el número de puntos de combo elegido. Se sitúa en el coste de la habilidad. Se ilumina cuando tienes energía suficiente. El accesorio no comprueba si el beneficio está activo.
+36	Visible desde el número de puntos de combo elegido. Se sitúa en el coste de la habilidad. Se ilumina cuando tienes energía suficiente. El accesorio no comprueba si el perjuicio está en el objetivo.
+37	Visible desde el número de puntos de combo elegido. Se sitúa en el coste de la habilidad. Se ilumina cuando tienes energía suficiente. El accesorio no comprueba si el sangrado ya está en el objetivo.
+38	Visible con una daga en la mano principal. Se sitúa en el coste de la habilidad. Se ilumina cuando tienes energía suficiente. El accesorio no comprueba si estás detrás del objetivo.
+39	Visible con una daga en la mano principal. Se sitúa en el coste del golpe. Se ilumina cuando tienes energía suficiente.
+40	Visible con una daga en la mano principal. Se sitúa en el coste del golpe. Se ilumina cuando tienes energía suficiente. El accesorio no comprueba si estás detrás del objetivo.
+41	Visible mientras el objetivo lanza un hechizo (salvo los no interrumpibles). Se ilumina cuando Patada está lista y tienes energía suficiente.
+42	Visible mientras el objetivo está fuera de combate (se ignora si el juego lo oculta). Se sitúa en el coste de la habilidad. Se ilumina cuando tienes energía suficiente. El accesorio no comprueba si se puede usar Zapar en el objetivo.
+43	Solo se ve mientras el puntero está sobre los indicadores encima del objetivo o sobre su barra de salud. El espacio se mantiene.
+44	Actívalas con la tecla V.
+45	Activar accesorio
+46	Activado
+47	Fuera de combate este elemento se oculta y los demás ocupan su lugar.
+48	Muerte súbita
+49	Fatalidad súbita
+50	Emboscada
+51	Guerrero
+52	Todos los elementos en la vista previa, en cualquier pestaña.
+53	Siempre
+54	Hervor de sangre
+55	Campo de batalla listo
+56	Elige un perfil predefinido
+57	Elegir un perfil predefinido…
+58	Subidón de adrenalina
+59	Desactivado
+60	Alineación
+61	Altura de la barra
+62	Arriba
+63	Garrote
+64	Se ilumina desde este número de puntos de combo si tienes energía suficiente.
+65	Se ilumina mientras puedes golpear sin desperdiciar energía.
+66	Sí
+67	Muesca de la barra de experiencia
+68	Núcleo demoníaco
+69	Núcleo demoníaco (vertical)
+70	Mano de Luz
+71	Un nombre largo se corta al número de caracteres elegido, con puntos suspensivos al final.
+72	¡Bienvenido a Gazeline!
+73	Druida
+74	Arco 1
+75	Arco 2
+76	Arco 3
+77	Arco 4
+78	Arco 5
+79	Arco 6
+80	Sacerdote
+81	Cargar
+82	¿Cargar el perfil «%s»? Los ajustes actuales se sustituirán.
+83	Misión completada
+84	Hechizo enemigo
+85	Congelación cerebral
+86	¿Iniciar el accesorio como la primera vez? Tus ajustes y perfiles se guardarán en una copia de seguridad; recupéralos con /gz restore. La interfaz se recargará.
+87	Marca: Patada
+88	Marca: Estocada
+89	Marca: Apuñalar
+90	Marca: Emboscada
+91	Marca: Garrote
+92	Marca: Golpe siniestro
+93	Marca: Hemorragia
+94	Marca: Marca de muerte
+95	Marca: Hacer picadillo
+96	Marca: Exponer armadura
+97	Marca: Ceguera
+98	Marca: Zapar
+99	Marca: Incapacitación
+100	Marca: Golpe bajo
+101	Marca: Eviscerar
+102	Marca: Golpe fantasmal
+103	Marca: Mutilar
+104	Marca: Ruptura
+105	Marca: Puñalada
+106	Marca: Golpe a los riñones
+107	Marca: Ráfaga con espada
+108	Marca visible
+109	Marca en la barra de energía
+110	Marca del marco
+111	Marca de coste en la barra de energía. Visible en sigilo, se ilumina cuando tienes energía suficiente.
+112	Marca de coste en la barra de energía. Visible con una daga en la mano principal, se ilumina cuando tienes energía suficiente.
+113	Marca de coste en la barra de energía. Brillo y sonido cuando tienes energía suficiente.
+114	Marca de coste desde el número de puntos de combo elegido y daño esperado en la barra de salud del enemigo.
+115	Marca de coste desde el número de puntos de combo elegido. Se ilumina cuando la habilidad está lista y tienes energía suficiente.
+116	Marca de coste desde el número de puntos de combo elegido. Se ilumina cuando tienes energía suficiente.
+117	Marca de coste, siempre o mientras el objetivo lanza un hechizo. Se ilumina cuando la habilidad está lista y tienes energía suficiente.
+118	Marca de coste mientras el objetivo lanza un hechizo. Se ilumina cuando Patada está lista.
+119	Marca de coste. Visible en sigilo con una daga en la mano principal, se ilumina cuando tienes energía suficiente.
+120	Marca de coste. Visible en sigilo mientras el objetivo está fuera de combate, se ilumina cuando tienes energía suficiente.
+121	Marca de coste. Se ilumina cuando la habilidad está lista y tienes energía suficiente.
+122	Marca de coste. Se ilumina cuando la habilidad está lista, tienes energía suficiente y llevas Polvo cegador.
+123	Marca, color de barra, botón y alerta solo en sigilo. Sin marcar, la habilidad se muestra siempre; sus demás condiciones siguen aplicándose.
+124	Marca: golpea por debajo de ella y no se desperdiciará energía del golpe.
+125	Las marcas de coste de las habilidades se configuran en la pestaña «Habilidades».
+126	Sonido
+127	El sonido de alerta de hechizo de retail. Sustituye el aviso sonoro de la marca.
+128	Sonido cuando la marca se ilumina
+129	Sonido cuando la salud baja del umbral
+130	Aviso sonoro
+131	Lo básico: idioma, activar o desactivar el accesorio y la tecla que muestra y oculta los indicadores (Bloq Mayús por defecto). «Disposición» es el orden de las barras sobre el objetivo: arrastra las filas o muévelas con las flechas. «Perfiles» son conjuntos de ajustes predefinidos y propios: guardar, cargar, borrar.
+132	Salud por debajo de
+133	Salud por debajo del umbral, una poción en las bolsas y sin reutilización.
+134	Salud por debajo del umbral, habilidad aprendida y sin reutilización.
+135	Salud del objetivo. Todo lo demás va encima o debajo.
+136	Una poción de tus bolsas. Aviso con poca salud mientras tengas una y no esté en reutilización.
+138	Serpiente
+139	Augurio de claridad
+140	Impacto
+141	El nombre solo se ve mientras el puntero está sobre los indicadores encima del objetivo o sobre su barra de salud. El espacio del nombre se mantiene.
+142	Nombre del enemigo
+143	Nombre del objetivo. Lo dibuja el juego; el accesorio puede moverlo.
+144	Un nombre más ancho que las barras sobre el objetivo se corta a su anchura, con puntos suspensivos al final.
+145	El indicador solo aparece después de mostrarlo con la tecla (General → Principal) o /gz toggle. Junto con «Solo al pasar el ratón» también aparece al pasar el ratón.
+146	Helada blanca
+147	Chispa
+148	Punto de barra
+149	El arte de la guerra
+150	Esfumar
+151	Qué poción
+152	Qué sonido
+153	Imagen
+154	Una imagen alrededor del centro de la pantalla, como las alertas de retail. Permanece encendida mientras se cumple la condición.
+155	Imágenes de alertas de hechizo del juego, por clase. Pasa el ratón sobre un nombre para verla en pantalla.
+156	Lanzamiento del enemigo. Lo dibuja el juego; el accesorio puede moverlo.
+157	Barra de lanzamiento del enemigo
+158	Tecla para mostrar los indicadores
+159	La tecla muestra y oculta los indicadores y botones que tienen marcado «Mostrar al pulsar una tecla». Sin esa marca se muestran como siempre.
+160	Clic: Estocada al objetivo. Gris mientras la marca no se ilumina.
+161	Clic: Apuñalar al objetivo. Gris mientras la marca no se ilumina.
+162	Clic: Esfumar. Se muestra con poca salud.
+163	Clic: Correr. Se muestra con poca salud.
+164	Clic: Evasión. Se muestra con poca salud.
+165	Clic: Emboscada al objetivo. Gris mientras la marca no se ilumina.
+166	Clic: Subidón de adrenalina. Gris mientras la habilidad no está lista.
+167	Clic: Garrote al objetivo. Gris mientras la marca no se ilumina.
+168	Clic: Golpe siniestro al objetivo. Gris mientras la marca no se ilumina.
+169	Clic: Hemorragia al objetivo. Gris mientras la marca no se ilumina.
+170	Clic: Marca de muerte al objetivo. Gris mientras la marca no se ilumina.
+171	Clic: Hacer picadillo. Gris mientras la marca no se ilumina.
+172	Clic: Exponer armadura al objetivo. Gris mientras la marca no se ilumina.
+173	Clic: Ceguera al objetivo. Gris mientras la marca no se ilumina.
+174	Clic: Zapar al objetivo. Gris mientras la marca no se ilumina.
+175	Clic: Incapacitación al objetivo. Gris mientras la marca no se ilumina.
+176	Clic: Preparación. Gris mientras la habilidad no está lista.
+177	Clic: Golpe bajo al objetivo. Gris mientras la marca no se ilumina.
+178	Clic: Eviscerar al objetivo. Gris mientras la marca no se ilumina.
+179	Clic: Golpe fantasmal al objetivo. Gris mientras la marca no se ilumina.
+180	Clic: Mutilar al objetivo. Gris mientras la marca no se ilumina.
+181	Clic: Ruptura al objetivo. Gris mientras la marca no se ilumina.
+182	Clic: Puñalada al objetivo. Gris mientras la marca no se ilumina.
+183	Clic: Golpe a los riñones al objetivo. Gris mientras la marca no se ilumina.
+184	Clic: Premeditación al objetivo. Gris mientras la habilidad no está lista.
+185	Clic: Sangre fría. Gris mientras la habilidad no está lista.
+186	Clic: Ráfaga con espada. Gris mientras la marca no se ilumina.
+187	Clic: beber la poción. El número indica cuántas quedan.
+188	Clic: abrir este ajuste.
+189	Diente y zarpa
+190	Botón
+191	Botón: Patada
+192	Botón: Estocada
+193	Botón: Apuñalar
+194	Botón: Esfumar
+195	Botón: Correr
+196	Botón: Evasión
+197	Botón: Emboscada
+198	Botón: Subidón de adrenalina
+199	Botón: Garrote
+200	Botón: Golpe siniestro
+201	Botón: Hemorragia
+202	Botón: Marca de muerte
+203	Botón: Hacer picadillo
+204	Botón: Exponer armadura
+205	Botón: Ceguera
+206	Botón: Zapar
+207	Botón: Incapacitación
+208	Botón: Preparación
+209	Botón: Golpe bajo
+210	Botón: Eviscerar
+211	Botón: Golpe fantasmal
+212	Botón: Mutilar
+213	Botón: Ruptura
+214	Botón: Puñalada
+215	Botón: Golpe a los riñones
+216	Botón: Premeditación
+217	Botón: Sangre fría
+218	Botón: Ráfaga con espada
+219	El botón se muestra mientras la habilidad está elegida y aprendida. Se ilumina cuando Subidón de adrenalina está listo.
+220	El botón se muestra mientras la habilidad está elegida y aprendida. Se ilumina cuando Preparación está lista.
+221	El botón se muestra mientras la habilidad está elegida y aprendida. Se ilumina cuando Premeditación está lista.
+222	El botón se muestra mientras la habilidad está elegida y aprendida. Se ilumina cuando Sangre fría está lista.
+223	El botón solo aparece después de mostrar los indicadores con la tecla (General → Principal) o /gz toggle. Funciona también en combate.
+224	Botón de poción
+225	Un botón y una alerta en sigilo cuando la habilidad está lista.
+226	Botón y alerta solo en sigilo. Sin marcar: siempre.
+227	Un botón y una alerta cuando la habilidad está lista.
+228	Un botón junto a la barra elegida mientras el objetivo lanza un hechizo. Clic: Patada al objetivo.
+229	Un botón junto a la barra elegida. Clic: Estocada al objetivo.
+230	Un botón junto a la barra elegida. Clic: Apuñalar al objetivo.
+231	Un botón junto a la barra elegida. Clic: Emboscada al objetivo.
+232	Un botón junto a la barra elegida. Clic: Subidón de adrenalina.
+233	Un botón junto a la barra elegida. Clic: Garrote al objetivo.
+234	Un botón junto a la barra elegida. Clic: Golpe siniestro al objetivo.
+235	Un botón junto a la barra elegida. Clic: Hemorragia al objetivo.
+236	Un botón junto a la barra elegida. Clic: Marca de muerte al objetivo.
+237	Un botón junto a la barra elegida. Clic: Hacer picadillo.
+238	Un botón junto a la barra elegida. Clic: Exponer armadura al objetivo.
+239	Un botón junto a la barra elegida. Clic: Ceguera al objetivo.
+240	Un botón junto a la barra elegida. Clic: Zapar al objetivo.
+241	Un botón junto a la barra elegida. Clic: Incapacitación al objetivo.
+242	Un botón junto a la barra elegida. Clic: Preparación.
+243	Un botón junto a la barra elegida. Clic: Golpe bajo al objetivo.
+244	Un botón junto a la barra elegida. Clic: Eviscerar al objetivo.
+245	Un botón junto a la barra elegida. Clic: Golpe fantasmal al objetivo.
+246	Un botón junto a la barra elegida. Clic: Mutilar al objetivo.
+247	Un botón junto a la barra elegida. Clic: Ruptura al objetivo.
+248	Un botón junto a la barra elegida. Clic: Puñalada al objetivo.
+249	Un botón junto a la barra elegida. Clic: Golpe a los riñones al objetivo.
+250	Un botón junto a la barra elegida. Clic: Premeditación al objetivo.
+251	Un botón junto a la barra elegida. Clic: Sangre fría.
+252	Un botón junto a la barra elegida. Clic: Ráfaga con espada.
+253	Botón junto a la barra elegida. Clic: beber la poción. Gris: no hay pociones o está en reutilización.
+254	Botón junto a la barra elegida. Clic: usar la habilidad. Gris: en reutilización.
+255	Botón del minimapa
+256	Botón, alerta y sonido solo cuando la salud es menor. 100 % significa siempre.
+257	Botones de todas las habilidades activadas y junto a la barra de salud, siempre visibles: útil para colocarlos unos respecto a otros.
+258	Golpe siniestro
+259	Cuándo se muestra
+260	Campanilla
+261	Puntos de combo
+262	Puntos de combo en el objetivo. Con cinco: brillo y sonido.
+263	Puntos de combo sobre el objetivo: alineación, escala, desplazamiento y separación; mostrarlos solo en combate, al pasar el ratón o con la tecla. Debajo: el aviso con 5 puntos de combo — brillo, destello y sonido.
+264	Fin de la cuenta atrás
+265	Enfocar fuego
+266	Corona 1
+267	Corona 2
+268	Marco rojo si lo mata
+269	Hemorragia
+270	Palma del tigre
+271	Clic izquierdo
+272	Dedos de Escarcha
+273	Poción de curación
+274	Asesinato
+275	Susurro
+276	Trampa lista
+277	Eclipse lunar
+278	Mago
+279	Maestro tirador
+280	Escala
+281	Máquina de matar
+282	Solo se cambia fuera de combate. El botón aparece solo en tu objetivo. Su lugar bloquea los clics aunque esté vacío.
+283	Señal en el mapa
+284	Marca de muerte
+285	Escudo y espada
+286	Monje
+287	Hacer picadillo
+288	Bloquear y cargar
+289	Pulsa una tecla…
+290	Nombre del perfil:
+291	Configurar
+292	Ajustes de la habilidad: la marca de coste en la barra de energía y su brillo, el color de la barra de energía cuando se puede usar la habilidad, un botón junto a la barra elegida y una alerta de hechizo cerca del centro de la pantalla. «Mostrar todos los botones» en la vista previa ayuda a colocar los botones de distintas habilidades. «Desactivar» abajo deja de seguir la habilidad.
+293	Ajustes del salvavidas: umbral de salud, botón (barra, tamaño, desplazamientos, mostrar con la tecla), sonido y alerta de hechizo. El botón está gris y no se puede pulsar mientras el salvavidas se reutiliza o no se puede usar (sin pociones o sin componente).
+294	Los ajustes están en una ventana aparte: el botón del minimapa o /gz.
+295	No aprendida
+296	Sin asignar
+297	No más ancho que las barras
+298	Necrópolis
+299	No
+300	No hay pociones en las bolsas
+301	Abajo
+302	Acusar
+303	Contragolpe
+304	Contragolpe (verde)
+305	General
+306	Genéricas
+307	Buena racha
+308	Arma vorágine
+309	Arma vorágine 1
+310	Arma vorágine 2
+311	Arma vorágine 3
+312	Arma vorágine 4
+313	Exponer armadura
+314	Ceguera
+315	Principal
+316	Pausa
+317	Detener la animación y mostrar todos los elementos a la vez.
+318	Desactivar
+319	Abrir los ajustes de Gazeline
+320	Cancelar
+321	Marca las habilidades que quieres seguir. Cada una marcada recibe un icono a la derecha de la ventana con sus ajustes: la marca de coste en la barra de energía, el color de la barra, el botón y la alerta de hechizo. Las habilidades que no has aprendido aparecen como «No aprendida».
+322	Marca las habilidades. Cada una recibe un icono a la derecha de la ventana con sus ajustes.
+323	Marca los salvavidas. Cuando la salud está por debajo del umbral y el salvavidas está listo: botón, alerta y sonido. Cada uno recibe un icono con sus ajustes a la derecha de la ventana.
+324	Mostrar al pulsar una tecla
+325	Separación
+326	Cazador
+327	Un nombre de enemigo muy largo
+328	Zapar
+329	Estrellas fugaces
+330	Paladín
+331	Incapacitación
+332	Alternar los indicadores con una tecla
+333	Recolorear la barra de energía
+334	Arrastra las filas o muévelas con las flechas.
+335	Arrastrar
+336	A los lados
+337	A los lados, por fuera
+338	Borde izquierdo
+339	Borde derecho
+340	Por defecto
+341	Centro
+342	Preparación
+343	Golpe bajo
+344	Resalta la salud que quitará Eviscerar. Estimación: sin armadura ni críticos.
+345	Mientras la marca es visible
+346	Mientras la marca está iluminada
+347	Mientras la marca está iluminada.
+348	Mientras el objetivo lanza un hechizo
+349	Mostrar todos los indicadores
+350	Mostrar todos los botones
+351	Mostrar pista
+352	Mostrar
+353	Mostrar tu salud
+354	Mostrar la marca
+355	Mostrar el botón
+356	Mostrar los puntos de combo
+357	Mostrar la alerta
+358	Mostrar el daño esperado
+359	Mostrar la barra de energía
+360	Mostrar solo en sigilo
+361	Posición
+362	La barra del enemigo no se mueve. Coloca lo demás encima o debajo de ella.
+363	Barra de salud del enemigo
+364	Barra de energía
+365	Barras
+366	Barras sobre el objetivo: energía, tu salud, la barra de lanzamiento y el nombre del enemigo. En cada una puedes ajustar la altura, el texto, el borde y la separación, y mostrarla solo en combate, al pasar el ratón o con la tecla. Los cambios se ven al instante en la vista previa.
+367	Tras una parada, mientras Estocada está lista, aunque tengas poca energía.
+368	Eviscerar
+369	Aparece mientras el objetivo lanza un hechizo. Clic: interrumpirlo.
+370	Clic derecho
+371	Vista previa
+372	Aviso de banda
+373	Invitación a grupo
+374	Golpe fantasmal
+375	Marea alta
+376	Oleada sangrienta
+377	Oleada de Luz
+378	Oleada de oscuridad
+379	Habilidades
+380	Comprobación de disponibilidad
+381	Serendipia
+382	Omitir
+383	Reproducir
+384	Línea simple
+385	Perfiles
+386	El perfil «%s» ya existe. ¿Sustituirlo?
+387	Porcentaje
+388	Pícaro
+389	Tamaño
+390	Tamaño del botón
+391	El tamaño de la barra del enemigo es aproximado: selecciona a un enemigo.
+393	Un marco alrededor de la barra del enemigo si Eviscerar lo remataría (estimación).
+394	Núcleo de magma
+395	Núcleo de magma (verde)
+396	Disposición
+397	Mutilar
+398	Amanecer
+399	Distancia al vecino del lado de la barra del enemigo. Por debajo de cero, los elementos se solapan.
+400	Ruptura
+401	Muesca de la barra de lanzamiento
+402	Sonido de alerta integrado
+403	Русский
+404	Caballero de la Muerte
+405	Junto a la barra
+406	Desde puntos de combo
+407	Desde cero
+408	Desde este número de puntos la marca es visible. También el color de la barra y el botón.
+409	Restablecer todos los ajustes
+410	¿Restablecer los ajustes? Todo se desactivará. El idioma y los perfiles se mantienen.
+411	Fulminación
+412	Arriba
+413	Brillo
+414	Brillo y destello
+415	Brillo mientras la marca está iluminada
+416	Desplazamiento izquierda / derecha
+417	Desplazamiento desde la alineación elegida, en píxeles.
+418	Desplazamiento vertical
+419	Desplazamiento horizontal
+420	Los desplazamientos se cuentan desde el centro de esta barra. Sin barra en pantalla, no hay botón.
+421	Gris: la marca es visible pero aún no está iluminada.
+422	Gris: la habilidad no está lista.
+423	Aviso con 5 puntos de combo
+424	Alerta de hechizo
+425	Cuánta salud quitará Eviscerar (estimación).
+426	Sutileza
+427	Ocultar pista
+428	Izquierda
+429	Palabra de las Sombras: demencia
+430	Abajo
+431	Borrar
+432	Acortar a un número de caracteres
+433	Eclipse solar
+434	Mensaje de Battle.net
+435	Mensaje de MJ
+436	Guardar el perfil actual
+437	Aún no hay perfiles guardados.
+438	Derecha
+439	Correr
+440	Efecto activado
+441	Colocar según la lista
+442	Colocar según la lista «Disposición»
+443	Se sitúa en «energía máxima menos la ganancia de Apuñalar» (15 o 25). Visible si conoces la habilidad y llevas un arma en la mano secundaria. Se ilumina cuando está lista y la ganancia no superará el máximo.
+444	Se sitúa en el coste de la habilidad. Se ilumina cuando la habilidad está lista y tienes energía suficiente.
+445	Se sitúa en el coste de la habilidad. Se ilumina cuando la habilidad está lista y tienes energía suficiente. El objetivo debe estar de cara a ti; el accesorio no lo comprueba.
+446	Se sitúa en el coste de la habilidad. Se ilumina cuando la habilidad está lista, tienes energía suficiente y hay Polvo cegador en las bolsas (sin él la marca sigue gris).
+447	Se sitúa en el coste de la habilidad. Se ilumina cuando tienes energía suficiente.
+448	Se sitúa en el coste de la habilidad. Se ilumina cuando tienes energía suficiente. El accesorio no comprueba si estás detrás del objetivo.
+449	Se sitúa en el coste del golpe (del juego, con talentos). Se ilumina cuando tienes energía suficiente.
+450	Ocaso
+451	Salvavidas
+453	Texto
+454	Sombra de muerte
+455	Tigre
+456	Tic de la cuenta atrás
+457	Grosor del brillo
+458	Solo en combate
+459	Solo fuera de combate: en combate el juego oculta tu salud a los accesorios. La alerta y el botón funcionan también en combate.
+460	Solo tras una parada: marca, color de la barra de energía, sonido y alerta.
+461	Solo al pasar el ratón
+462	Solo en tu objetivo. Activado: según la lista «Disposición». Desactivado: donde lo coloca el juego.
+464	Transformación oscura
+465	Tigre oscuro
+466	Huir. Aviso con poca salud mientras la habilidad está lista.
+467	Borrar
+468	¿Borrar el perfil «%s»?
+469	Puñalada
+470	Golpe a los riñones
+471	Patada oscura
+472	Salir del combate en sigilo. Aviso con poca salud mientras la habilidad está lista.
+473	Esquivar ataques. Botón, alerta y sonido con poca salud mientras la habilidad está lista.
+474	Ultimátum
+475	Premeditación
+476	Daño de Eviscerar
+477	Daño en la barra de salud del enemigo
+478	Potenciación de diablillo
+479	Potenciación de diablillo (verde)
+480	Evasión
+481	Condición
+482	Astucia del bandido
+483	Presteza de depredador
+484	Presteza de depredador (verde)
+485	Sangre fría
+486	Color de la marca iluminada. La mitad de brillante mientras no lo está.
+487	Color de la marca
+488	Color de la barra
+489	Color de la barra de energía al activarse
+490	Color del brillo
+491	El objetivo empezó a lanzar un hechizo, Patada está lista y tienes energía.
+492	Coste de Patada. Se muestra mientras el objetivo lanza un hechizo.
+493	Coste de Estocada. Se muestra unos segundos tras una parada.
+494	Coste de Emboscada. Visible en sigilo con una daga en la mano principal, se ilumina cuando tienes energía suficiente.
+495	Coste de Garrote. Visible en sigilo, se ilumina cuando tienes energía suficiente.
+496	Coste de Golpe siniestro. Se ilumina cuando tienes energía suficiente.
+497	Coste de Hemorragia. Se ilumina cuando tienes energía suficiente.
+498	Coste de Marca de muerte. Visible desde el número de puntos de combo elegido, se ilumina cuando la habilidad está lista y tienes energía suficiente.
+499	Coste de Hacer picadillo. Visible desde el número de puntos de combo elegido, se ilumina cuando tienes energía suficiente.
+500	Coste de Exponer armadura. Visible desde el número de puntos de combo elegido, se ilumina cuando tienes energía suficiente.
+501	Coste de Ceguera. Se ilumina cuando la habilidad está lista, tienes energía suficiente y llevas Polvo cegador.
+502	Coste de Zapar. Visible en sigilo mientras el objetivo está fuera de combate, se ilumina cuando tienes energía suficiente.
+503	Coste de Incapacitación. Se ilumina cuando la habilidad está lista y tienes energía suficiente.
+504	Coste de Golpe bajo. Visible en sigilo, se ilumina cuando tienes energía suficiente.
+505	Coste de Eviscerar. Visible desde el número de puntos de combo elegido, se ilumina cuando tienes energía suficiente.
+506	Coste de Golpe fantasmal. Se ilumina cuando la habilidad está lista y tienes energía suficiente.
+507	Coste de Mutilar. Visible con una daga en la mano principal, se ilumina cuando tienes energía suficiente.
+508	Coste de Ruptura. Visible desde el número de puntos de combo elegido, se ilumina cuando tienes energía suficiente.
+509	Coste de Puñalada. Visible con una daga en la mano principal, se ilumina cuando tienes energía suficiente.
+510	Coste de Golpe a los riñones. Visible desde el número de puntos de combo elegido, se ilumina cuando la habilidad está lista y tienes energía suficiente.
+511	Coste de Ráfaga con espada. Se ilumina cuando la habilidad está lista y tienes energía suficiente.
+512	Misiles Arcanos
+513	Misiles Arcanos 1
+514	Misiles Arcanos 2
+515	Misiles Arcanos 3
+516	Brujo
+517	Número
+518	Caracteres
+519	Chamán
+520	Ráfaga con espada
+521	Susurro de jefe
+522	Haz clic para asignar (se admiten Mayús, Ctrl, Alt), Esc para cancelar. El comando /gz toggle hace lo mismo.
+523	Emoción de jefe
+524	Botín épico
+525	Eco de los elementos
+526	Idioma / Language
+527	Intensidad del brillo
+528	Arremetida enfurecida
+529	Furia de Tempestira
+530	introduce un nombre de perfil.
+531	activar / desactivar
+532	activado.
+533	desactivado.
+534	el juego no deja que el accesorio mueva la barra de lanzamiento y el nombre del enemigo; los coloca el juego hasta recargar.
+535	la tecla %s estaba asignada a «%s»; mientras el accesorio la use, esa acción no funcionará con ella.
+536	la tecla funcionará después del combate.
+537	botón del minimapa mostrado.
+538	botón del minimapa oculto.
+539	ventana de ajustes
+540	errores en el registro: %d (último: %s)
+541	las placas de nombre de los enemigos están desactivadas, así que el accesorio no tiene dónde anclarse. 
+542	perfil «%s» cargado.
+543	perfil «%s» guardado.
+544	solo funciona para pícaros.
+545	no hay copia de seguridad que restaurar.
+546	mover el botón
+547	Piedra de salud
+548	Una Piedra de salud de tus bolsas (la crea un brujo). Aviso con poca salud mientras tengas una y no esté en reutilización.
+549	Los salvavidas son habilidades, una poción y una Piedra de salud para cuando tienes poca salud. Marca los que quieras: cuando tu salud baje del umbral aparecerán un botón junto a la barra elegida, una alerta de hechizo y un sonido. Los ajustes de cada salvavidas están en su icono a la derecha de la ventana.
+550	Botón: Piedra de salud
+551	Clic: usar la Piedra de salud. El número indica cuántas quedan.
+552	La mejor de las bolsas
+553	Salud por debajo del umbral, una Piedra de salud en las bolsas y sin reutilización. Se usa la más fuerte.
+554	«La mejor de las bolsas» es la poción de curación más fuerte de tus bolsas que corresponde a tu nivel. El botón muestra cuántas quedan.
+555	Botón junto a la barra elegida. Clic: usar la Piedra de salud. Gris: no hay Piedra de salud o está en reutilización.
+556	Retail
+557	Color sólido
+558	Barra de retail
+559	Barra de misión
+560	Barra de lanzamiento
+561	Descripción emergente
+562	Sin fondo
+563	Oscuro
+564	Fondo de retail
+565	Aspecto del borde alrededor de la barra. «Color sólido» es una línea simple: su color, grosor y fondo se ajustan debajo.
+566	Borde
+567	Color del borde
+568	Grosor del borde
+569	Fondo
+570	solo funciona para pícaros: en este personaje está desactivado.
+571	Solo para pícaros: el accesorio no funciona en este personaje.

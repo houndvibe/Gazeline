@@ -1974,6 +1974,7 @@ do
             setAndFire(60, 1); K:UpdateAll(); local none = look()
             SMOKE_AURAS = { { spellId = 6774, expirationTime = GetTime() + 20 } }
             setAndFire(60, 1); K:UpdateAll(); local up = look()
+            setAndFire(60, 0); K:UpdateAll(); local upNoPoints = look() -- сразу после Мясорубки поинтов нет
             db.sndButtonShow = "visible"; setAndFire(60, 1); K:UpdateAll(); local upVisible = look()
             db.sndButtonAuraOnly = false; setAndFire(60, 1); K:UpdateAll(); local optOff = look()
             -- в бою игра молчит о баффе: прячем по своему таймеру от вашего применения
@@ -1989,10 +1990,10 @@ do
             IsPlayerSpell, C_Spell.GetSpellName = realKnown, realName
             db.sndEnabled, db.sndButton, db.sndButtonShow, db.sndButtonAuraOnly, db.sndAuraOnly = sv[1], sv[2], sv[3], sv[4], sv[5]
             fire("SPELLS_CHANGED"); K:UpdateSpell(); K:Refresh(); K:UpdateAll()
-            out("snd button aura: none " .. none .. " | buff up (always) " .. up .. " | buff up (visible) " .. upVisible
+            out("snd button aura: none " .. none .. " | buff up (always) " .. up .. " | buff up, 0 points (always) " .. upNoPoints .. " | buff up (visible) " .. upVisible
                 .. " | option off " .. optOff .. " | combat, game silent " .. silent .. " | after own cast " .. timer
                 .. " | out of combat " .. outCombat .. " | " .. dbg
-                .. " (expect face/ready | -/hide | -/hide | face/ready | face/ready | -/hide | face/ready | casts=1 points=5 duration=21; secret: ready or curve)")
+                .. " (expect face/ready | -/hide | -/hide | -/hide | face/ready | face/ready | -/hide | face/ready | casts=1 points=5 duration=21; secret: ready or curve)")
         end
         -- 0.23: «Ускользание» и зелье у полосы здоровья героя — только на неймплейте цели (2.0.0: сэйвы)
         SMOKE_EVASION = true; SMOKE_BAG[118] = 3

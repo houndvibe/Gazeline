@@ -795,7 +795,7 @@ Locale.en = {
     ["Только если бафф не действует"] = "Only while the buff is not up",
     ["Только если дебаффа нет на цели"] = "Only while the debuff is not on the target",
     ["Напомнить до конца, секунд"] = "Remind before it ends, seconds",
-    -- 1.1.0: button greys while the buff / debuff is up
+    -- 1.0.0: button hidden while the buff / debuff is up
     ["Пока бафф висит, кнопки нет."] = "While the buff is up, the button is hidden.",
     ["Пока дебафф висит на цели, кнопки нет."] = "While the debuff is on the target, the button is hidden.",
 }

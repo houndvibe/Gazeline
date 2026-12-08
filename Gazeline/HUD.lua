@@ -1528,12 +1528,14 @@ function HUD:OnPlayerCast(spellID)
     self:UpdateMarkers()
 end
 -- m.auraUp — прятать засечку и сигналы (<key>AuraOnly), m.buttonAuraUp — прятать кнопку (<key>ButtonAuraOnly).
-local function AuraGates(m, on)
+-- Бафф проверяется и когда засечка не видна (0 поинтов сразу после Мясорубки): кнопка при «Когда видна: всегда» —
+-- по нему, а не по засечке.
+local function AuraGates(m)
     m.auraUp, m.buttonAuraUp = false, false
     local key = m.spec.key
     local a = L.FindAuraSkill(key)
     local db = ns.db
-    if not (a and on ~= false and (db[key .. "AuraOnly"] or db[key .. "ButtonAuraOnly"])) then return end
+    if not (a and db[key .. "Enabled"] and (db[key .. "AuraOnly"] or db[key .. "ButtonAuraOnly"])) then return end
     local okCall, readOk, aura = pcall(ReadAura, a)
     if not okCall then readOk, aura = false, nil end
     local now = GetTime and GetTime() or nil
@@ -1686,7 +1688,7 @@ function HUD:UpdateMarkers()
     for _, m in ipairs({ kidneyMarker, ruptureMarker, sndMarker, exposeMarker }) do
         local key = m.spec.key
         local visible = UpdateComboGate(m, db[key .. "Enabled"] and m:IsKnown(), db[key .. "MinCombo"], points)
-        AuraGates(m, visible) -- 1.1.0: бафф / дебафф висит
+        AuraGates(m) -- 1.1.0: бафф / дебафф висит
         ShowMarker(m, visible)
         m:UpdateColor(visible ~= false)
         if visible ~= true then m.last = nil end -- видимость неизвестна (решает кривая): без звука
@@ -1700,7 +1702,7 @@ function HUD:UpdateMarkers()
         game.dagger = nil
         if sk.dagger then game.dagger = U.HasMainhandDagger() and true or false end
         local on = L.SpecSkillActive(sk, db, game)
-        AuraGates(m, on) -- 1.1.0: Гаррота уже на цели
+        AuraGates(m) -- 1.1.0: Гаррота уже на цели
         if sk.minCombo then -- 1.10.0: с выбранного числа комбо-поинтов (скрыты — решает кривая)
             local visible = UpdateComboGate(m, on, db[sk.key .. "MinCombo"], points)
             ShowMarker(m, visible)

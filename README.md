@@ -46,6 +46,7 @@ Gazeline keeps everything a rogue needs on the sightline, right above the target
 - In combat the game hides some values from addons, such as your energy, enemy health and casts. Gazeline only passes these values to the game's own display APIs, so everything keeps working. A few extras, such as the save sound, work only out of combat.
 - Buttons and their settings can change only out of combat. This is a game rule.
 - The Eviscerate damage is an estimate. It ignores enemy armor and crits.
+- "Only while not up" may not see buffs and debuffs in combat if the game hides them. For Slice and Dice the addon then times the buff from your own cast; for target debuffs the cues show as usual.
 
 ## Repository layout
 
@@ -79,6 +80,7 @@ sh tools/run_smoke.sh    # addon run on WoW API stubs, 12 variants, compared wit
 - засечки цен всех атакующих приёмов на полосе энергии, со свечением и звуком;
 - сигнальные оверлеи как в ретейле;
 - оценка урона Потрошения;
+- у Мясорубки, Рваной раны, Ослабления доспеха и Гарроты — засечка и кнопка, только пока бафф или дебафф не действует;
 - кнопки приёмов (Kick у кастбара) и сэйвов (Ускользание, Исчезновение, Спринт, лучшее зелье из сумок, камень здоровья);
 - шесть готовых профилей и свои;
 - рамки полос из графики игры;

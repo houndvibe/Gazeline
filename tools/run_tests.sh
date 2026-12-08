@@ -7,7 +7,7 @@ T="$(cd "$(dirname "$0")" && pwd)"
 cd "$T/.." || exit 1
 fail=0
 node "$T/lua/lua-check.js" "$T/lua/fengari-51" syntax Gazeline/*.lua tests/test_logic.lua | grep -v '^OK ' && fail=1
-node "$T/lua/lua-check.js" "$T/lua/fengari" run tests/test_logic.lua 2>&1 | tail -3
+node "$T/lua/lua-check.js" "$T/lua/fengari-51" run tests/test_logic.lua 2>&1 | tail -3
 export PYTHONIOENCODING=utf-8
 python "$T/check_locale.py" Gazeline | tail -1
 u=$(python "$T/unused_locale.py" Gazeline | grep -v ' Русский$')

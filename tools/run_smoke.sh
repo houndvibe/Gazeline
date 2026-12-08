@@ -15,7 +15,7 @@ mkdir -p "$LAST" "$BASE"
 f(){ sed 's/0x[0-9a-f]*//g;s/smoke.lua:[0-9]*//g' "$1"; }
 : > "$LAST/summary.txt"
 for v in $VARIANTS; do
-  node "$T/lua/lua-check.js" "$T/lua/fengari" run "tools/smoke/smoke_$v.lua" > "$LAST/out_$v.txt" 2>&1
+  node "$T/lua/lua-check.js" "$T/lua/fengari-51" run "tools/smoke/smoke_$v.lua" > "$LAST/out_$v.txt" 2>&1
   code=$?
   if [ -f "$BASE/out_$v.txt" ]; then
     f "$BASE/out_$v.txt" > "$LAST/.a"; f "$LAST/out_$v.txt" > "$LAST/.b"

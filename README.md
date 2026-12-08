@@ -9,7 +9,7 @@ Gazeline keeps everything a rogue needs on the sightline, right above the target
 ## Features
 
 - **Above your target:** energy bar, your health bar and combo points. You can change their order and spacing, move the enemy cast bar and name, and pick a bar frame style from the game's own art. A key (Caps Lock by default) shows or hides the indicators.
-- **Ability cost ticks** on the energy bar for every rogue attack (Combat, Assassination and Subtlety). A tick glows and can play a sound when you have enough energy. Finishers light up from the combo-point count you choose.
+- **Ability cost ticks** on the energy bar for every rogue attack (Combat, Assassination and Subtlety). A tick glows and can play a sound when you have enough energy. Finishers light up from the combo-point count you choose. Slice and Dice, Rupture, Expose Armor and Garrote can stay quiet while their buff or debuff is up, and remind you a few seconds before it ends.
 - **Spell activation overlays**, retail style: an image near the screen center plus a sound.
 - **Eviscerate damage estimate** on the enemy health bar, plus a red "kill" frame.
 - **Click buttons** next to the target's bars: Kick by the cast bar, or any other ability.

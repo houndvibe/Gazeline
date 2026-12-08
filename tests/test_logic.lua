@@ -1137,10 +1137,16 @@ do
         local a, adb = on("Ликвидация + индикации + сэйвы")
         local sb, sdb = on("Скрытность + индикации + сэйвы")
         local c, cdb = on("Бой + индикации + сэйвы")
-        check("stock assassination: skills", a == "backstab,evis,mutilate,evasion,vanish,potion" and adb.evisMinCombo == 3 and adb.kickEnabled == false)
-        check("stock subtlety: skills", sb == "evis,ambush,hemorrhage,evasion,vanish,potion" and sdb.evisMinCombo == 3)
-        check("stock combat: skills", c == "ss,evis,shank,riposte,evasion,vanish,potion" and cdb.evasionOverlay == false
+        check("stock assassination: skills", a == "backstab,evis,snd,mutilate,evasion,vanish,potion" and adb.evisMinCombo == 3 and adb.kickEnabled == false)
+        check("stock subtlety: skills", sb == "evis,snd,ambush,hemorrhage,evasion,vanish,potion" and sdb.evisMinCombo == 3)
+        check("stock combat: skills", c == "ss,evis,snd,shank,riposte,evasion,vanish,potion" and cdb.evasionOverlay == false
             and cdb.potionButtonHealth == 40 and cdb.potionItem == 0) -- 2.15.0: «лучшее из сумок»
+        -- 1.1.0: Мясорубка в трёх профилях спеков — только кнопка, пока бафф не висит (настройки пользователя)
+        for _, d in ipairs({ adb, sdb, cdb }) do
+            check("stock spec profiles: snd button while buff is down", d.sndEnabled == true and d.sndMarker == false
+                and d.sndButton == true and d.sndButtonAuraOnly == true and d.sndButtonAuraRemind == 0
+                and d.sndButtonX == 15 and d.sndButtonY == 16 and d.sndAuraOnly == false)
+        end
         check("stock profiles: no fixed potion", adb.potionItem == 0 and sdb.potionItem == 0)
         check("stock spec profiles: same look", adb.energyHeight == cdb.energyHeight and sdb.comboScale == cdb.comboScale
             and table.concat(adb.layout, ",") == table.concat(cdb.layout, ","))
@@ -2042,6 +2048,51 @@ do
     check("restore", L.RestoreFromBackup(db) == true and db.energyHeight == 17 and db.lastTab == 5
         and db.profiles["Мой"].data.energyHeight == 17 and db.firstRunBackup == nil)
     check("restore without backup", L.RestoreFromBackup(db) == false and L.RestoreFromBackup(nil) == false)
+end
+
+-- 1.1.0: «Только если не действует» (бафф Мясорубки, дебаффы на цели)
+do
+    local G = L.AuraGate
+    check("aura: no answer -> unknown", G(false, nil, 100, 3) == nil)
+    check("aura: none -> down", G(true, nil, 100, 3) == "down")
+    check("aura: up long -> up", G(true, { expirationTime = 120 }, 100, 3) == "up")
+    check("aura: within remind -> down", G(true, { expirationTime = 103 }, 100, 3) == "down"
+        and G(true, { expirationTime = 102.5 }, 100, 3) == "down" and G(true, { expirationTime = 103.1 }, 100, 3) == "up")
+    check("aura: remind 0", G(true, { expirationTime = 100.5 }, 100, 0) == "up")
+    check("aura: no expiration -> up", G(true, { expirationTime = 0 }, 100, 3) == "up" and G(true, {}, 100, 3) == "up")
+    check("aura: mine only", G(true, { expirationTime = 120, isFromPlayerOrPlayerPet = false }, 100, 3, true) == "down"
+        and G(true, { expirationTime = 120, isFromPlayerOrPlayerPet = true }, 100, 3, true) == "up"
+        and G(true, { expirationTime = 120 }, 100, 3, true) == nil
+        and G(true, { expirationTime = 120, isFromPlayerOrPlayerPet = false }, 100, 3) == "up")
+    local secret = {}
+    _G.issecretvalue = function(v) return v == secret end
+    check("aura: secret expiration -> up, no remind", G(true, { expirationTime = secret }, 100, 3) == "up")
+    check("aura: secret owner -> unknown", G(true, { expirationTime = 120, isFromPlayerOrPlayerPet = secret }, 100, 3, true) == nil)
+    check("aura: secret table -> unknown", G(true, secret, 100, 3) == nil)
+    _G.issecretvalue = nil
+    check("aura skills", #L.AURA_SKILLS == 4 and L.FindAuraSkill("snd").unit == "player"
+        and L.FindAuraSkill("rupture").mine == true and L.FindAuraSkill("expose").unit == "target"
+        and L.FindAuraSkill("garrote").ids ~= nil and L.FindAuraSkill("ss") == nil)
+    check("aura defaults off, remind 3", L.DEFAULTS.sndAuraOnly == false and L.DEFAULTS.garroteAuraRemind == 3
+        and L.RANGES.ruptureAuraRemind[1] == 0 and L.RANGES.ruptureAuraRemind[2] == 10)
+    local db = L.ApplyDefaults({ sndAuraOnly = "yes", sndAuraRemind = 99, exposeAuraRemind = -4 })
+    check("aura settings validated", db.sndAuraOnly == false and db.sndAuraRemind == 10 and db.exposeAuraRemind == 0)
+    check("button aura: own setting", L.DEFAULTS.sndButtonAuraOnly == false and L.DEFAULTS.garroteButtonAuraRemind == 3
+        and L.ApplyDefaults({ ruptureButtonAuraRemind = 50 }).ruptureButtonAuraRemind == 10)
+    check("snd duration: 6 + 3 per point", L.SndDuration(1, 0) == 9 and L.SndDuration(5, 0) == 21
+        and L.SndDuration(0, 0) == 9 and L.SndDuration(9, 0) == 21 and L.SndDuration(nil, nil) == 9)
+    check("snd duration: talent +15% per rank", math.abs(L.SndDuration(5, 3) - 30.45) < 0.001
+        and math.abs(L.SndDuration(2, 1) - 13.8) < 0.001 and L.SndDuration(3, 7) == L.SndDuration(3, 3))
+    local ok1, a1 = L.AuraWithTimer(true, nil, 120, 100, true)
+    check("timer: game silent in combat -> timer", ok1 == true and a1.expirationTime == 120 and a1.fromTimer
+        and L.AuraGate(ok1, a1, 100, 3) == "up"
+        and L.AuraGate(select(1, L.AuraWithTimer(true, nil, 102, 100, true)), select(2, L.AuraWithTimer(true, nil, 102, 100, true)), 100, 3) == "down")
+    check("timer: game answer wins", select(2, L.AuraWithTimer(true, { expirationTime = 150 }, 120, 100, true)).expirationTime == 150)
+    check("timer: out of combat game nil is final", select(2, L.AuraWithTimer(true, nil, 120, 100, false)) == nil)
+    check("timer: expired or none", select(2, L.AuraWithTimer(true, nil, 90, 100, true)) == nil
+        and select(2, L.AuraWithTimer(true, nil, nil, 100, true)) == nil)
+    check("timer: game error -> timer", select(2, L.AuraWithTimer(false, nil, 120, 100, true)).expirationTime == 120)
+    check("aura settings in profiles", L.MakeProfile(L.ApplyDefaults({ ruptureAuraOnly = true })).ruptureAuraOnly == true)
 end
 
 if failures == 0 then

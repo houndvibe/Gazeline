@@ -234,7 +234,8 @@ function Marker:UpdateColor(visible)
     if affordable ~= nil then
         U.SetColor(self.line, affordable and self.spec.lit or self.spec.dim)
         self.glowGate:SetAlpha(affordable and 1 or 0)
-        if frame:IsShown() and db[self.spec.soundKey] and db[self.spec.showKey] and L.EdgeTrigger(self.last, affordable) then
+        if frame:IsShown() and db[self.spec.soundKey] and db[self.spec.showKey] and not self.auraUp
+            and L.EdgeTrigger(self.last, affordable) then
             U.PlayAlert(db[self.spec.soundIdKey])
         end
         if frame:IsShown() then self.last = affordable else self.last = nil end
@@ -1456,6 +1457,143 @@ local function TargetInCombat()
     return v and true or false
 end
 
+-- 1.1.0: «Только если не действует». Спросить игру о баффе / дебаффе приёма: ok (ответила без ошибки), aura.
+-- Свои кровотечения (a.mine) — по названию с фильтром игры PLAYER; иначе — по номерам заклинания.
+local auraNames = {}
+local function ReadAura(a)
+    local CU = C_UnitAuras
+    if not CU then return false end
+    if a.unit == "target" and not (UnitExists and UnitExists("target")) then return true, nil end
+    if a.mine and CU.GetAuraDataBySpellName then
+        local name = auraNames[a.key]
+        if name == nil then
+            local get = C_Spell and C_Spell.GetSpellName
+            local ok, n = false, nil
+            if get then ok, n = pcall(get, a.ids[1]) end
+            name = (ok and type(n) == "string" and not L.IsSecret(n) and n ~= "") and n or false
+            auraNames[a.key] = name
+        end
+        if name then
+            local ok, aura = pcall(CU.GetAuraDataBySpellName, a.unit, name, "HARMFUL|PLAYER")
+            if not ok then return false end
+            return true, aura
+        end
+    end
+    local byId
+    if a.unit == "player" then
+        byId = CU.GetPlayerAuraBySpellID
+    elseif CU.GetUnitAuraBySpellID then
+        byId = function(id) return CU.GetUnitAuraBySpellID(a.unit, id) end
+    end
+    if not byId then return false end
+    for _, id in ipairs(a.ids or {}) do
+        local ok, aura = pcall(byId, id)
+        if not ok then return false end
+        if aura ~= nil then return true, aura end
+    end
+    return true, nil
+end
+
+-- Для /gz debug: что аддон видел о баффах / дебаффах (в бою — отдельно: там игра может их скрывать).
+local auraStats = {}
+local auraTicking = false
+
+-- 1.1.0: свой таймер Мясорубки — от вашего применения (в бою игра может не говорить о баффе).
+-- Комбо-поинты к моменту события уже потрачены: берём последние ненулевые за 3 с до него.
+local ownAuraEnd = {}
+local sndPoints, sndPointsAt
+local sndCast = { count = 0 }
+local function NotePoints(value)
+    if L.Usable(value) and value > 0 and GetTime then sndPoints, sndPointsAt = value, GetTime() end
+end
+local function SndTalentRank()
+    if not IsPlayerSpell then return 0 end
+    for rank = #L.IMPROVED_SND_IDS, 1, -1 do
+        local ok, known = pcall(IsPlayerSpell, L.IMPROVED_SND_IDS[rank])
+        if ok and known == true then return rank end
+    end
+    return 0
+end
+function HUD:OnPlayerCast(spellID)
+    if L.IsSecret(spellID) or type(spellID) ~= "number" or not GetTime then return end
+    local isSnd = false
+    for _, id in ipairs(L.SND_IDS) do if id == spellID then isSnd = true end end
+    if not isSnd then return end
+    local now = GetTime()
+    local cp = (sndPointsAt and now - sndPointsAt <= 3) and sndPoints or nil
+    local rank = SndTalentRank()
+    local dur = L.SndDuration(cp or 1, rank)
+    ownAuraEnd.snd = now + dur
+    sndCast.count, sndCast.points, sndCast.rank, sndCast.duration = sndCast.count + 1, cp, rank, dur
+    self:UpdateMarkers()
+end
+-- m.auraUp — прятать засечку и сигналы (<key>AuraOnly), m.buttonAuraUp — прятать кнопку (<key>ButtonAuraOnly).
+local function AuraGates(m, on)
+    m.auraUp, m.buttonAuraUp = false, false
+    local key = m.spec.key
+    local a = L.FindAuraSkill(key)
+    local db = ns.db
+    if not (a and on ~= false and (db[key .. "AuraOnly"] or db[key .. "ButtonAuraOnly"])) then return end
+    local okCall, readOk, aura = pcall(ReadAura, a)
+    if not okCall then readOk, aura = false, nil end
+    local now = GetTime and GetTime() or nil
+    local inCombat = HUD.inCombat or (InCombatLockdown and InCombatLockdown()) or false
+    local raw = not readOk and "error" or aura == nil and "nil" or L.IsSecret(aura) and "secret" or "aura"
+    readOk, aura = L.AuraWithTimer(readOk, aura, ownAuraEnd[key], now, inCombat) -- игра молчит в бою — свой таймер
+    if db[key .. "AuraOnly"] then
+        m.auraUp = L.AuraGate(readOk, aura, now, db[key .. "AuraRemind"], a.mine) == "up"
+    end
+    if db[key .. "ButtonAuraOnly"] then
+        m.buttonAuraUp = L.AuraGate(readOk, aura, now, db[key .. "ButtonAuraRemind"], a.mine) == "up"
+    end
+    local gate = L.AuraGate(readOk, aura, now, 0, a.mine) -- для /gz debug: висит ли вообще
+    local s = auraStats[key]
+    if not s then
+        s = { up = 0, down = 0, unknown = 0, secretTime = 0, timer = 0, raw = {} }
+        auraStats[key] = s
+    end
+    s.last = gate or "unknown"
+    local rk = (inCombat and "combat " or "") .. raw -- что ответила игра: aura / nil / error / secret
+    s.raw[rk] = (s.raw[rk] or 0) + 1
+    if type(aura) == "table" and aura.fromTimer then s.timer = s.timer + 1 end
+    if inCombat then
+        s[gate or "unknown"] = s[gate or "unknown"] + 1
+        if type(aura) == "table" and not L.IsSecret(aura) and L.IsSecret(aura.expirationTime) then
+            s.secretTime = s.secretTime + 1
+        end
+    end
+    if gate == "up" then auraTicking = true end -- напоминание за N секунд: событий тогда нет — проверяем сами
+end
+
+-- Засечка и сигналы молчат, пока бафф висит. Настоящее состояние (для кнопки без своей галочки) — в m.real.
+-- Звук при этом не звучит (UpdateColor смотрит m.auraUp); бафф спадёт — прозвучит, как при появлении засечки.
+local function SuppressForAura(m)
+    local r = m.real or {}
+    m.real = r
+    r.active, r.state, r.outer = m.active, m.state, m.outer
+    if not m.auraUp then return end
+    m.holder:Hide()
+    m.glowGate:SetAlpha(0)
+    m.active, m.state = false, false
+    if frame:IsShown() then m.last = false end
+end
+
+function HUD:AuraDebugInfo()
+    local parts = {}
+    for _, a in ipairs(L.AURA_SKILLS) do
+        local s = auraStats[a.key] or {}
+        local raw = {}
+        for k, n in pairs(s.raw or {}) do raw[#raw + 1] = k .. "=" .. n end
+        table.sort(raw)
+        parts[#parts + 1] = string.format("aura %s tick=%s button=%s last=%s combat up=%d down=%d unknown=%d secretTime=%d timer=%d game: %s",
+            a.key, tostring(ns.db[a.key .. "AuraOnly"]), tostring(ns.db[a.key .. "ButtonAuraOnly"]), tostring(s.last),
+            s.up or 0, s.down or 0, s.unknown or 0, s.secretTime or 0, s.timer or 0, table.concat(raw, ","))
+    end
+    parts[#parts + 1] = string.format("snd casts=%d last points=%s talent=%s duration=%s",
+        sndCast.count, tostring(sndCast.points), tostring(sndCast.rank), tostring(sndCast.duration))
+    return table.concat(parts, " | ")
+end
+
 -- Каст цели: (кастует?, notInterruptible). Данные каста врага скрыты — смотрим только, есть ли ответ.
 local function TargetCast()
     if UnitCastingInfo then
@@ -1507,6 +1645,7 @@ function HUD:UpdateMarkers()
     ShowMarker(backstabMarker, backstabOn)
     backstabMarker:UpdateColor(backstabOn)
     local points = U.GetPoints()
+    NotePoints(points) -- 1.1.0: для своего таймера Мясорубки
     local evisVisible = UpdateEvisGate(points)
     ShowMarker(evisMarker, evisVisible)
     evisMarker:UpdateColor(evisVisible ~= false)
@@ -1543,12 +1682,15 @@ function HUD:UpdateMarkers()
     gougeMarker.outer = nil
     ShowMarker(gougeMarker, gougeOn)
     gougeMarker:UpdateColor(gougeOn)
+    auraTicking = false
     for _, m in ipairs({ kidneyMarker, ruptureMarker, sndMarker, exposeMarker }) do
         local key = m.spec.key
         local visible = UpdateComboGate(m, db[key .. "Enabled"] and m:IsKnown(), db[key .. "MinCombo"], points)
+        AuraGates(m, visible) -- 1.1.0: бафф / дебафф висит
         ShowMarker(m, visible)
         m:UpdateColor(visible ~= false)
         if visible ~= true then m.last = nil end -- видимость неизвестна (решает кривая): без звука
+        SuppressForAura(m)
     end
     -- 1.7.0: приёмы из L.SPEC_SKILLS — условия из описания (незаметность, кинжал, цель не в бою)
     local game = { stealthed = Stealthed(), targetInCombat = TargetInCombat() }
@@ -1558,6 +1700,7 @@ function HUD:UpdateMarkers()
         game.dagger = nil
         if sk.dagger then game.dagger = U.HasMainhandDagger() and true or false end
         local on = L.SpecSkillActive(sk, db, game)
+        AuraGates(m, on) -- 1.1.0: Гаррота уже на цели
         if sk.minCombo then -- 1.10.0: с выбранного числа комбо-поинтов (скрыты — решает кривая)
             local visible = UpdateComboGate(m, on, db[sk.key .. "MinCombo"], points)
             ShowMarker(m, visible)
@@ -1568,7 +1711,9 @@ function HUD:UpdateMarkers()
             ShowMarker(m, on)
             m:UpdateColor(on)
         end
+        SuppressForAura(m)
     end
+    if auraTicking then RecheckSoon() end
     self:UpdateTints()
     self:UpdateOverlays()
     if ns.KickButtons and ns.KickButtons.OnSkillStates then ns.KickButtons:OnSkillStates() end
@@ -1588,9 +1733,11 @@ end
 function HUD:SkillState(key)
     local m = self.ready and frame:IsShown() and MarkerOf(key)
     if not m then return { active = false } end
-    local lit = m.state
-    if m.active == false then lit = false end
-    return { active = m.active, lit = lit, outer = m.outer,
+    if m.buttonAuraUp then return { active = false, hidden = true } end -- 1.1.0: бафф / дебафф висит — кнопки нет
+    local active, lit, outer = m.active, m.state, m.outer
+    if m.auraUp and m.real then active, lit, outer = m.real.active, m.real.state, m.real.outer end -- спрятана только засечка
+    if active == false then lit = false end
+    return { active = active, lit = lit, outer = outer,
         inner = (lit == nil) and CurveGate(ENERGY, m.glowCurve) or nil }
 end
 

@@ -453,8 +453,6 @@ Locale.en = {
         "Rupture cost. Visible from the chosen number of combo points, lit when you have enough energy.",
     ["Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда приём готов и энергии хватает."] =
         "Visible from the chosen number of combo points. Sits at the ability's cost. Lit when the ability is ready and you have enough energy.",
-    ["Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает. Висит ли кровотечение на цели, аддон не учитывает."] =
-        "Visible from the chosen number of combo points. Sits at the ability's cost. Lit when you have enough energy. The addon does not check whether the bleed is already on the target.",
     ["Кнопка у выбранной полосы. Клик — Удар по почкам по цели."] =
         "A button by the chosen bar. Click — Kidney Shot on the target.",
     ["Кнопка у выбранной полосы. Клик — Рваная рана по цели."] =
@@ -472,11 +470,7 @@ Locale.en = {
     ["Засечка Ослабления доспеха"] = "Expose Armor tick",
     ["Цена Ослабления доспеха. Видна с нужного числа комбо-поинтов, горит, когда энергии хватает."] =
         "Expose Armor cost. Visible from the chosen number of combo points, lit when you have enough energy.",
-    ["Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает. Висит ли бафф, аддон не учитывает."] =
-        "Visible from the chosen number of combo points. Sits at the ability's cost. Lit when you have enough energy. The addon does not check whether the buff is up.",
     ["Кнопка у выбранной полосы. Клик — Мясорубка."] = "A button by the chosen bar. Click — Slice and Dice.",
-    ["Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает. Висит ли дебафф на цели, аддон не учитывает."] =
-        "Visible from the chosen number of combo points. Sits at the ability's cost. Lit when you have enough energy. The addon does not check whether the debuff is on the target.",
     ["Кнопка у выбранной полосы. Клик — Ослабление доспеха по цели."] =
         "A button by the chosen bar. Click — Expose Armor on the target.",
     -- 1.5.0: Удар в спину
@@ -791,6 +785,19 @@ Locale.en = {
         "works for rogues only — it is off on this character.",
     ["Только для разбойника — на этом персонаже аддон не работает."] =
         "Rogues only — the addon does not work on this character.",
+    -- 1.1.0: only while the buff / debuff is not up
+    ["Пока бафф висит, засечка скрыта, сигналы молчат."] =
+        "While the buff is up, the tick is hidden and cues are silent.",
+    ["Пока дебафф висит на цели, засечка скрыта, сигналы молчат."] =
+        "While the debuff is on the target, the tick is hidden and cues are silent.",
+    ["За столько секунд до конца всё вернётся. 0 — когда спадёт."] =
+        "Everything comes back this many seconds before it ends. 0: when it drops.",
+    ["Только если бафф не действует"] = "Only while the buff is not up",
+    ["Только если дебаффа нет на цели"] = "Only while the debuff is not on the target",
+    ["Напомнить до конца, секунд"] = "Remind before it ends, seconds",
+    -- 1.1.0: button greys while the buff / debuff is up
+    ["Пока бафф висит, кнопки нет."] = "While the buff is up, the button is hidden.",
+    ["Пока дебафф висит на цели, кнопки нет."] = "While the debuff is on the target, the button is hidden.",
 }
 
 -- Перевод: для русского — сам текст; для остальных — из словаря языка (Locale.de, Locale.es, Locale.fr

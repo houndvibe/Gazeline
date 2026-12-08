@@ -238,3 +238,9 @@ The user copies `Gazeline` (earlier `RocknRogue`; before 2026-12-04 `RogueInterf
 
 Used by [[rogueinterface-project]].
 
+
+## После переноса
+
+- Release 1.0.0, addition (2026-12-08; briefly numbered 1.1.0, user set it back to 1.0.0 before pushing): «Только если не действует» для Мясорубки (бафф), Рваной раны и Гарроты (свой дебафф, GetAuraDataBySpellName с HARMFUL|PLAYER), Ослабления доспеха (любой дебафф): `L.AURA_SKILLS`, `L.AuraGate`, `<ключ>AuraOnly` / `<ключ>AuraRemind` (засечка и сигналы) и отдельно `<ключ>ButtonAuraOnly` / `<ключ>ButtonAuraRemind` (кнопки нет); строки — сразу после «Показывать засечку» / «Показывать кнопку». `/gz debug` → `debugAuras`. Не проверено в игре, видны ли баффы в бою (в описании API — SecretWhenUnitAuraRestricted).
+  - Пользователь: «бафф действует, а кнопка всё равно видна» (настройки верные, копия свежая) → скорее всего в бою игра отдаёт nil. Добавлен свой таймер Мясорубки: `UNIT_SPELLCAST_SUCCEEDED` игрока → `HUD:OnPlayerCast` → `L.SndDuration(последние комбо за 3 с, ранг таланта 14165/14166/14167)`; `L.AuraWithTimer` подставляет его только в бою и только если игра молчит. `debugAuras` теперь пишет сырой ответ игры (`game: combat nil=N`) и `snd casts/points/talent/duration`. Ждём `/gz debug` из боя. У дебаффов цели запасного таймера нет.
+  - Настройки Мясорубки пользователя (кнопка X 15 / Y 16, без засечки, «только если бафф не действует», напоминание 0) добавлены в три профиля спеков `StockProfiles.lua`.

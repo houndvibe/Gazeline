@@ -32,9 +32,6 @@
 32	Visible quelques secondes après une parade. S'allume quand la technique est prête et que l'énergie suffit.
 33	Visible à partir du nombre de points de combo choisi. Placé au coût de la technique. S'allume quand la technique est prête et que l'énergie suffit.
 34	Visible à partir du nombre de points de combo choisi. Placé au coût de la technique. S'allume quand l'énergie suffit.
-35	Visible à partir du nombre de points de combo choisi. Placé au coût de la technique. S'allume quand l'énergie suffit. L'addon ne vérifie pas si l'effet bénéfique est actif.
-36	Visible à partir du nombre de points de combo choisi. Placé au coût de la technique. S'allume quand l'énergie suffit. L'addon ne vérifie pas si l'effet néfaste est sur la cible.
-37	Visible à partir du nombre de points de combo choisi. Placé au coût de la technique. S'allume quand l'énergie suffit. L'addon ne vérifie pas si le saignement est déjà sur la cible.
 38	Visible avec une dague en main droite. Placé au coût de la technique. S'allume quand l'énergie suffit. L'addon ne vérifie pas si vous êtes derrière la cible.
 39	Visible avec une dague en main droite. Placé au coût de la frappe. S'allume quand l'énergie suffit.
 40	Visible avec une dague en main droite. Placé au coût de la frappe. S'allume quand l'énergie suffit. L'addon ne vérifie pas si vous êtes derrière la cible.
@@ -565,3 +562,11 @@
 569	Fond
 570	ne fonctionne que pour les voleurs — il est désactivé sur ce personnage.
 571	Voleurs uniquement — l'addon ne fonctionne pas sur ce personnage.
+572	Tant que l'amélioration est active : repère masqué, pas de signal.
+573	Tant que l'affaiblissement est sur la cible : repère masqué, pas de signal.
+574	Tout revient ce nombre de secondes avant la fin. 0 : quand il expire.
+575	Seulement sans l'amélioration
+576	Seulement sans l'affaiblissement sur la cible
+577	Rappeler avant la fin, secondes
+578	Tant que l'amélioration est active, le bouton est masqué.
+579	Tant que l'affaiblissement est sur la cible, le bouton est masqué.

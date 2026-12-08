@@ -32,9 +32,6 @@
 32	Видна несколько секунд после парирования. Горит, когда приём готов и энергии хватает.	Visible for a few seconds after a parry. Lit when the ability is ready and you have enough energy.
 33	Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда приём готов и энергии хватает.	Visible from the chosen number of combo points. Sits at the ability's cost. Lit when the ability is ready and you have enough energy.
 34	Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает.	Visible from the chosen number of combo points. Sits at the ability's cost. Lit when you have enough energy.
-35	Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает. Висит ли бафф, аддон не учитывает.	Visible from the chosen number of combo points. Sits at the ability's cost. Lit when you have enough energy. The addon does not check whether the buff is up.
-36	Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает. Висит ли дебафф на цели, аддон не учитывает.	Visible from the chosen number of combo points. Sits at the ability's cost. Lit when you have enough energy. The addon does not check whether the debuff is on the target.
-37	Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает. Висит ли кровотечение на цели, аддон не учитывает.	Visible from the chosen number of combo points. Sits at the ability's cost. Lit when you have enough energy. The addon does not check whether the bleed is already on the target.
 38	Видна с кинжалом в правой руке. Стоит на цене приёма. Горит, когда энергии хватает. Аддон не проверяет стоите ли вы за спиной цели.	Visible with a dagger in your main hand. Sits at the ability cost. Lit when you have enough energy. The addon does not check whether you are behind the target.
 39	Видна с кинжалом в правой руке. Стоит на цене удара. Горит, когда энергии хватает.	Visible with a dagger in your main hand. Sits at the strike cost. Lit when you have enough energy.
 40	Видна с кинжалом в правой руке. Стоит на цене удара. Горит, когда энергии хватает. Аддон не проверяет стоите ли вы за спиной цели.	Visible with a dagger in your main hand. Sits at the strike's cost. Lit when you have enough energy. The addon does not check whether you are behind the target.
@@ -565,3 +562,11 @@
 569	Фон	Background
 570	работает только для разбойника — на этом персонаже выключен.	works for rogues only — it is off on this character.
 571	Только для разбойника — на этом персонаже аддон не работает.	Rogues only — the addon does not work on this character.
+572	Пока бафф висит, засечка скрыта, сигналы молчат.	While the buff is up, the tick is hidden and cues are silent.
+573	Пока дебафф висит на цели, засечка скрыта, сигналы молчат.	While the debuff is on the target, the tick is hidden and cues are silent.
+574	За столько секунд до конца всё вернётся. 0 — когда спадёт.	Everything comes back this many seconds before it ends. 0: when it drops.
+575	Только если бафф не действует	Only while the buff is not up
+576	Только если дебаффа нет на цели	Only while the debuff is not on the target
+577	Напомнить до конца, секунд	Remind before it ends, seconds
+578	Пока бафф висит, кнопки нет.	While the buff is up, the button is hidden.
+579	Пока дебафф висит на цели, кнопки нет.	While the debuff is on the target, the button is hidden.

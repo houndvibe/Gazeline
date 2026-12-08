@@ -273,6 +273,11 @@ C_Container = {
 C_UnitAuras = {
     GetPlayerAuraBySpellID = function(sp) for _, a in ipairs(SMOKE_AURAS) do if a.spellId == sp then return a end end end,
     GetAuraDataByIndex = function(_, i) return SMOKE_AURAS[i] end,
+    -- 1.1.0: дебаффы на цели («Только если не действует»)
+    GetUnitAuraBySpellID = function(unit, sp)
+        local list = unit == "player" and SMOKE_AURAS or SMOKE_TARGET_AURAS
+        for _, a in ipairs(list or {}) do if a.spellId == sp then return a end end
+    end,
 }
 function UnitClass() return "Разбойник", SMOKE_CLASS or "ROGUE" end -- 2.18.0: smoke_warrior — другой класс
 function UnitExists() return true end
@@ -1263,6 +1268,47 @@ do
             .. " (expect plain: s=false x=false | s=true/true x=false ovS=true | s=true/false | s=true/true x=false"
             .. " | s=true/true x=true/true ovX=true | s=false x=false | hidden hidden; secret: curves decide)")
     end
+    -- 1.1.0: «Только если не действует»: Мясорубка (бафф на вас) и Ослабление доспеха (дебафф на цели)
+    do
+        local db = GazelineDB
+        local realKnown = IsPlayerSpell
+        IsPlayerSpell = function(id) if id == 6774 or id == 11198 then return true end return realKnown(id) end
+        db.sndEnabled, db.exposeEnabled, db.sndOverlay, db.exposeOverlay = true, true, true, true
+        db.sndAuraOnly, db.exposeAuraOnly, db.sndAuraRemind, db.exposeAuraRemind = true, true, 3, 3
+        ns.Options:Sync(); fire("SPELLS_CHANGED")
+        local function s(k) local st = ns.HUD:SkillState(k); return tostring(st.active) .. "/" .. tostring(st.lit) end
+        local function view()
+            return "s=" .. s("snd") .. " ovS=" .. tostring(O:IsShown("snd")) .. " x=" .. s("expose")
+                .. " ovX=" .. tostring(O:IsShown("expose"))
+        end
+        TARGET_CAST = nil
+        local savedAuras = SMOKE_AURAS
+        SMOKE_AURAS, SMOKE_TARGET_AURAS = {}, {}
+        setAndFire(60, 5); local none = view()
+        SMOKE_AURAS = { { spellId = 6774, expirationTime = GetTime() + 20 } }
+        SMOKE_TARGET_AURAS = { { spellId = 11198, expirationTime = GetTime() + 20 } }
+        fire("UNIT_AURA", "target"); setAndFire(60, 5); local up = view()
+        db.sndButtonAuraOnly, db.exposeButtonAuraOnly = true, true -- своя галочка кнопки
+        setAndFire(60, 5); local upBtn = view()
+        SMOKE_AURAS[1].expirationTime = GetTime() + 2
+        setAndFire(60, 5); local remind = view()
+        local dbg = ns.HUD:AuraDebugInfo()
+        db.sndAuraOnly, db.exposeAuraOnly = false, false
+        setAndFire(60, 5); local onlyBtn = view()
+        db.sndButtonAuraOnly, db.exposeButtonAuraOnly = false, false
+        setAndFire(60, 5); local off = view()
+        SMOKE_AURAS, SMOKE_TARGET_AURAS = savedAuras, nil
+        IsPlayerSpell = realKnown
+        db.sndEnabled, db.exposeEnabled, db.sndOverlay, db.exposeOverlay = false, false, false, false
+        ns.Options:Sync(); fire("SPELLS_CHANGED"); setAndFire(60, 1)
+        out("aura only: none " .. none .. " | up, tick only " .. up .. " | + button " .. upBtn .. " | 2s left " .. remind
+            .. " | button only " .. onlyBtn .. " | off " .. off
+            .. " (expect plain: none s=true/true ovS=true x=true/true ovX=true | tick only: s=true/true ovS=false"
+            .. " x=true/true ovX=false | + button: s=false/nil ovS=false x=false/nil ovX=false"
+            .. " | 2s left: s=true/true ovS=true x=false/nil ovX=false | button only: s=true/true ovS=true x=false/nil"
+            .. " ovX=true | off = none)")
+        out("aura debug: " .. tostring(dbg))
+    end
     -- 1.5.0: Удар в спину — кинжал в правой руке, 60 энергии
     do
         local db = GazelineDB
@@ -1912,6 +1958,41 @@ do
                 .. " | riposte+ss tint=" .. both .. " then " .. after .. " | not target " .. other .. " | " .. K:Describe()
                 .. " (expect /target nameplate5 /cast Коварный удар | face/ready tint=ss active=true (засечка выключена) | face/grey tint=nil (secret: ready, curve)"
                 .. " | -/hide | energy > cast | riposte then ss | -/hide)")
+        end
+        -- 1.1.0: «Только если бафф не действует» у кнопки: пока Мясорубка висит — кнопки нет при любом «Когда видна»
+        do
+            local sv = { db.sndEnabled, db.sndButton, db.sndButtonShow, db.sndButtonAuraOnly, db.sndAuraOnly }
+            local realKnown, realName, savedAuras = IsPlayerSpell, C_Spell.GetSpellName, SMOKE_AURAS
+            IsPlayerSpell = function(id) if id == 6774 then return true end return realKnown(id) end
+            C_Spell.GetSpellName = function(id) if id == 6774 then return "Мясорубка" end return realName(id) end
+            platesBy.target = p1
+            db.sndEnabled, db.sndButton, db.sndButtonShow, db.sndButtonAuraOnly, db.sndAuraOnly = true, true, "always", true, false
+            fire("SPELLS_CHANGED"); K:UpdateSpell(); K:Refresh()
+            local sb = r1.skills.snd
+            local function look() return (sb.face.shown and "face" or "-") .. "/" .. tostring(sb.look) end
+            SMOKE_AURAS = {}
+            setAndFire(60, 1); K:UpdateAll(); local none = look()
+            SMOKE_AURAS = { { spellId = 6774, expirationTime = GetTime() + 20 } }
+            setAndFire(60, 1); K:UpdateAll(); local up = look()
+            db.sndButtonShow = "visible"; setAndFire(60, 1); K:UpdateAll(); local upVisible = look()
+            db.sndButtonAuraOnly = false; setAndFire(60, 1); K:UpdateAll(); local optOff = look()
+            -- в бою игра молчит о баффе: прячем по своему таймеру от вашего применения
+            db.sndButtonAuraOnly = true; SMOKE_AURAS = {}
+            local savedCombat = ns.HUD.inCombat
+            ns.HUD.inCombat = true
+            setAndFire(60, 5); K:UpdateAll(); local silent = look()
+            fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-1", 6774); K:UpdateAll(); local timer = look()
+            ns.HUD.inCombat = false; setAndFire(60, 1); K:UpdateAll(); local outCombat = look()
+            ns.HUD.inCombat = savedCombat
+            local dbg = ns.HUD:AuraDebugInfo():match("snd casts=[^|]*") or "?"
+            SMOKE_AURAS = savedAuras
+            IsPlayerSpell, C_Spell.GetSpellName = realKnown, realName
+            db.sndEnabled, db.sndButton, db.sndButtonShow, db.sndButtonAuraOnly, db.sndAuraOnly = sv[1], sv[2], sv[3], sv[4], sv[5]
+            fire("SPELLS_CHANGED"); K:UpdateSpell(); K:Refresh(); K:UpdateAll()
+            out("snd button aura: none " .. none .. " | buff up (always) " .. up .. " | buff up (visible) " .. upVisible
+                .. " | option off " .. optOff .. " | combat, game silent " .. silent .. " | after own cast " .. timer
+                .. " | out of combat " .. outCombat .. " | " .. dbg
+                .. " (expect face/ready | -/hide | -/hide | face/ready | face/ready | -/hide | face/ready | casts=1 points=5 duration=21; secret: ready or curve)")
         end
         -- 0.23: «Ускользание» и зелье у полосы здоровья героя — только на неймплейте цели (2.0.0: сэйвы)
         SMOKE_EVASION = true; SMOKE_BAG[118] = 3

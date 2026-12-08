@@ -1791,6 +1791,73 @@ for _, sk in ipairs(L.SPEC_SKILLS) do
     table.insert(L.SKILLS, at, entry)
 end
 
+-- 1.1.0: «Только если не действует» — пока бафф (на вас) или дебафф (на цели) приёма висит, его засечка скрыта
+-- и сигналы молчат (<key>AuraOnly), кнопки нет (<key>ButtonAuraOnly — отдельно, в разделе «Кнопка»);
+-- за <key>AuraRemind / <key>ButtonAuraRemind секунд до конца — снова как обычно.
+-- unit — где висит; mine — считать только свой (кровотечения: чужая Рваная рана не мешает своей).
+L.AURA_SKILLS = {
+    { key = "snd",     unit = "player" },
+    { key = "rupture", unit = "target", mine = true },
+    { key = "expose",  unit = "target" },
+    { key = "garrote", unit = "target", mine = true },
+}
+for _, a in ipairs(L.AURA_SKILLS) do
+    for _, sk in ipairs(L.SKILLS) do
+        if sk.key == a.key then a.ids, a.name = sk.ids, sk.name end
+    end
+    L.DEFAULTS[a.key .. "AuraOnly"] = false
+    L.DEFAULTS[a.key .. "AuraRemind"] = 3
+    L.RANGES[a.key .. "AuraRemind"] = { 0, 10 }
+    L.DEFAULTS[a.key .. "ButtonAuraOnly"] = false
+    L.DEFAULTS[a.key .. "ButtonAuraRemind"] = 3
+    L.RANGES[a.key .. "ButtonAuraRemind"] = { 0, 10 }
+end
+function L.FindAuraSkill(key)
+    for _, a in ipairs(L.AURA_SKILLS) do if a.key == key then return a end end
+    return nil
+end
+
+-- 1.1.0: в бою игра может не сказать о баффе (GetPlayerAuraBySpellID → nil). Тогда Мясорубку засекаем сами — по своему
+-- применению: SpellDuration 185 — 6 с + 3 с за комбо-поинт (до 21 с); талант «Улучшенная Мясорубка» 14165/14166/14167 —
+-- +15 % за ранг (SpellEffect aura 108, данные клиента 1.60.1).
+L.SND_DURATION = { base = 6, perPoint = 3, max = 21 }
+L.IMPROVED_SND_IDS = { 14165, 14166, 14167 } -- ранг = номер в списке
+L.IMPROVED_SND_PCT = 15
+function L.SndDuration(points, talentRank)
+    local cp = math.max(1, math.min(L.MAX_COMBO, math.floor(tonumber(points) or 1)))
+    local d = math.min(L.SND_DURATION.max, L.SND_DURATION.base + L.SND_DURATION.perPoint * cp)
+    local rank = math.max(0, math.min(3, math.floor(tonumber(talentRank) or 0)))
+    return d * (1 + L.IMPROVED_SND_PCT * rank / 100)
+end
+
+-- Ответ игры и свой таймер вместе. Игра ответила баффом — верим ей. Ответа нет (nil или ошибка), а свой таймер
+-- идёт и useTimer (в бою — там игра прячет баффы) — бафф висит до timerEnd. Возвращает readOk, aura для L.AuraGate.
+function L.AuraWithTimer(readOk, aura, timerEnd, now, useTimer)
+    if readOk and aura ~= nil then return readOk, aura end
+    if useTimer and type(timerEnd) == "number" and type(now) == "number" and timerEnd > now then
+        return true, { expirationTime = timerEnd, isFromPlayerOrPlayerPet = true, fromTimer = true }
+    end
+    return readOk, aura
+end
+
+-- Висит ли бафф / дебафф приёма: "up" — да (сигналы прятать), "down" — нет или осталось не больше remind секунд,
+-- nil — неизвестно (сигналы как обычно). readOk — игра ответила без ошибки; aura — её ответ (AuraData или nil).
+-- Время конца скрыто или его нет — "up" без напоминания: что бафф висит, известно точно.
+function L.AuraGate(readOk, aura, now, remind, mineOnly)
+    if not readOk then return nil end
+    if aura == nil then return "down" end
+    if type(aura) ~= "table" or L.IsSecret(aura) then return nil end
+    if mineOnly then
+        local mine = aura.isFromPlayerOrPlayerPet
+        if L.IsSecret(mine) or mine == nil then return nil end
+        if not mine then return "down" end
+    end
+    local exp = aura.expirationTime
+    if L.IsSecret(exp) or type(exp) ~= "number" or exp <= 0 or type(now) ~= "number" then return "up" end
+    if exp - now <= (tonumber(remind) or 0) then return "down" end
+    return "up"
+end
+
 L.TABS = {
     { key = "general", name = "Общее" },
     { key = "energy",  name = "Полосы" },

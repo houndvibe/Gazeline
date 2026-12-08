@@ -91,7 +91,8 @@ function handlers.ADDON_LOADED(name)
     SafeRegisterUnit("UNIT_POWER_FREQUENT", "player")
     SafeRegisterUnit("UNIT_MAXPOWER", "player")
     SafeRegisterUnit("UNIT_DISPLAYPOWER", "player")
-    SafeRegisterUnit("UNIT_AURA", "player")
+    SafeRegisterUnit("UNIT_AURA", "player", "target") -- 1.1.0: и цель — дебаффы для «Только если не действует»
+    SafeRegisterUnit("UNIT_SPELLCAST_SUCCEEDED", "player") -- 1.1.0: своё применение Мясорубки — свой таймер баффа
     SafeRegisterUnit("UNIT_ATTACK_POWER", "player")
     -- Kick: каст цели начался / кончился / стал непрерываемым
     for _, e in ipairs(L.TARGET_CAST_EVENTS) do SafeRegisterUnit(e, "target") end
@@ -166,7 +167,12 @@ end
 function handlers.UNIT_DISPLAYPOWER() HUD:Refresh() end
 
 -- Poised и подобные эффекты меняют цену удара через ауры.
-function handlers.UNIT_AURA() HUD:UpdateCost() end
+function handlers.UNIT_SPELLCAST_SUCCEEDED(unit, _, spellID)
+    if unit == "player" then HUD:OnPlayerCast(spellID) end
+end
+function handlers.UNIT_AURA(unit)
+    if unit == "target" then HUD:UpdateMarkers() else HUD:UpdateCost() end -- 1.1.0: дебафф на цели
+end
 function handlers.BAG_UPDATE_DELAYED() HUD:UpdateMarkers() end -- 1.7.0: реагент Ослепления
 -- 1.7.0: цель вступила в бой / вышла из боя (Ошеломление)
 function handlers.UNIT_FLAGS(unit) if unit == "target" then HUD:UpdateMarkers() end end
@@ -210,6 +216,12 @@ SlashCmdList.GAZELINE = function(msg)
             local kb = ns.KickButtons:Describe()
             ns.db.debugKickButtons = kb
             ns.Print(kb)
+        end
+        if ns.HUD.AuraDebugInfo then -- 1.1.0: видит ли аддон баффы / дебаффы (в бою)
+            local ok, ad = pcall(ns.HUD.AuraDebugInfo, ns.HUD)
+            ad = ok and ad or ("auras: error " .. tostring(ad))
+            ns.db.debugAuras = ad
+            for part in ad:gmatch("[^|]+") do ns.Print(strtrim(part)) end
         end
         if ns.Saves and ns.Saves.DebugInfo then -- 2.10.2: перезарядка сэйвов
             local ok, sd = pcall(ns.Saves.DebugInfo, ns.Saves)

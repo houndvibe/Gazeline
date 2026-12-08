@@ -383,8 +383,8 @@ function K:UpdateRec(rec, targetPlate, targetHostile)
         if b and here and SkillOn(key) and b.btn:IsShown() and not L.ButtonHiddenByKey(db, key, keyShown) then
             st = SkillState(key, unit)
             local show = db[key .. "ButtonShow"]
-            if show == "always" and key ~= "kick" then st.active, st.outer = true, nil end -- у Kick — пока враг кастует
-            look, inner = L.SkillButtonLook(show, st.active, st.lit)
+            if show == "always" and key ~= "kick" and not st.hidden then st.active, st.outer = true, nil end -- у Kick — пока враг кастует
+            look, inner = L.SkillButtonLook(show, st.active, st.lit) -- 1.1.0: st.hidden (бафф висит) — кнопки нет при любом «Когда видна»
         end
         SetLook(b, look)
         if look ~= "hide" then

@@ -1171,6 +1171,30 @@ local STEALTH_ONLY_BUTTON_TIP = "Кнопка и оверлей — только
 
 local ButtonSection -- ниже
 
+-- 1.1.0: «Только если не действует» — у приёмов из L.AURA_SKILLS (Мясорубка, Рваная рана, Ослабление доспеха, Гаррота)
+-- Раздел засечки: <key>AuraOnly — засечка и сигналы; раздел «Кнопка»: <key>ButtonAuraOnly — только кнопка.
+local AURA_TIPS = {
+    player = "Пока бафф висит, засечка скрыта, сигналы молчат.",
+    target = "Пока дебафф висит на цели, засечка скрыта, сигналы молчат.",
+}
+local AURA_BUTTON_TIPS = {
+    player = "Пока бафф висит, кнопки нет.",
+    target = "Пока дебафф висит на цели, кнопки нет.",
+}
+local AURA_REMIND_TIP = "За столько секунд до конца всё вернётся. 0 — когда спадёт."
+local function AuraRows(p, key, prefix, deps)
+    local a = L.FindAuraSkill(key)
+    if not a then return end
+    local ak = key .. prefix .. "AuraOnly"
+    local tips = prefix == "" and AURA_TIPS or AURA_BUTTON_TIPS
+    local d = {}
+    for _, k in ipairs(deps or {}) do d[#d + 1] = k end
+    p:Check(ak, a.unit == "player" and "Только если бафф не действует" or "Только если дебаффа нет на цели",
+        { deps = deps, tooltip = tips[a.unit] })
+    d[#d + 1] = ak
+    p:Slider(key .. prefix .. "AuraRemind", "Напомнить до конца, секунд", { deps = d, tooltip = AURA_REMIND_TIP })
+end
+
 local function SkillPage(p, key, c)
     local mk = key .. "Marker"
     local md = { mk }
@@ -1179,6 +1203,7 @@ local function SkillPage(p, key, c)
     p:Note(c.marker, 2)
     if c.condition then c.condition(p) end
     p:Check(mk, "Показывать засечку")
+    AuraRows(p, key, "") -- 1.1.0: засечка и сигналы — и без засечки (свечение, полоса, оверлей, звук)
     p:Choice(key .. "MarkerStyle", "Вид засечки", L.MARKER_STYLES, { deps = md })
     p:Color(key .. "LineColor", "Цвет засечки", { deps = md, tooltip = LINE_COLOR_TIP })
     p:SubHeader("Свечение")
@@ -1207,6 +1232,7 @@ function ButtonSection(p, key, c)
     if c.buttonFirst then c.buttonFirst(p) end
     if c.buttonNote then p:Note(c.buttonNote, 2) end
     p:Check(bk, "Показывать кнопку", { tooltip = c.button })
+    AuraRows(p, key, "Button", bd) -- 1.0.0: кнопки нет, пока бафф / дебафф висит
     p:Choice(bk .. "Show", "Когда видна", L.BUTTON_SHOW, { deps = bd,
         tooltip = c.showTip or "Серая — засечка видна, но ещё не горит." })
     p:Choice(bk .. "Bar", "Рядом с полосой", L.BUTTON_BARS, { deps = bd,
@@ -1652,7 +1678,7 @@ local function BuildPages()
 
     p = NewPage(L.TabIndex("rupture")) -- Рваная рана
     SkillPage(p, "rupture", {
-        marker = "Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает. Висит ли кровотечение на цели, аддон не учитывает.",
+        marker = "Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает.",
         condition = function(sp)
             sp:Slider("ruptureMinCombo", "С какого числа комбо-поинтов", {
                 tooltip = "С этого числа поинтов засечка видна. Цвет полосы и кнопка — тоже." })
@@ -1666,7 +1692,7 @@ local function BuildPages()
     -- 1.4.0: Мясорубка и Ослабление доспеха — страницы 15 и 16, значки — после Рваной раны
     p = NewPage(L.TabIndex("snd")) -- Мясорубка
     SkillPage(p, "snd", {
-        marker = "Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает. Висит ли бафф, аддон не учитывает.",
+        marker = "Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает.",
         condition = function(sp)
             sp:Slider("sndMinCombo", "С какого числа комбо-поинтов", {
                 tooltip = "С этого числа поинтов засечка видна. Цвет полосы и кнопка — тоже." })
@@ -1679,7 +1705,7 @@ local function BuildPages()
 
     p = NewPage(L.TabIndex("expose")) -- Ослабление доспеха
     SkillPage(p, "expose", {
-        marker = "Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает. Висит ли дебафф на цели, аддон не учитывает.",
+        marker = "Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает.",
         condition = function(sp)
             sp:Slider("exposeMinCombo", "С какого числа комбо-поинтов", {
                 tooltip = "С этого числа поинтов засечка видна. Цвет полосы и кнопка — тоже." })

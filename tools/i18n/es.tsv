@@ -32,9 +32,6 @@
 32	Visible unos segundos tras una parada. Se ilumina cuando la habilidad está lista y tienes energía suficiente.
 33	Visible desde el número de puntos de combo elegido. Se sitúa en el coste de la habilidad. Se ilumina cuando la habilidad está lista y tienes energía suficiente.
 34	Visible desde el número de puntos de combo elegido. Se sitúa en el coste de la habilidad. Se ilumina cuando tienes energía suficiente.
-35	Visible desde el número de puntos de combo elegido. Se sitúa en el coste de la habilidad. Se ilumina cuando tienes energía suficiente. El accesorio no comprueba si el beneficio está activo.
-36	Visible desde el número de puntos de combo elegido. Se sitúa en el coste de la habilidad. Se ilumina cuando tienes energía suficiente. El accesorio no comprueba si el perjuicio está en el objetivo.
-37	Visible desde el número de puntos de combo elegido. Se sitúa en el coste de la habilidad. Se ilumina cuando tienes energía suficiente. El accesorio no comprueba si el sangrado ya está en el objetivo.
 38	Visible con una daga en la mano principal. Se sitúa en el coste de la habilidad. Se ilumina cuando tienes energía suficiente. El accesorio no comprueba si estás detrás del objetivo.
 39	Visible con una daga en la mano principal. Se sitúa en el coste del golpe. Se ilumina cuando tienes energía suficiente.
 40	Visible con una daga en la mano principal. Se sitúa en el coste del golpe. Se ilumina cuando tienes energía suficiente. El accesorio no comprueba si estás detrás del objetivo.
@@ -565,3 +562,11 @@
 569	Fondo
 570	solo funciona para pícaros: en este personaje está desactivado.
 571	Solo para pícaros: el accesorio no funciona en este personaje.
+572	Mientras el beneficio esté activo: marca oculta, sin avisos.
+573	Mientras el perjuicio esté en el objetivo: marca oculta, sin avisos.
+574	Todo vuelve tantos segundos antes del final. 0: cuando termine.
+575	Solo sin el beneficio activo
+576	Solo sin el perjuicio en el objetivo
+577	Avisar antes del final, segundos
+578	Mientras el beneficio esté activo, el botón está oculto.
+579	Mientras el perjuicio esté en el objetivo, el botón está oculto.

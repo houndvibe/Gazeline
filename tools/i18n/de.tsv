@@ -32,9 +32,6 @@
 32	Einige Sekunden nach einer Parade sichtbar. Leuchtet, wenn die Fähigkeit bereit ist und die Energie reicht.
 33	Ab der gewählten Zahl an Combopunkten sichtbar. Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Fähigkeit bereit ist und die Energie reicht.
 34	Ab der gewählten Zahl an Combopunkten sichtbar. Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Energie reicht.
-35	Ab der gewählten Zahl an Combopunkten sichtbar. Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Energie reicht. Ob der Buff aktiv ist, prüft das Addon nicht.
-36	Ab der gewählten Zahl an Combopunkten sichtbar. Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Energie reicht. Ob der Debuff auf dem Ziel liegt, prüft das Addon nicht.
-37	Ab der gewählten Zahl an Combopunkten sichtbar. Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Energie reicht. Ob die Blutung schon auf dem Ziel liegt, prüft das Addon nicht.
 38	Mit einem Dolch in der Waffenhand sichtbar. Steht bei den Kosten der Fähigkeit. Leuchtet, wenn die Energie reicht. Ob du hinter dem Ziel stehst, prüft das Addon nicht.
 39	Mit einem Dolch in der Waffenhand sichtbar. Steht bei den Kosten des Angriffs. Leuchtet, wenn die Energie reicht.
 40	Mit einem Dolch in der Waffenhand sichtbar. Steht bei den Kosten des Angriffs. Leuchtet, wenn die Energie reicht. Ob du hinter dem Ziel stehst, prüft das Addon nicht.
@@ -565,3 +562,11 @@
 569	Hintergrund
 570	funktioniert nur für Schurken – auf diesem Charakter ist es aus.
 571	Nur für Schurken – auf diesem Charakter funktioniert das Addon nicht.
+572	Solange der Buff aktiv ist: Markierung aus, keine Signale.
+573	Solange der Debuff auf dem Ziel ist: Markierung aus, keine Signale.
+574	So viele Sekunden vor dem Ende kommt alles zurück. 0: wenn er ausläuft.
+575	Nur ohne aktiven Buff
+576	Nur ohne Debuff auf dem Ziel
+577	Erinnern vor Ende, Sekunden
+578	Solange der Buff aktiv ist, ist die Taste ausgeblendet.
+579	Solange der Debuff auf dem Ziel ist, ist die Taste ausgeblendet.

@@ -400,7 +400,7 @@
 405	Neben der Leiste
 406	Ab Combopunkten
 407	Von Grund auf
-408	Ab dieser Zahl an Punkten ist die Markierung sichtbar. Leistenfarbe und Button ebenso.
+408	Ab so vielen Punkten ist die Markierung sichtbar. Die Leistenfarbe auch.
 409	Alle Einstellungen zurücksetzen
 410	Einstellungen zurücksetzen? Alles wird ausgeschaltet. Sprache und Profile bleiben.
 411	Entladung
@@ -570,3 +570,4 @@
 577	Erinnern vor Ende, Sekunden
 578	Solange der Buff aktiv ist, ist die Taste ausgeblendet.
 579	Solange der Debuff auf dem Ziel ist, ist die Taste ausgeblendet.
+580	Ab so vielen Punkten ist die Taste aktiv. Unabhängig von der Markierung.

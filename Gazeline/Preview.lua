@@ -783,6 +783,7 @@ function P:Animate()
         elseif skillBtnOn[key] then
             local st = state[key]
             local active = st.active
+            if st.buttonActive ~= nil then active = st.buttonActive end -- 1.0.0: у добивающих — свои поинты
             if db[key .. "ButtonShow"] == "always" and key ~= "kick" then active = true end
             look = L.SkillButtonLook(db[key .. "ButtonShow"], active, st.lit)
             if allButtons then look = "ready" end

@@ -2091,6 +2091,44 @@ do
     check("timer: out of combat game nil is final", select(2, L.AuraWithTimer(true, nil, 120, 100, false)) == nil)
     check("timer: expired or none", select(2, L.AuraWithTimer(true, nil, 90, 100, true)) == nil
         and select(2, L.AuraWithTimer(true, nil, nil, 100, true)) == nil)
+    -- 1.0.0: своё число комбо-поинтов у кнопок добивающих
+    check("button min combo: finishers", L.IS_FINISHER.evis and L.IS_FINISHER.snd and L.IS_FINISHER.deathmark
+        and not L.IS_FINISHER.ss and L.DEFAULTS.ruptureButtonMinCombo == L.DEFAULTS.ruptureMinCombo
+        and L.DEFAULTS.evisButtonMinCombo == 5 and L.RANGES.sndButtonMinCombo[1] == 1)
+    local old = L.ApplyDefaults({ version = 3, evisMinCombo = 3, kidneyMinCombo = 2, sndButtonMinCombo = 4, sndMinCombo = 1 })
+    check("button min combo: old settings keep the tick's number", old.evisButtonMinCombo == 3 and old.kidneyButtonMinCombo == 2
+        and old.sndButtonMinCombo == 4 and old.ruptureButtonMinCombo == L.DEFAULTS.ruptureMinCombo)
+    local fresh = L.ApplyDefaults({})
+    check("button min combo: new install = defaults", fresh.evisButtonMinCombo == 5 and fresh.sndButtonMinCombo == 1)
+    local pdb = L.ApplyDefaults({})
+    L.ApplyProfile(pdb, { evisMinCombo = 3, exposeMinCombo = 4, exposeButtonMinCombo = 2 })
+    check("button min combo: old profile keeps the tick's number", pdb.evisButtonMinCombo == 3 and pdb.exposeButtonMinCombo == 2
+        and pdb.kidneyButtonMinCombo == L.DEFAULTS.kidneyMinCombo)
+    check("button min combo: in profiles", L.MakeProfile(pdb).evisButtonMinCombo == 3)
+    local ps = L.PreviewSkillStates({ energy = 100, combo = 2 }, { evisEnabled = true, evisMinCombo = 5, evisButtonMinCombo = 2,
+        sndEnabled = true, sndMinCombo = 1, sndButtonMinCombo = 3, deathmarkEnabled = true, deathmarkMinCombo = 1,
+        deathmarkButtonMinCombo = 4 })
+    check("button min combo: preview", ps.evis.active == false and ps.evis.buttonActive == true
+        and ps.snd.active == true and ps.snd.buttonActive == false and ps.kidney.buttonActive == false
+        and ps.deathmark.buttonActive == false)
+    -- 1.0.0: свой отсчёт дебаффов на цели
+    check("aura duration: rupture 6 + 2 per point, max 16", L.AuraDuration("rupture", 1) == 8 and L.AuraDuration("rupture", 5) == 16
+        and L.AuraDuration("rupture", 5, 0, true) == 20 and L.AuraDuration("rupture", nil) == 8)
+    check("aura duration: garrote 18 (+6), expose 30", L.AuraDuration("garrote", 5) == 18 and L.AuraDuration("garrote", 1, 0, true) == 24
+        and L.AuraDuration("expose", 3) == 30 and L.AuraDuration("expose", 3, 0, true) == 30)
+    check("aura duration: snd same as SndDuration", L.AuraDuration("snd", 5, 3) == L.SndDuration(5, 3)
+        and L.AuraDuration("snd", 2, 0) == 12 and L.AuraDuration("kidney", 5) == nil)
+    local tt = { ends = 120, guid = "G1", serial = 4 }
+    check("own timer: same target by guid", L.OwnTimerEnd(tt, "target", "G1", 9) == 120)
+    check("own timer: other target", L.OwnTimerEnd(tt, "target", "G2", 4) == nil)
+    check("own timer: guid hidden -> same target serial", L.OwnTimerEnd(tt, "target", nil, 4) == 120
+        and L.OwnTimerEnd(tt, "target", nil, 5) == nil
+        and L.OwnTimerEnd({ ends = 120, serial = 2 }, "target", "G1", 2) == 120)
+    check("own timer: player buff ignores target", L.OwnTimerEnd(tt, "player", "G9", 1) == 120
+        and L.OwnTimerEnd(nil, "target", "G1", 4) == nil and L.OwnTimerEnd({}, "player") == nil)
+    check("landed: points changed -> hit", L.AuraLanded(5, 0, 100, 100.2) == "hit" and L.AuraLanded(0, 1, 100, 100.2) == "hit")
+    check("landed: unchanged -> wait, then miss", L.AuraLanded(5, 5, 100, 101) == nil and L.AuraLanded(5, 5, 100, 102) == "miss")
+    check("landed: points unknown -> nil", L.AuraLanded(nil, 0, 100, 103) == nil and L.AuraLanded(5, nil, 100, 103) == nil)
     check("timer: game error -> timer", select(2, L.AuraWithTimer(false, nil, 120, 100, true)).expirationTime == 120)
     check("aura settings in profiles", L.MakeProfile(L.ApplyDefaults({ ruptureAuraOnly = true })).ruptureAuraOnly == true)
 end

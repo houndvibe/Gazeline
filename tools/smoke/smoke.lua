@@ -1094,7 +1094,7 @@ do
     GazelineDB.evisMarker = true; GazelineDB.evisOverlayMinCombo = 5
     local sliderFound = false
     for _, r in ipairs(ALL) do if r.labelText == "С какого числа комбо-поинтов" then sliderFound = (sliderFound or 0) + 1 end end
-    out("  'С какого числа комбо-поинтов' rows: " .. tostring(sliderFound) .. " (expect 7: two on Eviscerate + Kidney, Rupture, Slice and Dice, Expose Armor, Death Mark)")
+    out("  'С какого числа комбо-поинтов' rows: " .. tostring(sliderFound) .. " (expect 13: two on Eviscerate + Kidney, Rupture, Slice and Dice, Expose Armor, Death Mark + one on each of their buttons)")
     -- 0.13: Shank — черта 75 (ранг 2), горит ниже неё, когда приём готов
     ns.HUD.inCombat = true
     GazelineDB.shankSound = true; GazelineDB.shankOverlaySound = false
@@ -1231,8 +1231,8 @@ do
         setAndFire(20, 1); local low = both()
         setAndFire(60, 4); local c4 = both()
         setAndFire(60, 5); local c5 = both() .. " ovR=" .. tostring(O:IsShown("rupture"))
-        db.kidneyMinCombo = 3; setAndFire(60, 2); local k3 = s("kidney")
-        db.kidneyMinCombo = 1
+        db.kidneyMinCombo, db.kidneyButtonMinCombo = 3, 3; setAndFire(60, 2); local k3 = s("kidney") -- 1.0.0: и у кнопки
+        db.kidneyMinCombo, db.kidneyButtonMinCombo = 1, 1
         known = false; fire("SPELLS_CHANGED"); setAndFire(60, 5); local unknown = both()
         IsPlayerSpell = realKnown
         db.kidneyEnabled, db.ruptureEnabled, db.kidneyOverlay, db.ruptureOverlay = false, false, false, false
@@ -1308,6 +1308,63 @@ do
             .. " | 2s left: s=true/true ovS=true x=false/nil ovX=false | button only: s=true/true ovS=true x=false/nil"
             .. " ovX=true | off = none)")
         out("aura debug: " .. tostring(dbg))
+    end
+    -- 1.0.0: у кнопки добивающего — своё число комбо-поинтов (засечка Мясорубки с 1, кнопка с 3; Потрошение: засечка 5, кнопка 2)
+    do
+        local db = GazelineDB
+        local realKnown = IsPlayerSpell
+        IsPlayerSpell = function(id) if id == 6774 then return true end return realKnown(id) end
+        local sv = { db.sndEnabled, db.sndMinCombo, db.sndButtonMinCombo, db.evisEnabled, db.evisMinCombo, db.evisButtonMinCombo }
+        db.sndEnabled, db.sndMinCombo, db.sndButtonMinCombo = true, 1, 3
+        db.evisEnabled, db.evisMinCombo, db.evisButtonMinCombo = true, 5, 2
+        ns.Options:Sync(); fire("SPELLS_CHANGED")
+        local function st(k)
+            local x = ns.HUD:SkillState(k)
+            return tostring(x.active) .. "/" .. tostring(x.lit)
+        end
+        local function view(c)
+            setAndFire(60, c)
+            return c .. "cp btn s=" .. st("snd") .. " e=" .. st("evis")
+        end
+        local r1, r2, r3, r5 = view(1), view(2), view(3), view(5)
+        IsPlayerSpell = realKnown
+        db.sndEnabled, db.sndMinCombo, db.sndButtonMinCombo, db.evisEnabled, db.evisMinCombo, db.evisButtonMinCombo =
+            sv[1], sv[2], sv[3], sv[4], sv[5], sv[6]
+        ns.Options:Sync(); fire("SPELLS_CHANGED"); setAndFire(60, 1)
+        out("finisher button combo: " .. r1 .. " | " .. r2 .. " | " .. r3 .. " | " .. r5
+            .. " (expect btn snd false then true from 3; evis false at 1, true from 2; plain lit true; secret: active nil)")
+    end
+    -- 1.0.0: в бою игра молчит о дебаффе на цели — свой отсчёт от вашей Рваной раны (только для той цели; промах — сброс)
+    do
+        local db = GazelineDB
+        local realKnown = IsPlayerSpell
+        IsPlayerSpell = function(id) if id == 11275 then return true end return realKnown(id) end
+        db.ruptureEnabled, db.ruptureButtonAuraOnly, db.ruptureButtonAuraRemind = true, true, 0
+        ns.Options:Sync(); fire("SPELLS_CHANGED")
+        local function s()
+            local st = ns.HUD:SkillState("rupture")
+            return st.hidden and "hidden" or (tostring(st.active) .. "/" .. tostring(st.lit))
+        end
+        local savedTargetAuras, savedGuid, savedNow, savedCombat = SMOKE_TARGET_AURAS, TARGET_GUID, SMOKE_NOW, ns.HUD.inCombat
+        SMOKE_TARGET_AURAS = {}
+        ns.HUD.inCombat = true
+        setAndFire(60, 5); local before = s()
+        fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-r1", 11275); setAndFire(60, 0); local cast = s()
+        TARGET_GUID = "Creature-other"; fire("PLAYER_TARGET_CHANGED"); setAndFire(60, 5); local other = s()
+        TARGET_GUID = savedGuid; fire("PLAYER_TARGET_CHANGED"); setAndFire(60, 0); local back = s()
+        SMOKE_NOW = SMOKE_NOW + 17; setAndFire(60, 5); local expired = s()
+        SMOKE_NOW = SMOKE_NOW + 1 -- поинты набраны не перед самым ударом
+        fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-r2", 11275); setAndFire(60, 5); local missWait = s()
+        SMOKE_NOW = SMOKE_NOW + 2; setAndFire(60, 5); local miss = s()
+        local dbg = ns.HUD:AuraDebugInfo():match("rupture casts=[^|]*") or "?"
+        SMOKE_TARGET_AURAS, TARGET_GUID, SMOKE_NOW, ns.HUD.inCombat = savedTargetAuras, savedGuid, savedNow, savedCombat
+        IsPlayerSpell = realKnown
+        db.ruptureEnabled, db.ruptureButtonAuraOnly, db.ruptureButtonAuraRemind = false, false, 3
+        ns.Options:Sync(); fire("SPELLS_CHANGED"); setAndFire(60, 1)
+        out("rupture own timer: before " .. before .. " | after cast " .. cast .. " | other target " .. other
+            .. " | back " .. back .. " | 17s later " .. expired .. " | cast, points kept " .. missWait .. " | 2s later " .. miss
+            .. " | " .. dbg .. " (expect true/true | hidden | true/true | hidden | true/true | hidden | true/true"
+            .. " | casts=2 points=5 duration=16 miss=1; secret: lit nil)")
     end
     -- 1.5.0: Удар в спину — кинжал в правой руке, 60 энергии
     do
@@ -1447,7 +1504,7 @@ do
         end
         local savedStealth = SMOKE_STEALTH
         db.hemorrhageEnabled, db.ghostlyEnabled, db.deathmarkEnabled, db.premeditationEnabled, db.preparationEnabled = true, true, true, true, true
-        db.deathmarkMinCombo, db.deathmarkOverlay = 3, true
+        db.deathmarkMinCombo, db.deathmarkButtonMinCombo, db.deathmarkOverlay = 3, 3, true
         ns.Options:Sync(); fire("SPELLS_CHANGED")
         local function b(k) local st = ns.HUD:SkillState(k); return tostring(st.active) .. "/" .. tostring(st.lit) end
         SMOKE_STEALTH = false; fire("UPDATE_STEALTH")
@@ -1460,7 +1517,7 @@ do
         onCD = true; setAndFire(100, 3); local cd = "ghost " .. b("ghostly") .. " prep " .. b("preparation")
         IsPlayerSpell, C_Spell.GetSpellCooldown, SMOKE_STEALTH = realKnown, realCD, savedStealth
         db.hemorrhageEnabled, db.ghostlyEnabled, db.deathmarkEnabled, db.premeditationEnabled, db.preparationEnabled = false, false, false, false, false
-        db.deathmarkMinCombo, db.deathmarkOverlay = 1, false
+        db.deathmarkMinCombo, db.deathmarkButtonMinCombo, db.deathmarkOverlay = 1, 1, false
         ns.Options:Sync(); fire("SPELLS_CHANGED"); fire("UPDATE_STEALTH"); setAndFire(60, 1)
         out("subtlety skills: e=100 cp=2 " .. two .. " | cp=3 " .. three .. " | e=30 " .. low .. " | stealth " .. stealth
             .. " | cooldown " .. cd .. " | side27=" .. SIDE_TIP(27) .. " side31=" .. SIDE_TIP(31)

@@ -1170,6 +1170,9 @@ local STEALTH_ONLY_TIP = "Засечка, цвет полосы, кнопка и
 local STEALTH_ONLY_BUTTON_TIP = "Кнопка и оверлей — только в незаметности. Без галочки — всегда."
 
 local ButtonSection -- ниже
+-- 1.0.0: у добивающих число поинтов засечки и кнопки — раздельно
+local MARKER_COMBO_TIP = "С этого числа поинтов засечка видна. Цвет полосы — тоже."
+local BUTTON_COMBO_TIP = "С этого числа поинтов кнопка активна. Отдельно от засечки."
 
 -- 1.1.0: «Только если не действует» — у приёмов из L.AURA_SKILLS (Мясорубка, Рваная рана, Ослабление доспеха, Гаррота)
 -- Раздел засечки: <key>AuraOnly — засечка и сигналы; раздел «Кнопка»: <key>ButtonAuraOnly — только кнопка.
@@ -1232,6 +1235,9 @@ function ButtonSection(p, key, c)
     if c.buttonFirst then c.buttonFirst(p) end
     if c.buttonNote then p:Note(c.buttonNote, 2) end
     p:Check(bk, "Показывать кнопку", { tooltip = c.button })
+    if L.IS_FINISHER[key] then -- 1.0.0: своё число поинтов у кнопки добивающего
+        p:Slider(bk .. "MinCombo", "С какого числа комбо-поинтов", { deps = bd, tooltip = BUTTON_COMBO_TIP })
+    end
     AuraRows(p, key, "Button", bd) -- 1.0.0: кнопки нет, пока бафф / дебафф висит
     p:Choice(bk .. "Show", "Когда видна", L.BUTTON_SHOW, { deps = bd,
         tooltip = c.showTip or "Серая — засечка видна, но ещё не горит." })
@@ -1602,7 +1608,7 @@ local function BuildPages()
         marker = "Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает.",
         condition = function(sp)
             sp:Slider("evisMinCombo", "С какого числа комбо-поинтов", {
-                tooltip = "С этого числа поинтов засечка видна. Цвет полосы и кнопка — тоже." })
+                tooltip = MARKER_COMBO_TIP })
         end,
         glow = "evisGlow", glowLabel = "Свечение, когда засечка горит",
         sound = "evisSound", soundId = "evisSoundId", soundLabel = "Звук, когда засечка загорается",
@@ -1668,7 +1674,7 @@ local function BuildPages()
         marker = "Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда приём готов и энергии хватает.",
         condition = function(sp)
             sp:Slider("kidneyMinCombo", "С какого числа комбо-поинтов", {
-                tooltip = "С этого числа поинтов засечка видна. Цвет полосы и кнопка — тоже." })
+                tooltip = MARKER_COMBO_TIP })
         end,
         glow = "kidneyGlow", glowLabel = "Свечение, когда засечка горит",
         sound = "kidneySound", soundId = "kidneySoundId", soundLabel = "Звук, когда засечка загорается",
@@ -1681,7 +1687,7 @@ local function BuildPages()
         marker = "Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает.",
         condition = function(sp)
             sp:Slider("ruptureMinCombo", "С какого числа комбо-поинтов", {
-                tooltip = "С этого числа поинтов засечка видна. Цвет полосы и кнопка — тоже." })
+                tooltip = MARKER_COMBO_TIP })
         end,
         glow = "ruptureGlow", glowLabel = "Свечение, когда засечка горит",
         sound = "ruptureSound", soundId = "ruptureSoundId", soundLabel = "Звук, когда засечка загорается",
@@ -1695,7 +1701,7 @@ local function BuildPages()
         marker = "Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает.",
         condition = function(sp)
             sp:Slider("sndMinCombo", "С какого числа комбо-поинтов", {
-                tooltip = "С этого числа поинтов засечка видна. Цвет полосы и кнопка — тоже." })
+                tooltip = MARKER_COMBO_TIP })
         end,
         glow = "sndGlow", glowLabel = "Свечение, когда засечка горит",
         sound = "sndSound", soundId = "sndSoundId", soundLabel = "Звук, когда засечка загорается",
@@ -1708,7 +1714,7 @@ local function BuildPages()
         marker = "Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает.",
         condition = function(sp)
             sp:Slider("exposeMinCombo", "С какого числа комбо-поинтов", {
-                tooltip = "С этого числа поинтов засечка видна. Цвет полосы и кнопка — тоже." })
+                tooltip = MARKER_COMBO_TIP })
         end,
         glow = "exposeGlow", glowLabel = "Свечение, когда засечка горит",
         sound = "exposeSound", soundId = "exposeSoundId", soundLabel = "Звук, когда засечка загорается",
@@ -1745,7 +1751,7 @@ local function BuildPages()
                 marker = sk.marker, first = stealthCheck,
                 condition = sk.minCombo and function(sp) -- 1.10.0: Метка смерти
                     sp:Slider(key .. "MinCombo", "С какого числа комбо-поинтов", {
-                        tooltip = "С этого числа поинтов засечка видна. Цвет полосы и кнопка — тоже." })
+                        tooltip = MARKER_COMBO_TIP })
                 end or nil,
                 glow = key .. "Glow", glowLabel = "Свечение, когда засечка горит",
                 sound = key .. "Sound", soundId = key .. "SoundId", soundLabel = "Звук, когда засечка загорается",

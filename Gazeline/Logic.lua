@@ -780,6 +780,29 @@ for _, p in ipairs(L.SAVE_KEYS) do -- 2.0.0: сэйвы (у «Ускользан
     L.RANGES[p .. "ButtonY"] = { -150, 150 }
     L.RANGES[p .. "ButtonHealth"] = { 5, 100 }
 end
+-- 1.0.0: у кнопки добивающего — своё «с какого числа комбо-поинтов» (<key>ButtonMinCombo), по умолчанию как у засечки.
+-- Раньше кнопка жила по числу поинтов засечки; при входе и загрузке старого профиля берётся оно (L.CopyButtonMinCombo).
+L.FINISHER_KEYS = { "evis", "kidney", "rupture", "snd", "expose" }
+for _, sk in ipairs(L.SPEC_SKILLS) do
+    if sk.minCombo then L.FINISHER_KEYS[#L.FINISHER_KEYS + 1] = sk.key end
+end
+L.IS_FINISHER = {}
+for _, p in ipairs(L.FINISHER_KEYS) do
+    L.IS_FINISHER[p] = true
+    L.DEFAULTS[p .. "ButtonMinCombo"] = L.DEFAULTS[p .. "MinCombo"]
+    L.RANGES[p .. "ButtonMinCombo"] = { 1, 5 }
+end
+-- Нет своего числа у кнопки (настройки или профиль до 1.0.0) — взять число засечки из src. → сколько скопировано.
+function L.CopyButtonMinCombo(db, src)
+    local n = 0
+    for _, p in ipairs(L.FINISHER_KEYS) do
+        if src[p .. "ButtonMinCombo"] == nil and src[p .. "MinCombo"] ~= nil then
+            db[p .. "ButtonMinCombo"] = src[p .. "MinCombo"]
+            n = n + 1
+        end
+    end
+    return n
+end
 for _, p in ipairs(L.SKILL_KEYS) do -- 1.1.0: кнопки всех приёмов — как у Kick
     L.RANGES[p .. "ButtonSize"] = L.RANGES[p .. "ButtonSize"] or { 16, 48 }
     L.RANGES[p .. "ButtonX"] = L.RANGES[p .. "ButtonX"] or { -200, 200 }
@@ -1543,6 +1566,9 @@ function L.ApplyDefaults(db, defaults)
         db[p .. "Border"] = nil
     end
 
+    -- 1.0.0: своё число комбо-поинтов у кнопок добивающих — сначала как у засечки (кнопки не сдвигаются)
+    L.CopyButtonMinCombo(db, db)
+
     -- 0.8: порядок элементов заменил галочку «Под полоской здоровья». 0.19: + имя и кастбар врага.
     db.layout = L.UpgradeLayout(db.layout) or db.layout
     if not L.ValidLayout(db.layout) then
@@ -1828,6 +1854,59 @@ function L.SndDuration(points, talentRank)
     local d = math.min(L.SND_DURATION.max, L.SND_DURATION.base + L.SND_DURATION.perPoint * cp)
     local rank = math.max(0, math.min(3, math.floor(tonumber(talentRank) or 0)))
     return d * (1 + L.IMPROVED_SND_PCT * rank / 100)
+end
+
+-- 1.0.0: свой отсчёт и для дебаффов на цели — в бою игра прячет и их (функции «аура по заклинанию» в описании API
+-- помечены RequiresNonSecretAura). Длительности — SpellDuration (сборка 1.60.1): Рваная рана 6 с + 2 с за поинт,
+-- не больше 16; Гаррота 18; Ослабление доспеха 30. Талант Forever «Blood Splatter» (1329256): +4 с Рваной ране,
+-- +6 с Гарроте (SpellEffect: аура 107, длительность).
+L.BLOOD_SPLATTER_ID = 1329256
+L.AURA_DURATION = {
+    snd     = { base = 6, perPoint = 3, max = 21, pctIds = L.IMPROVED_SND_IDS, pct = L.IMPROVED_SND_PCT },
+    rupture = { base = 6, perPoint = 2, max = 16, flatId = L.BLOOD_SPLATTER_ID, flat = 4 },
+    garrote = { base = 18, flatId = L.BLOOD_SPLATTER_ID, flat = 6 },
+    expose  = { base = 30 },
+}
+-- Длительность в секундах: points — комбо-поинты на момент применения, pctRank — ранг таланта «+N %»,
+-- flatKnown — выучен ли талант «+N с». nil — приём без своего отсчёта.
+function L.AuraDuration(key, points, pctRank, flatKnown)
+    local d = L.AURA_DURATION[key]
+    if not d then return nil end
+    local sec = d.base
+    if d.perPoint then
+        local cp = math.max(1, math.min(L.MAX_COMBO, math.floor(tonumber(points) or 1)))
+        sec = math.min(d.max or math.huge, d.base + d.perPoint * cp)
+    end
+    if d.pctIds then
+        local rank = math.max(0, math.min(#d.pctIds, math.floor(tonumber(pctRank) or 0)))
+        sec = sec * (1 + d.pct * rank / 100)
+    end
+    if flatKnown and d.flat then sec = sec + d.flat end
+    return sec
+end
+
+-- Конец своего отсчёта, если он про эту цель. t = { ends, guid, serial }: guid цели на момент применения
+-- (nil — игра его скрыла), serial — номер смены цели. Отсчёт бафа на вас (unit "player") — без проверки цели.
+function L.OwnTimerEnd(t, unit, guid, serial)
+    if type(t) ~= "table" or type(t.ends) ~= "number" then return nil end
+    if unit == "target" then
+        if t.guid ~= nil and guid ~= nil then
+            if t.guid ~= guid then return nil end
+        elseif t.serial ~= serial then
+            return nil
+        end
+    end
+    return t.ends
+end
+
+-- Промах: добивающий приём (и Гаррота) меняет комбо-поинты, если попал. Поинты не изменились за 1,5 с — не попал.
+-- → "hit", "miss" или nil (ещё ждём / поинты неизвестны).
+L.AURA_MISS_WINDOW = 1.5
+function L.AuraLanded(pointsAtCast, pointsNow, castAt, now)
+    if type(pointsAtCast) ~= "number" or type(pointsNow) ~= "number" then return nil end
+    if pointsNow ~= pointsAtCast then return "hit" end
+    if type(castAt) == "number" and type(now) == "number" and now - castAt > L.AURA_MISS_WINDOW then return "miss" end
+    return nil
 end
 
 -- Ответ игры и свой таймер вместе. Игра ответила баффом — верим ей. Ответа нет (nil или ошибка), а свой таймер
@@ -2570,9 +2649,17 @@ function L.PreviewSkillStates(scene, db)
             lit = v >= L.GOUGE_FALLBACK_COST },
     }
     for _, sk in ipairs(L.SPEC_SKILLS) do -- 1.7.0
-        local active = L.SpecSkillActive(sk, db, PREVIEW_GAME)
+        local base = L.SpecSkillActive(sk, db, PREVIEW_GAME)
+        local active = base
         if sk.minCombo then active = active and n >= (tonumber(db[sk.key .. "MinCombo"]) or sk.minCombo) end
         states[sk.key] = { active = active, lit = v >= sk.cost }
+        if sk.minCombo then
+            states[sk.key].buttonActive = base and n >= (tonumber(db[sk.key .. "ButtonMinCombo"]) or sk.minCombo) or false
+        end
+    end
+    -- 1.0.0: кнопки добивающих — со своего числа поинтов (<key>ButtonMinCombo)
+    for _, key in ipairs({ "evis", "kidney", "rupture", "snd", "expose" }) do
+        states[key].buttonActive = on(key) and n >= (tonumber(db[key .. "ButtonMinCombo"]) or 1) or false
     end
     return states
 end
@@ -2702,6 +2789,7 @@ function L.ApplyProfile(db, data)
         end
     end
     db.buttonOffsetsCentered = true -- сдвиги в профиле уже от середины (профили появились после 0.23.7)
+    L.CopyButtonMinCombo(db, data) -- профиль до 1.0.0: кнопка — с числа поинтов засечки, как было
     -- профиль до 1.1.0: сдвиг Kick там — от кастбара на месте игры; пересчитать, как при входе (L.MigrateKickButtonBar)
     if data.kickButtonBar == nil and data.kickButtonY ~= nil then db.kickButtonBar = nil end
     -- профиль до 2.17.0: галочка рамки — как при входе (L.ApplyDefaults переносит её в стиль)

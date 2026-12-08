@@ -400,7 +400,7 @@
 405	Près de la barre
 406	À partir de points de combo
 407	Partir de zéro
-408	À partir de ce nombre de points, le repère est visible. La couleur de la barre et le bouton aussi.
+408	À partir de ce nombre de points, le repère est visible. La couleur de la barre aussi.
 409	Réinitialiser tous les réglages
 410	Réinitialiser les réglages ? Tout sera désactivé. La langue et les profils sont conservés.
 411	Fulmination
@@ -570,3 +570,4 @@
 577	Rappeler avant la fin, secondes
 578	Tant que l'amélioration est active, le bouton est masqué.
 579	Tant que l'affaiblissement est sur la cible, le bouton est masqué.
+580	À partir de ce nombre de points, le bouton est actif. Indépendamment du repère.

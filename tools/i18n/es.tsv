@@ -400,7 +400,7 @@
 405	Junto a la barra
 406	Desde puntos de combo
 407	Desde cero
-408	Desde este número de puntos la marca es visible. También el color de la barra y el botón.
+408	Con estos puntos la marca es visible. El color de la barra también.
 409	Restablecer todos los ajustes
 410	¿Restablecer los ajustes? Todo se desactivará. El idioma y los perfiles se mantienen.
 411	Fulminación
@@ -570,3 +570,4 @@
 577	Avisar antes del final, segundos
 578	Mientras el beneficio esté activo, el botón está oculto.
 579	Mientras el perjuicio esté en el objetivo, el botón está oculto.
+580	Con estos puntos el botón está activo. Independiente de la marca.

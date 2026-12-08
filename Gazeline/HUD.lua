@@ -1329,7 +1329,9 @@ function HUD:RefreshSoon()
 end
 
 -- Новая цель: сигналы не должны срабатывать от «первого взгляда» на неё.
+local targetSerial = 0 -- 1.0.0: номер смены цели (свой отсчёт дебаффа — только для той цели)
 function HUD:OnTargetChanged()
+    targetSerial = targetSerial + 1 -- 1.0.0: свой отсчёт дебаффа — только для той цели, по которой били
     ClearHovered() -- новая цель: мышь ещё не наведена на её индикаторы
     if self.ready then self:Detach() end
     self:RefreshSoon()
@@ -1443,6 +1445,24 @@ local function UpdateComboGate(m, on, minCombo, value)
     return nil
 end
 
+-- 1.0.0: кнопка добивающего — со своего числа поинтов (<key>ButtonMinCombo). Расчёт как у засечки, но в m.btn:
+-- active (nil — поинты скрыты, решает m.btn.outer), lit — «горит» (энергии хватает). Засечку не трогает.
+local function ButtonComboGate(m, on, minCombo, value)
+    local b = m.btn or {}
+    m.btn = b
+    local markerOuter = m.outer
+    b.active = UpdateComboGate(m, on, minCombo, value)
+    b.outer = m.outer
+    m.outer = markerOuter
+    if b.active == false then
+        b.lit = false
+    elseif m.active ~= false then
+        b.lit = m.state -- засечка видна: «горит» уже посчитано
+    else
+        b.lit = m:QueryAffordable()
+    end
+end
+
 -- 1.7.0: в незаметности ли игрок / в бою ли цель; nil — игра не сказала (условие не мешает).
 local function Stealthed()
     if not IsStealthed then return nil end
@@ -1498,33 +1518,76 @@ end
 local auraStats = {}
 local auraTicking = false
 
--- 1.1.0: свой таймер Мясорубки — от вашего применения (в бою игра может не говорить о баффе).
--- Комбо-поинты к моменту события уже потрачены: берём последние ненулевые за 3 с до него.
-local ownAuraEnd = {}
-local sndPoints, sndPointsAt
-local sndCast = { count = 0 }
+-- 1.0.0: свой отсчёт баффа / дебаффа — от вашего применения (в бою игра прячет ауры: функции «аура по заклинанию»
+-- возвращают nil). Мясорубка — на вас; Рваная рана, Гаррота, Ослабление доспеха — на той цели, по которой били.
+-- Комбо-поинты к событию уже потрачены: берём последние ненулевые за 3 с до него.
+-- Не изменились поинты за 1,5 с после удара — промах: отсчёт сбрасываем (L.AuraLanded).
+local ownAuraEnd = {}   -- ключ приёма → { ends, guid, serial, points, at }
+local spentPoints, spentPointsAt, curPoints, pointsChangedAt
+local auraCasts = {}    -- для /gz debug: ключ → { count, points, rank, flat, duration, miss }
 local function NotePoints(value)
-    if L.Usable(value) and value > 0 and GetTime then sndPoints, sndPointsAt = value, GetTime() end
+    local was = curPoints
+    curPoints = L.Usable(value) and value or nil
+    if curPoints ~= was and GetTime then pointsChangedAt = GetTime() end
+    if curPoints and curPoints > 0 and GetTime then spentPoints, spentPointsAt = curPoints, GetTime() end
+    if not curPoints or not GetTime then return end
+    local now = GetTime()
+    for key, t in pairs(ownAuraEnd) do
+        if t.points ~= nil then
+            local landed = L.AuraLanded(t.points, curPoints, t.at, now)
+            if landed == "hit" then
+                t.points = nil
+            elseif landed == "miss" then
+                ownAuraEnd[key] = nil
+                local c = auraCasts[key]
+                if c then c.miss = (c.miss or 0) + 1 end
+            end
+        end
+    end
 end
-local function SndTalentRank()
-    if not IsPlayerSpell then return 0 end
-    for rank = #L.IMPROVED_SND_IDS, 1, -1 do
-        local ok, known = pcall(IsPlayerSpell, L.IMPROVED_SND_IDS[rank])
-        if ok and known == true then return rank end
+local function KnownSpell(id)
+    if not (IsPlayerSpell and id) then return false end
+    local ok, known = pcall(IsPlayerSpell, id)
+    return ok and known == true
+end
+local function TalentRank(ids)
+    if not ids then return 0 end
+    for rank = #ids, 1, -1 do
+        if KnownSpell(ids[rank]) then return rank end
     end
     return 0
 end
+local function TargetGuid()
+    if not UnitGUID then return nil end
+    local ok, g = pcall(UnitGUID, "target")
+    if not ok or L.IsSecret(g) or type(g) ~= "string" then return nil end
+    return g
+end
 function HUD:OnPlayerCast(spellID)
     if L.IsSecret(spellID) or type(spellID) ~= "number" or not GetTime then return end
-    local isSnd = false
-    for _, id in ipairs(L.SND_IDS) do if id == spellID then isSnd = true end end
-    if not isSnd then return end
+    local a
+    for _, as in ipairs(L.AURA_SKILLS) do
+        for _, id in ipairs(as.ids or {}) do if id == spellID then a = as end end
+    end
+    local d = a and L.AURA_DURATION[a.key]
+    if not d then return end
     local now = GetTime()
-    local cp = (sndPointsAt and now - sndPointsAt <= 3) and sndPoints or nil
-    local rank = SndTalentRank()
-    local dur = L.SndDuration(cp or 1, rank)
-    ownAuraEnd.snd = now + dur
-    sndCast.count, sndCast.points, sndCast.rank, sndCast.duration = sndCast.count + 1, cp, rank, dur
+    local cp = (spentPointsAt and now - spentPointsAt <= 3) and spentPoints or nil
+    local rank = TalentRank(d.pctIds)
+    local flat = d.flatId and KnownSpell(d.flatId) or false
+    local dur = L.AuraDuration(a.key, cp or 1, rank, flat)
+    -- попал ли — по поинтам: до удара (у добивающих — потраченные), сейчас
+    local before = d.perPoint and cp or curPoints
+    if a.key == "expose" then before = cp end
+    local t = { ends = now + dur, serial = targetSerial, at = now, points = before }
+    if a.unit == "target" then t.guid = TargetGuid() end
+    if t.points ~= nil and curPoints ~= nil and L.AuraLanded(t.points, curPoints, now, now) == "hit" then t.points = nil end
+    -- поинты сменились перед самым событием (игра прислала их раньше) — это и есть попадание
+    if pointsChangedAt and now - pointsChangedAt <= 0.3 then t.points = nil end
+    ownAuraEnd[a.key] = t
+    local c = auraCasts[a.key] or { count = 0 }
+    auraCasts[a.key] = c
+    c.count, c.points, c.rank, c.flat, c.duration = c.count + 1, cp, rank, flat, dur
     self:UpdateMarkers()
 end
 -- m.auraUp — прятать засечку и сигналы (<key>AuraOnly), m.buttonAuraUp — прятать кнопку (<key>ButtonAuraOnly).
@@ -1541,7 +1604,8 @@ local function AuraGates(m)
     local now = GetTime and GetTime() or nil
     local inCombat = HUD.inCombat or (InCombatLockdown and InCombatLockdown()) or false
     local raw = not readOk and "error" or aura == nil and "nil" or L.IsSecret(aura) and "secret" or "aura"
-    readOk, aura = L.AuraWithTimer(readOk, aura, ownAuraEnd[key], now, inCombat) -- игра молчит в бою — свой таймер
+    local timerEnd = L.OwnTimerEnd(ownAuraEnd[key], a.unit, a.unit == "target" and TargetGuid() or nil, targetSerial)
+    readOk, aura = L.AuraWithTimer(readOk, aura, timerEnd, now, inCombat) -- игра молчит в бою — свой отсчёт
     if db[key .. "AuraOnly"] then
         m.auraUp = L.AuraGate(readOk, aura, now, db[key .. "AuraRemind"], a.mine) == "up"
     end
@@ -1591,8 +1655,13 @@ function HUD:AuraDebugInfo()
             a.key, tostring(ns.db[a.key .. "AuraOnly"]), tostring(ns.db[a.key .. "ButtonAuraOnly"]), tostring(s.last),
             s.up or 0, s.down or 0, s.unknown or 0, s.secretTime or 0, s.timer or 0, table.concat(raw, ","))
     end
-    parts[#parts + 1] = string.format("snd casts=%d last points=%s talent=%s duration=%s",
-        sndCast.count, tostring(sndCast.points), tostring(sndCast.rank), tostring(sndCast.duration))
+    for _, a in ipairs(L.AURA_SKILLS) do
+        local c = auraCasts[a.key]
+        if c then
+            parts[#parts + 1] = string.format("%s casts=%d last points=%s talent=%s/%s duration=%s miss=%d",
+                a.key, c.count, tostring(c.points), tostring(c.rank), tostring(c.flat), tostring(c.duration), c.miss or 0)
+        end
+    end
     return table.concat(parts, " | ")
 end
 
@@ -1647,11 +1716,12 @@ function HUD:UpdateMarkers()
     ShowMarker(backstabMarker, backstabOn)
     backstabMarker:UpdateColor(backstabOn)
     local points = U.GetPoints()
-    NotePoints(points) -- 1.1.0: для своего таймера Мясорубки
+    NotePoints(points) -- 1.0.0: для своего отсчёта баффов и дебаффов (и промаха)
     local evisVisible = UpdateEvisGate(points)
     ShowMarker(evisMarker, evisVisible)
     evisMarker:UpdateColor(evisVisible ~= false)
     if evisVisible ~= true then evisMarker.last = nil end -- видимость неизвестна (решает кривая): без звука
+    ButtonComboGate(evisMarker, db.evisEnabled, db.evisButtonMinCombo, points)
     local shankOn = (db.shankEnabled and shankMarker:IsKnown() and U.HasOffhandWeapon()) and true or false
     shankMarker.outer = nil
     ShowMarker(shankMarker, shankOn)
@@ -1692,6 +1762,7 @@ function HUD:UpdateMarkers()
         ShowMarker(m, visible)
         m:UpdateColor(visible ~= false)
         if visible ~= true then m.last = nil end -- видимость неизвестна (решает кривая): без звука
+        ButtonComboGate(m, db[key .. "Enabled"] and m:IsKnown(), db[key .. "ButtonMinCombo"], points)
         SuppressForAura(m)
     end
     -- 1.7.0: приёмы из L.SPEC_SKILLS — условия из описания (незаметность, кинжал, цель не в бою)
@@ -1708,6 +1779,7 @@ function HUD:UpdateMarkers()
             ShowMarker(m, visible)
             m:UpdateColor(visible ~= false)
             if visible ~= true then m.last = nil end
+            ButtonComboGate(m, on, db[sk.key .. "ButtonMinCombo"], points)
         else
             m.outer = nil
             ShowMarker(m, on)
@@ -1738,6 +1810,7 @@ function HUD:SkillState(key)
     if m.buttonAuraUp then return { active = false, hidden = true } end -- 1.1.0: бафф / дебафф висит — кнопки нет
     local active, lit, outer = m.active, m.state, m.outer
     if m.auraUp and m.real then active, lit, outer = m.real.active, m.real.state, m.real.outer end -- спрятана только засечка
+    if m.btn and L.IS_FINISHER[key] then active, lit, outer = m.btn.active, m.btn.lit, m.btn.outer end -- 1.0.0: свои поинты
     if active == false then lit = false end
     return { active = active, lit = lit, outer = outer,
         inner = (lit == nil) and CurveGate(ENERGY, m.glowCurve) or nil }

@@ -397,8 +397,8 @@ Locale.en = {
         "A button by the chosen bar. Click — Sinister Strike on the target.",
     ["Видна с выбранного числа комбо-поинтов. Стоит на цене приёма. Горит, когда энергии хватает."] =
         "Visible from the chosen number of combo points. Sits at the ability's cost. Lit when you have enough energy.",
-    ["С этого числа поинтов засечка видна. Цвет полосы и кнопка — тоже."] =
-        "From this many points the tick is visible. So are the bar color and the button.",
+    ["С этого числа поинтов засечка видна. Цвет полосы — тоже."] =
+        "From this many points the tick shows. The bar color too.",
     ["Кнопка у выбранной полосы. Клик — Потрошение по цели."] =
         "A button by the chosen bar. Click — Eviscerate on the target.",
     ["Стоит на «максимум энергии минус прибавка Shank» (15 или 25). Видна, если приём выучен и в левой руке оружие. Горит, когда приём готов и прибавка не уйдёт в потолок."] =
@@ -798,6 +798,9 @@ Locale.en = {
     -- 1.0.0: button hidden while the buff / debuff is up
     ["Пока бафф висит, кнопки нет."] = "While the buff is up, the button is hidden.",
     ["Пока дебафф висит на цели, кнопки нет."] = "While the debuff is on the target, the button is hidden.",
+    -- 1.0.0: finisher buttons have their own combo-point threshold
+    ["С этого числа поинтов кнопка активна. Отдельно от засечки."] =
+        "From this many points the button is active. Separate from the tick.",
 }
 
 -- Перевод: для русского — сам текст; для остальных — из словаря языка (Locale.de, Locale.es, Locale.fr

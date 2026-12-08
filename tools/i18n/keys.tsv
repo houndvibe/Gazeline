@@ -400,7 +400,7 @@
 405	Рядом с полосой	Next to bar
 406	С какого числа комбо-поинтов	From combo points
 407	С нуля	From scratch
-408	С этого числа поинтов засечка видна. Цвет полосы и кнопка — тоже.	From this many points the tick is visible. So are the bar color and the button.
+408	С этого числа поинтов засечка видна. Цвет полосы — тоже.	From this many points the tick shows. The bar color too.
 409	Сбросить все настройки	Reset all settings
 410	Сбросить настройки? Всё выключится. Язык и профили останутся.	Reset settings? Everything will be turned off. Language and profiles stay.
 411	Сверкание	Fulmination
@@ -570,3 +570,4 @@
 577	Напомнить до конца, секунд	Remind before it ends, seconds
 578	Пока бафф висит, кнопки нет.	While the buff is up, the button is hidden.
 579	Пока дебафф висит на цели, кнопки нет.	While the debuff is on the target, the button is hidden.
+580	С этого числа поинтов кнопка активна. Отдельно от засечки.	From this many points the button is active. Separate from the tick.

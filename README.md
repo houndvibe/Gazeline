@@ -14,14 +14,13 @@
 
 **Features:**
 
-- cost ticks for every rogue attack on the energy bar, with a glow and a sound;
+- cost ticks for every attack ability on the energy bar, with an alert glow and a sound;
 - retail-style spell activation overlays;
+- buttons for any attack ability and for saves, right next to the enemy's health bar;
 - an Eviscerate damage estimate right on the enemy's health bar;
-- for Slice and Dice, Rupture, Expose Armor and Garrote, the tick and the button show only while the buff or debuff is not up;
-- ability buttons (Kick by the cast bar) and save buttons (Evasion, Vanish, Sprint, the best potion in your bags, Healthstone);
 - six built-in profiles;
-- several frame styles for the bars;
-- an easy-to-use settings window with a live preview.
+- several frame styles;
+- flexible settings in an easy-to-use window with a live preview.
 
 Languages: English, Russian, German, Spanish, French.
 
@@ -50,14 +49,13 @@ Languages: English, Russian, German, Spanish, French.
 
 **Что умеет:**
 
-- засечки цен всех атакующих приёмов на полосе энергии, со свечением и звуком;
+- засечки цен всех атакующих способностей (приёмов) на полосе энергии, с сигнальным свечением и звуком;
 - сигнальные оверлеи как в ретейле;
+- кнопки любых атакующих способностей и сэйвов рядом с рамкой здоровья врага;
 - предварительная оценка урона Потрошения прямо на полосе здоровья врага;
-- у Мясорубки, Рваной раны, Ослабления доспеха и Гарроты — засечка и кнопка, только пока бафф или дебафф не действует;
-- кнопки приёмов (Kick у кастбара) и сэйвов (Ускользание, Исчезновение, Спринт, лучшее зелье из сумок, камень здоровья);
 - шесть готовых профилей;
-- разные стили рамок для полос;
-- окно настроек с удобным интерфейсом с предпросмотром.
+- разные стили рамок;
+- гибкие настройки с удобным интерфейсом с предпросмотром.
 
 Языки: русский, английский, немецкий, испанский, французский.
 

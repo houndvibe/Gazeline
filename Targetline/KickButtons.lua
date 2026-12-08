@@ -1,4 +1,4 @@
--- Gazeline: кнопки на неймплейтах.
+-- Targetline: кнопки на неймплейтах.
 --  • 0.22: Kick у полосы каста каждого кастующего врага. Клик: выбрать врага целью и применить Kick
 --    (макрос «/target nameplateN» + «/cast Пинок»).
 --  • 0.23: у полосы здоровья героя (она в HUD над целью) — «Ускользание» и лечебное зелье на выбор.
@@ -140,7 +140,7 @@ end
 ---------------------------------------------------------------------------
 local function NewButton(plate, iconTex, withCount)
     K.count = K.count + 1
-    local ok, btn = pcall(CreateFrame, "Button", "GazelinePlateButton" .. K.count, plate, "SecureActionButtonTemplate")
+    local ok, btn = pcall(CreateFrame, "Button", "TargetlinePlateButton" .. K.count, plate, "SecureActionButtonTemplate")
     if not (ok and btn) then return nil end
     btn:RegisterForClicks("LeftButtonDown", "LeftButtonUp")
     -- слой — как у HUD (неймплейт в WORLD, ниже всего): иначе кнопка под полосами при любом уровне (0.23.9)
@@ -551,7 +551,7 @@ function K:OnCast(unit)
     if Visible(rec) and ticker then ticker:Show() end
 end
 
--- /gz debug: сколько наборов кнопок, сколько врагов с ними, сколько раз рамка в бою досталась другому токену.
+-- /tl debug: сколько наборов кнопок, сколько врагов с ними, сколько раз рамка в бою досталась другому токену.
 function K:Describe()
     local attached, kicks, health, skills = 0, 0, 0, 0
     for _, rec in pairs(self.recs) do

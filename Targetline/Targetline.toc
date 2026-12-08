@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: Gazeline
+## Title: Targetline
 ## Notes: Rogues only. Combat HUD: energy, combo points and ability cues above your target.
 ## Notes-ruRU: Только для разбойника. Боевой HUD: энергия, комбо-поинты и подсказки приёмов над целью.
 ## Notes-deDE: Nur für Schurken. Kampf-HUD: Energie, Combopunkte und Hinweise auf Fähigkeiten über dem Ziel.
@@ -7,11 +7,11 @@
 ## Notes-esMX: Solo para pícaros. HUD de combate: energía, puntos de combo y avisos de habilidades sobre el objetivo.
 ## Notes-frFR: Voleurs uniquement. HUD de combat : énergie, points de combo et indications des techniques au-dessus de la cible.
 ## Version: 1.0.0
-## SavedVariables: GazelineDB, RocknRogueDB
+## SavedVariables: TargetlineDB
 ## IconAtlas: classicon-rogue
-## AddonCompartmentFunc: Gazeline_OnAddonCompartmentClick
-## AddonCompartmentFuncOnEnter: Gazeline_OnAddonCompartmentEnter
-## AddonCompartmentFuncOnLeave: Gazeline_OnAddonCompartmentLeave
+## AddonCompartmentFunc: Targetline_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: Targetline_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: Targetline_OnAddonCompartmentLeave
 
 Logic.lua
 StockProfiles.lua

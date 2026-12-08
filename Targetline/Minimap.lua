@@ -1,4 +1,4 @@
--- Gazeline: круглая кнопка на краю миникарты и запись в меню аддонов у часов.
+-- Targetline: круглая кнопка на краю миникарты и запись в меню аддонов у часов.
 local _, ns = ...
 local L = ns.Logic
 local U = ns.Util
@@ -29,7 +29,7 @@ end
 function M.ShowTooltip(owner)
     if not GameTooltip then return end
     GameTooltip:SetOwner(owner, "ANCHOR_LEFT")
-    GameTooltip:SetText("Gazeline", 1, 0.82, 0)
+    GameTooltip:SetText("Targetline", 1, 0.82, 0)
     if ns.isRogue == false then -- 2.18.0
         GameTooltip:AddLine(T("Только для разбойника — на этом персонаже аддон не работает."), 1, 0.3, 0.3, true)
     end
@@ -58,7 +58,7 @@ end
 
 function M:Init()
     if button or not Minimap then return end
-    local name = "GazelineMinimapButton"
+    local name = "TargetlineMinimapButton"
     local ok, b = pcall(CreateFrame, "Button", name, Minimap, "MiniMapButtonTemplate")
     if not (ok and b) then b = CreateFrame("Button", name, Minimap) end
     button = b
@@ -113,14 +113,14 @@ function M:Update()
 end
 
 -- Меню аддонов у часов миникарты (строки AddonCompartmentFunc в .toc).
-function Gazeline_OnAddonCompartmentClick(_, mouseButton)
+function Targetline_OnAddonCompartmentClick(_, mouseButton)
     M.OnClick(mouseButton)
 end
 
-function Gazeline_OnAddonCompartmentEnter(_, menuButton)
+function Targetline_OnAddonCompartmentEnter(_, menuButton)
     if menuButton then M.ShowTooltip(menuButton) end
 end
 
-function Gazeline_OnAddonCompartmentLeave()
+function Targetline_OnAddonCompartmentLeave()
     if GameTooltip then GameTooltip:Hide() end
 end

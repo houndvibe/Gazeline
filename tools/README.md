@@ -1,6 +1,6 @@
-# Инструменты разработки Gazeline
+# Инструменты разработки Targetline
 
-Папка лежит рядом с `Gazeline/`, а не внутри неё, поэтому в игру не копируется.
+Папка лежит рядом с `Targetline/`, а не внутри неё, поэтому в игру не копируется.
 Нужны `node` и `python` 3, а для `.sh` — Git Bash (`sh`). Скрипты можно запускать из любой папки.
 
 | Что | Команда |
@@ -9,12 +9,12 @@
 | Smoke-прогон на заглушках WoW API, сравнение с эталоном | `sh tools/run_smoke.sh` |
 | То же, но результат становится новым эталоном | `sh tools/run_smoke.sh --update` |
 | Только некоторые варианты smoke | `sh tools/run_smoke.sh plain de` |
-| Добавить английские строки в `Locale.en` | `python tools/add_locale.py Gazeline/Locale.lua pairs.json` |
+| Добавить английские строки в `Locale.en` | `python tools/add_locale.py Targetline/Locale.lua pairs.json` |
 | Добавить строки de/es/fr | `python tools/i18n/add_keys.py new.json` |
-| Пересобрать `Locale_de/es/fr.lua` | `python tools/i18n/build.py Gazeline` |
-| Длина подписей в настройках по языкам | `python tools/i18n/widths.py Gazeline` |
-| Русские строки без перевода в `Locale.en` | `python tools/check_locale.py Gazeline` |
-| Лишние ключи `Locale.en` (`Русский` — ложное срабатывание) | `python tools/unused_locale.py Gazeline` |
+| Пересобрать `Locale_de/es/fr.lua` | `python tools/i18n/build.py Targetline` |
+| Длина подписей в настройках по языкам | `python tools/i18n/widths.py Targetline` |
+| Русские строки без перевода в `Locale.en` | `python tools/check_locale.py Targetline` |
+| Лишние ключи `Locale.en` (`Русский` — ложное срабатывание) | `python tools/unused_locale.py Targetline` |
 
 Под Windows перед `python` полезно задать `PYTHONIOENCODING=utf-8`, иначе кириллица в выводе ломается.
 
@@ -39,5 +39,5 @@
 
 1. В коде пишется русский текст; он же служит ключом перевода.
 2. Добавьте английский перевод в `Locale.en`: `add_locale.py`.
-3. Добавьте de/es/fr: `i18n/add_keys.py`, затем `i18n/build.py Gazeline`.
+3. Добавьте de/es/fr: `i18n/add_keys.py`, затем `i18n/build.py Targetline`.
 4. Запустите `sh tools/run_tests.sh`. Он проверит, что строка есть во всех языках и что `Locale_xx.lua` совпадают с `i18n/`.

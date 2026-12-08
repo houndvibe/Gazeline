@@ -1,4 +1,4 @@
-PLAIN | preset window on first run: pending=true shown=true rows=7 head=Добро пожаловать в Gazeline! (expect true true 7 Добро пожаловать в Gazeline!)
+PLAIN | preset window on first run: pending=true shown=true rows=7 head=Добро пожаловать в Targetline! (expect true true 7 Добро пожаловать в Targetline!)
 PLAIN | preset window skipped: pending=nil (expect nil)
 PLAIN | first run default preset (2.10.0): Бой + индикации + сэйвы vanish=true potionHealth=40 nameOffset=11 (expect Бой + индикации + сэйвы true 40 11)
 PLAIN | key defaults: enabled=true key=CAPSLOCK kick=true evasion=true bars=true/true/true name=false (expect true CAPSLOCK true true bars=true/true/true name=false)
@@ -16,9 +16,9 @@ PLAIN | e=50 c=5 ss=0.50,0.13,0.13 evis=0.20,0.80,1.00 sounds=23287 25477 3175
 PLAIN | health=900 (kill expected) dmg: seg[w=120 max=5000 val=1108] number=none kill[1108..1109 val=900]
 PLAIN | evisMinCombo=3, c=3 ss=0.50,0.13,0.13 evis=0.20,0.80,1.00 evisHolder shown=true alpha=1
 PLAIN | evisDamage off -> seg[w=120 max=5000 val=708] number=none kill[708..709 val=900] (expect number=none)
-PLAIN | /gz off shown=false
-PLAIN | /gz opened=nil shown=true
-PLAIN | window: title=Gazeline shown=true tabs=5 selected=nil
+PLAIN | /tl off shown=false
+PLAIN | /tl opened=nil shown=true
+PLAIN | window: title=Targetline shown=true tabs=5 selected=nil
 PLAIN | preview animated: true
 PLAIN | offset sliders=5 (expect 3); first -> energyOffset=7 (expect 7) old offset=nil comboY=nil
 PLAIN | dropdown radios=20 pick #3 -> comboSoundId=8960 last sound=8960
@@ -39,7 +39,7 @@ PLAIN | minimap drag (cursor straight up) -> angle=90.0
 PLAIN | minimap right click: enabled true -> false
 PLAIN | minimap left click: window true -> false
 PLAIN | compartment click: window -> true
-PLAIN | /gz minimap -> hidden=true button shown=false
+PLAIN | /tl minimap -> hidden=true button shown=false
 PLAIN | window saved pos: CENTER,CENTER,12,34
 PLAIN | after reset: ss=false energy=false castMove=false kickBtn=false minimapHide=true window kept=true evasion=false hud shown=true tab=1 tab6 shown=false (expect false false false false true true false; hud shown=true — пустая рамка, полосы скрыты)
 PLAIN | align right -> pip point=BOTTOMRIGHT; ss style line -> width=6 atlas=UI-HUD-CoolDownManager-Bar-Pip; evis style -> width=6 atlas=UI-HUD-CoolDownManager-Bar-Pip
@@ -231,7 +231,7 @@ PLAIN | preview geometry [plate parts outermost, plate by list]: ok
 PLAIN | preview geometry [plate parts outermost, plate by game]: ok
 PLAIN | preview geometry problems: 0 (expect 0)
 PLAIN | language at load=ru tab1=Общее
-PLAIN | after English: language=en tabs=General,Combo Points,nil,Saves no subtitle=true chat=|cffb36bffGazeline:|r disabled.
+PLAIN | after English: language=en tabs=General,Combo Points,nil,Saves no subtitle=true chat=|cffb36bffTargetline:|r disabled.
 PLAIN | RUSSIAN TEXT IN ENGLISH UI: 1
     menu radio: Русский
 PLAIN | NO de TRANSLATION: 4
@@ -252,7 +252,7 @@ PLAIN | presets scenes match their profiles: problems=0  (expect 0)
 PLAIN | preset chosen (from button): asked=true energyH=8/8 showEnergy=false window=false options=true tab=1 msg=профиль «Только комбо поинты» загружен. (expect true same false false true 1 загружен)
 PLAIN | key shown after preset chosen (2.10.1): true (expect true)
 PLAIN | preset chosen on first run (blank): asked=false combo=false energy=false pending=nil msg=профиль «С нуля» загружен. (expect false false false nil «С нуля»)
-PLAIN | /gz presets: window=true (expect true)
+PLAIN | /tl presets: window=true (expect true)
 PLAIN | presets probe: new caught errors=0 (expect 0)
 PLAIN | saves: 'Здоровье ниже' rows=5 'Рядом с полосой' rows=30 vanish tab false->true tip=Исчезновение at BOTTOMLEFT/window/BOTTOMRIGHT y=24 select=32/0 off -> lastTab 30 evasion ready=true->false (expect 4, skills+4, false->true, Исчезновение at BOTTOMLEFT/window/BOTTOMRIGHT y=24, 32/0, 30, true->false)
 PLAIN | profile buttons: same row=true widths=220/220 short layout note=true (expect true 220/220 true)
@@ -260,8 +260,8 @@ PLAIN | enemy name: Капитан... | Разбойн... | Разбойник �
 PLAIN | bar frames: styles=24/24 textures after rounds 1/3=4199/4199 | retail base=true | mono base=false line=true w=2 c=1.0 bar layer=false | mono+retail bg base=true | old tick: style=mono bg=retail | frames above bar=0 (expect 24/24, equal counts | true | false true w=2 c=1.0 false | true | mono retail | 0)
 PLAIN | name on hover: hidden=0 mouse=true click=false over=1 left=0 off=1 mouse=false unticked=1 preview=0->1 (expect 0 true false 1 0 1 false 1 preview 0->1)
 PLAIN | bars on hover: hidden children=2 preview e/h/c=0/1/0 hovered hidden=0 off hidden=0 preview 1/1 (expect 2, 0/1/0, 0, 0, 1/1)
-PLAIN | toggle key: Не назначена -> Нажмите клавишу… | after LCTRL key= | key=CTRL-F bound=GazelineToggleButton text=txt:CTRL-F | hidden=1 preview=0 | pressed hidden=0 preview=1 | slash keyShown=false | in combat applied=false F5=nil after=GazelineToggleButton | cleared binds=0 | prints=1 клавиша CTRL-F была назначена на «Карта мира» — пока она у аддона, это действие с неё не работает. (expect Не назначена -> Нажмите клавишу… | after LCTRL key= | key=CTRL-F bound=GazelineToggleButton text=txt:CTRL-F | hidden=1 preview=0 | pressed hidden=0 preview=1 | slash keyShown=false | in combat applied=false F5=nil after=GazelineToggleButton (secret: nil) | cleared binds=0 | prints=1 …Карта мира…)
-PLAIN | buttons on key: hidden=false after key=true bound=GazelineToggleButton | master row=true off: master=false F6=nil button=true (expect false true GazelineToggleButton | true off: false nil true; secret: bound nil)
+PLAIN | toggle key: Не назначена -> Нажмите клавишу… | after LCTRL key= | key=CTRL-F bound=TargetlineToggleButton text=txt:CTRL-F | hidden=1 preview=0 | pressed hidden=0 preview=1 | slash keyShown=false | in combat applied=false F5=nil after=TargetlineToggleButton | cleared binds=0 | prints=1 клавиша CTRL-F была назначена на «Карта мира» — пока она у аддона, это действие с неё не работает. (expect Не назначена -> Нажмите клавишу… | after LCTRL key= | key=CTRL-F bound=TargetlineToggleButton text=txt:CTRL-F | hidden=1 preview=0 | pressed hidden=0 preview=1 | slash keyShown=false | in combat applied=false F5=nil after=TargetlineToggleButton (secret: nil) | cleared binds=0 | prints=1 …Карта мира…)
+PLAIN | buttons on key: hidden=false after key=true bound=TargetlineToggleButton | master row=true off: master=false F6=nil button=true (expect false true TargetlineToggleButton | true off: false nil true; secret: bound nil)
 PLAIN | page hint (2.12.0): closed Показать подсказку box=false bar@true | open Скрыть подсказку box=true bar@hint text=Здесь — основно� | tabs checked=9 without text=0  | en Hide tip | The basics: language, turning  | closed again Показать подсказку box=false bar@inset (expect Показать подсказку box=false bar@true | Скрыть подсказку box=true bar@hint text=Здесь — основное | без текста 0 | Hide tip | The basics | Показать подсказку box=false bar@inset)
 PLAIN | firstrun (2.13.0): asked=true first run true same=true energyH=nil backupH=21 reload=1 | restore energyH=21 backup=nil reloads=2 | restore again: резервной копии нет — нечего возвращать. (expect true true same=true energyH=nil backupH=21 1 | energyH=21 backup=nil reloads=2 | резервной копии нет)
 PLAIN | save items (2.15.0): auto potion 929 x2 -> 118 | healthstone 5509 ready -> nil empty | manual 3928 empty | new errors=0 (expect 929 x2 -> 118 | 5509 ready -> nil empty | 3928 empty | 0)

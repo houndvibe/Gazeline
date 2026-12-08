@@ -1,10 +1,10 @@
--- Gazeline: сохранённые настройки, события, команды.
+-- Targetline: сохранённые настройки, события, команды.
 local addonName, ns = ...
 local L = ns.Logic
 local HUD = ns.HUD
 local T = ns.T
 
-local PREFIX = "|cffb36bffGazeline:|r "
+local PREFIX = "|cffb36bffTargetline:|r "
 function ns.Print(msg) print(PREFIX .. msg) end
 
 local isRogue = false
@@ -46,13 +46,9 @@ function handlers.ADDON_LOADED(name)
     if name ~= addonName then return end
     events:UnregisterEvent("ADDON_LOADED")
 
-    -- 2.16.0: аддон переименован из Rock'nRogue. Если игрок переименовал старый файл настроек
-    -- (RocknRogue.lua → Gazeline.lua), в нём лежит RocknRogueDB — берём его; старое имя больше не сохраняется.
-    GazelineDB = L.AdoptLegacyDB(GazelineDB, RocknRogueDB)
-    RocknRogueDB = nil
-    local firstRun = L.IsFirstRun(GazelineDB) -- 0.25.0: настроек ещё нет — предложить готовый профиль
-    GazelineDB = L.ApplyDefaults(GazelineDB)
-    ns.db = GazelineDB
+    local firstRun = L.IsFirstRun(TargetlineDB) -- 0.25.0: настроек ещё нет — предложить готовый профиль
+    TargetlineDB = L.ApplyDefaults(TargetlineDB)
+    ns.db = TargetlineDB
     if firstRun then
         L.ApplyPreset(ns.db, L.DEFAULT_PRESET, L.STOCK_PROFILES) -- 2.10.0: сразу с профилем по умолчанию
         ns.db.presetPending = true
@@ -191,17 +187,16 @@ function handlers.SPELL_TEXT_UPDATE()
 end
 function handlers.TRAIT_CONFIG_UPDATED() HUD:OnSpellsChanged() end
 
--- Под защитой (0.23.8): ошибка обработчика — в журнал (/gz debug), а не окном при каждом событии.
+-- Под защитой (0.23.8): ошибка обработчика — в журнал (/tl debug), а не окном при каждом событии.
 events:SetScript("OnEvent", function(_, event, ...)
     local handler = handlers[event]
     if handler then ns.Util.Safe(event, handler, ...) end
 end)
 events:RegisterEvent("ADDON_LOADED")
 
-SLASH_GAZELINE1 = "/gz"
-SLASH_GAZELINE2 = "/gazeline"
-SLASH_GAZELINE3 = "/rr" -- 2.16.0: старая команда Rock'nRogue — по привычке
-SlashCmdList.GAZELINE = function(msg)
+SLASH_TARGETLINE1 = "/tl"
+SLASH_TARGETLINE2 = "/targetline"
+SlashCmdList.TARGETLINE = function(msg)
     msg = strlower(strtrim(msg or ""))
     if msg == "on" then
         ns.SetEnabled(true)
@@ -236,12 +231,12 @@ SlashCmdList.GAZELINE = function(msg)
             ns.Print(string.format(T("ошибок в журнале: %d (последняя: %s)"), total, tostring(log[#log].msg)))
         end
     elseif msg == "firstrun" then -- 2.13.0: увидеть аддон как новый игрок (настройки — в резервную копию)
-        ns.Options.Confirm(T("Запустить аддон как в первый раз? Настройки и свои профили сохранятся в резервной копии, вернуть их — /gz restore. Интерфейс перезагрузится."), function()
+        ns.Options.Confirm(T("Запустить аддон как в первый раз? Настройки и свои профили сохранятся в резервной копии, вернуть их — /tl restore. Интерфейс перезагрузится."), function()
             L.StashForFirstRun(ns.db)
             local reload = (C_UI and C_UI.Reload) or ReloadUI
             if reload then reload() end
         end)
-    elseif msg == "restore" then -- 2.13.0: вернуть настройки после /gz firstrun
+    elseif msg == "restore" then -- 2.13.0: вернуть настройки после /tl firstrun
         if type(ns.db[L.FIRST_RUN_BACKUP]) ~= "table" then
             ns.Print(T("резервной копии нет — нечего возвращать."))
         else

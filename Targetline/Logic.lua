@@ -1,4 +1,4 @@
--- Gazeline: чистая логика без обращений к игровому интерфейсу.
+-- Targetline: чистая логика без обращений к игровому интерфейсу.
 local _, ns = ...
 ns = ns or {}
 
@@ -2840,7 +2840,7 @@ L.PRESET_BLANK = "__blank__" -- «С нуля»: пустой аддон (L.Blan
 L.PRESET_PLATE_KEYS = { "plateWidth", "plateHeight", "plateCastHeight", "plateNameHeight" }
 
 -- Первый запуск: настроек ещё нет.
--- 2.13.0: или остались только резервная копия от /gz firstrun (L.StashForFirstRun).
+-- 2.13.0: или остались только резервная копия от /tl firstrun (L.StashForFirstRun).
 L.FIRST_RUN_BACKUP = "firstRunBackup"
 function L.IsFirstRun(saved)
     if type(saved) ~= "table" then return true end
@@ -2860,14 +2860,7 @@ function L.NonRogueNoticeDue(db, guid)
     return true
 end
 
--- 2.16.0: настройки после переименования Rock'nRogue → Gazeline: свои, а если их нет — старые (RocknRogueDB).
-function L.AdoptLegacyDB(current, legacy)
-    if type(current) == "table" then return current end
-    if type(legacy) == "table" then return legacy end
-    return current
-end
-
--- 2.13.0: /gz firstrun — «как у нового игрока»: все настройки и свои профили — в резервную копию внутри
+-- 2.13.0: /tl firstrun — «как у нового игрока»: все настройки и свои профили — в резервную копию внутри
 -- настроек, остальное стирается (таблица та же: на неё ссылается и ns.db). Копия уже есть (повторный
 -- firstrun) — остаётся прежняя, иначе первый запуск затёр бы настоящие настройки.
 function L.StashForFirstRun(db)
@@ -2882,7 +2875,7 @@ function L.StashForFirstRun(db)
     return db
 end
 
--- 2.13.0: /gz restore — вернуть настройки из копии. false — копии нет.
+-- 2.13.0: /tl restore — вернуть настройки из копии. false — копии нет.
 function L.RestoreFromBackup(db)
     if type(db) ~= "table" or type(db[L.FIRST_RUN_BACKUP]) ~= "table" then return false end
     local backup = db[L.FIRST_RUN_BACKUP]
@@ -2994,7 +2987,7 @@ end
 
 ---------------------------------------------------------------------------
 -- Ошибки (0.23.8): ошибка в частом обработчике не должна сыпаться окнами по нескольку раз в секунду —
--- её ловят, запоминают в журнал (файл настроек и /gz debug) и продолжают.
+-- её ловят, запоминают в журнал (файл настроек и /tl debug) и продолжают.
 ---------------------------------------------------------------------------
 L.ERROR_LOG_MAX = 20
 

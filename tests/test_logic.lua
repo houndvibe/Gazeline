@@ -1,7 +1,7 @@
 -- Запуск: lua tests/test_logic.lua (из корня проекта, Lua 5.1+)
 local ns = {}
-local chunk = assert(loadfile("Gazeline/Logic.lua"))
-chunk("Gazeline", ns)
+local chunk = assert(loadfile("Targetline/Logic.lua"))
+chunk("Targetline", ns)
 local L = ns.Logic
 
 local failures, count = 0, 0
@@ -785,7 +785,7 @@ check("preview: every preview tab has a rule", (function()
     return true end)())
 -- 0.5: язык. Каждая русская фраза в коде должна иметь английский перевод.
 local locNs = {}
-assert(loadfile("Gazeline/Locale.lua"))("Gazeline", locNs)
+assert(loadfile("Targetline/Locale.lua"))("Targetline", locNs)
 local Loc = locNs.Locale
 check("language default auto", d.language == "auto")
 check("language bad -> auto", L.ApplyDefaults({ version = 2, language = "xx" }).language == "auto")
@@ -814,7 +814,7 @@ end)())
 
 -- 2.14.0: немецкий, испанский, французский
 for _, f in ipairs({ "Locale_de.lua", "Locale_es.lua", "Locale_fr.lua" }) do
-    assert(loadfile("Gazeline/" .. f))("Gazeline", locNs)
+    assert(loadfile("Targetline/" .. f))("Targetline", locNs)
 end
 check("languages listed", (function()
     local keys = {}
@@ -964,7 +964,7 @@ do
 
     check("restricted measure is a block error",
         L.IsPlateBlockError("FontString:GetPoint(): Action[FrameMeasurement] failed because[Can't measure restricted regions]") == true)
-    check("taint is a block error", L.IsPlateBlockError("...\nLua Taint: Gazeline") == true)
+    check("taint is a block error", L.IsPlateBlockError("...\nLua Taint: Targetline") == true)
     check("forbidden is a block error", L.IsPlateBlockError("attempt to access forbidden object") == true)
     check("ordinary error is not a block error", L.IsPlateBlockError("attempt to index a nil value") == false)
     check("nil is not a block error", L.IsPlateBlockError(nil) == false)
@@ -1067,7 +1067,7 @@ do
     L.STOCK_PROFILE_NAMES = savedNames
 
     -- 0.24.4: встроенные профили пользователя (StockProfiles.lua)
-    assert(loadfile("Gazeline/StockProfiles.lua"))("Gazeline", ns)
+    assert(loadfile("Targetline/StockProfiles.lua"))("Targetline", ns)
     local stockNames = {}
     for name in pairs(L.STOCK_PROFILES) do stockNames[#stockNames + 1] = name end
     check("stock: six profiles", #stockNames == 6) -- 2.0.0: + Ликвидация и Скрытность; 2.0.1: без «Комбат рога с индикациями»
@@ -1110,11 +1110,6 @@ do
     check("non-rogue notice: other character", L.NonRogueNoticeDue(nr, "Player-1-B") == true)
     check("non-rogue notice: no guid / bad db", L.NonRogueNoticeDue(nr, nil) == false and L.NonRogueNoticeDue(nil, "x") == false)
     check("non-rogue notice: not in profiles", L.MakeProfile(L.ApplyDefaults({ nonRogueNoticed = { a = true } })).nonRogueNoticed == nil)
-    -- 2.16.0: переименование Rock'nRogue → Gazeline
-    local mine, old = { energyHeight = 9 }, { energyHeight = 7 }
-    check("legacy db: own settings win", L.AdoptLegacyDB(mine, old) == mine)
-    check("legacy db: old settings adopted", L.AdoptLegacyDB(nil, old) == old)
-    check("legacy db: none -> nil", L.AdoptLegacyDB(nil, nil) == nil and L.AdoptLegacyDB(nil, "x") == nil)
     check("first run: empty table", L.IsFirstRun({}) == true)
     check("first run: not with saved settings", L.IsFirstRun({ energyHeight = 9 }) == false)
     local presets = L.PresetList(L.STOCK_PROFILES, "en")
@@ -1194,7 +1189,7 @@ end
 local files = { "Logic.lua", "Util.lua", "Overlay.lua", "KickButtons.lua", "Damage.lua", "HUD.lua", "Preview.lua", "Options.lua", "Presets.lua", "Minimap.lua", "Core.lua" }
 if io and io.open then
     for _, name in ipairs(files) do
-        local f = io.open("Gazeline/" .. name, "r")
+        local f = io.open("Targetline/" .. name, "r")
         if f then
             for line in f:lines() do
                 if not line:match("^%s*%-%-") then
@@ -1220,7 +1215,7 @@ do
     local db = L.ApplyDefaults({ fleeTypeCheck = { open = 3 }, fleeTrollCheck = {}, fleeEmoteCheck = {}, consumeCheck = {},
         errorLog = { { msg = "x", count = 1 } }, debugPlate = { info = "p" }, energyHeight = 17, version = L.DB_VERSION })
     check("retired keys removed", db.fleeTypeCheck == nil and db.fleeTrollCheck == nil and db.fleeEmoteCheck == nil and db.consumeCheck == nil)
-    check("error log, /gz debug record and settings kept", type(db.errorLog) == "table" and db.debugPlate ~= nil and db.energyHeight == 17)
+    check("error log, /tl debug record and settings kept", type(db.errorLog) == "table" and db.debugPlate ~= nil and db.energyHeight == 17)
 end
 
 -- 2.0.0: настройки убранных вкладок «Дополнительно» и «Расходники» удаляются при загрузке
@@ -2031,7 +2026,7 @@ do
     check("hint closed by default, not in profile", L.DEFAULTS.hintOpen == false and L.ProfileSkips("hintOpen"))
 end
 
--- 2.13.0: /gz firstrun — копия настроек, первый запуск; /gz restore — вернуть
+-- 2.13.0: /tl firstrun — копия настроек, первый запуск; /tl restore — вернуть
 do
     local db = { energyHeight = 17, profiles = { ["Мой"] = { time = 1, data = { energyHeight = 17 } } }, lastTab = 5 }
     local same = L.StashForFirstRun(db)

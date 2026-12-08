@@ -1,4 +1,4 @@
--- Gazeline: язык интерфейса аддона (русский / английский / немецкий / испанский / французский).
+-- Targetline: язык интерфейса аддона (русский / английский / немецкий / испанский / французский).
 -- В коде все тексты написаны по-русски; T() возвращает перевод для выбранного языка.
 local _, ns = ...
 ns = ns or {}
@@ -31,7 +31,7 @@ Locale.en = {
     ["Отмена"] = "Cancel",
     ["Выбрать готовый профиль…"] = "Choose a ready profile…",
     ["Выберите готовый профиль"] = "Choose a ready profile",
-    ["Добро пожаловать в Gazeline!"] = "Welcome to Gazeline!",
+    ["Добро пожаловать в Targetline!"] = "Welcome to Targetline!",
     ["С нуля"] = "From scratch",
     ["Пропустить"] = "Skip",
     ["введите название профиля."] = "enter a profile name.",
@@ -135,10 +135,10 @@ Locale.en = {
     ["Выше"] = "Up",
     ["Ниже"] = "Down",
     ["Кнопка у миникарты"] = "Minimap button",
-    ["Без кнопки окно открывается командой /gz."] = "Without the button, open this window with /gz.",
+    ["Без кнопки окно открывается командой /tl."] = "Without the button, open this window with /tl.",
     ["Сбросить все настройки"] = "Reset all settings",
-    ["/gz — это окно,  /gz on / off — включить / выключить,  /gz presets — готовые профили"] =
-        "/gz — this window,  /gz on / off — enable / disable,  /gz presets — ready profiles",
+    ["/tl — это окно,  /tl on / off — включить / выключить,  /tl presets — готовые профили"] =
+        "/tl — this window,  /tl on / off — enable / disable,  /tl presets — ready profiles",
     ["Показывать полосу энергии"] = "Show the energy bar",
     ["Высота полосы"] = "Bar height",
     ["Отступ"] = "Offset",
@@ -190,9 +190,9 @@ Locale.en = {
     ["Красная рамка, если убьёт"] = "Red frame if it kills",
     ["Рамка вокруг полосы врага, если Потрошение его добьёт (оценка)."] =
         "A frame around the enemy bar if Eviscerate would finish it (estimate).",
-    ["Настройки — в отдельном окне: кнопка у миникарты или /gz."] =
-        "Settings are in a separate window: the minimap button or /gz.",
-    ["Открыть настройки Gazeline"] = "Open Gazeline settings",
+    ["Настройки — в отдельном окне: кнопка у миникарты или /tl."] =
+        "Settings are in a separate window: the minimap button or /tl.",
+    ["Открыть настройки Targetline"] = "Open Targetline settings",
     ["Да"] = "Yes",
     ["Нет"] = "No",
     ["Предпросмотр"] = "Preview",
@@ -719,12 +719,12 @@ Locale.en = {
     ["Переключать отображение индикаторов по нажатию клавиши"] = "Toggle indicator display with a key",
     ["Клавиша показывает и прячет индикаторы и кнопки с галочкой «Отображать по нажатию клавиши». Без этой галочки они видны как обычно."] =
         "The key shows and hides indicators and buttons that have “Show on key press” ticked. Without this tick they show as usual.",
-    ["Щелчок — назначить (можно с Shift, Ctrl, Alt), Esc — отмена. То же — команда /gz toggle."] =
-        "Click to set (Shift, Ctrl, Alt allowed), Esc to cancel. The /gz toggle command does the same.",
-    ["Кнопка видна, только когда индикаторы показали клавишей («Общее» → «Основное») или /gz toggle. Меняется и в бою."] =
-        "The button shows only after the indicators are shown with the key (General → Main) or /gz toggle. Works in combat too.",
-    ["Индикатор виден, только когда его показали клавишей («Общее» → «Основное») или /gz toggle. Вместе с «Только при наведении» — виден и при наведении."] =
-        "The indicator shows only after you show it with the key (General → Main) or /gz toggle. Together with “Only on mouseover” it also shows on mouseover.",
+    ["Щелчок — назначить (можно с Shift, Ctrl, Alt), Esc — отмена. То же — команда /tl toggle."] =
+        "Click to set (Shift, Ctrl, Alt allowed), Esc to cancel. The /tl toggle command does the same.",
+    ["Кнопка видна, только когда индикаторы показали клавишей («Общее» → «Основное») или /tl toggle. Меняется и в бою."] =
+        "The button shows only after the indicators are shown with the key (General → Main) or /tl toggle. Works in combat too.",
+    ["Индикатор виден, только когда его показали клавишей («Общее» → «Основное») или /tl toggle. Вместе с «Только при наведении» — виден и при наведении."] =
+        "The indicator shows only after you show it with the key (General → Main) or /tl toggle. Together with “Only on mouseover” it also shows on mouseover.",
     -- 2.12.0: подсказки страниц
     ["Здесь — основное: язык, включение аддона и клавиша, которая показывает и прячет индикаторы (по умолчанию Caps Lock). «Расположение» — порядок полос над целью: перетаскивайте строки или двигайте стрелками. «Профили» — готовые и свои наборы настроек: сохранить, загрузить, удалить."] =
         "The basics: language, turning the addon on and off, and the key that shows and hides the indicators (Caps Lock by default). Layout is the order of the bars above your target: drag the rows or move them with the arrows. Profiles are ready-made and your own sets of settings: save, load, delete.",
@@ -742,9 +742,9 @@ Locale.en = {
         "In the preview, hover over any part to see a tip, click it to open its setting.",
     ["Показать подсказку"] = "Show tip",
     ["Скрыть подсказку"] = "Hide tip",
-    -- 2.13.0: /gz firstrun и /gz restore
-    ["Запустить аддон как в первый раз? Настройки и свои профили сохранятся в резервной копии, вернуть их — /gz restore. Интерфейс перезагрузится."] =
-        "Start the addon as if for the first time? Your settings and profiles will be kept in a backup; bring them back with /gz restore. The interface will reload.",
+    -- 2.13.0: /tl firstrun и /tl restore
+    ["Запустить аддон как в первый раз? Настройки и свои профили сохранятся в резервной копии, вернуть их — /tl restore. Интерфейс перезагрузится."] =
+        "Start the addon as if for the first time? Your settings and profiles will be kept in a backup; bring them back with /tl restore. The interface will reload.",
     ["резервной копии нет — нечего возвращать."] = "there is no backup to restore.",
     ["Вернуть настройки и профили из резервной копии? Текущие настройки заменятся. Интерфейс перезагрузится."] =
         "Restore settings and profiles from the backup? The current settings will be replaced. The interface will reload.",

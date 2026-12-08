@@ -1,4 +1,4 @@
-SECRET+COMBOPLAIN | preset window on first run: pending=true shown=true rows=7 head=Добро пожаловать в Gazeline! (expect true true 7 Добро пожаловать в Gazeline!)
+SECRET+COMBOPLAIN | preset window on first run: pending=true shown=true rows=7 head=Добро пожаловать в Targetline! (expect true true 7 Добро пожаловать в Targetline!)
 SECRET+COMBOPLAIN | preset window skipped: pending=nil (expect nil)
 SECRET+COMBOPLAIN | first run default preset (2.10.0): Бой + индикации + сэйвы vanish=true potionHealth=40 nameOffset=11 (expect Бой + индикации + сэйвы true 40 11)
 SECRET+COMBOPLAIN | key defaults: enabled=true key=CAPSLOCK kick=true evasion=true bars=true/true/true name=false (expect true CAPSLOCK true true bars=true/true/true name=false)
@@ -16,9 +16,9 @@ SECRET+COMBOPLAIN | e=50 c=5 ss=0.50,0.13,0.13 evis=0.20,0.80,1.00 sounds=23287 
 SECRET+COMBOPLAIN | health=900 (kill expected) dmg: seg[w=120 max=S val=1108] number=none kill[1108..1109 val=S]
 SECRET+COMBOPLAIN | evisMinCombo=3, c=3 ss=0.50,0.13,0.13 evis=0.20,0.80,1.00 evisHolder shown=true alpha=1
 SECRET+COMBOPLAIN | evisDamage off -> seg[w=120 max=S val=708] number=none kill[708..709 val=S] (expect number=none)
-SECRET+COMBOPLAIN | /gz off shown=false
-SECRET+COMBOPLAIN | /gz opened=nil shown=true
-SECRET+COMBOPLAIN | window: title=Gazeline shown=true tabs=5 selected=nil
+SECRET+COMBOPLAIN | /tl off shown=false
+SECRET+COMBOPLAIN | /tl opened=nil shown=true
+SECRET+COMBOPLAIN | window: title=Targetline shown=true tabs=5 selected=nil
 SECRET+COMBOPLAIN | preview animated: true
 SECRET+COMBOPLAIN | offset sliders=5 (expect 3); first -> energyOffset=7 (expect 7) old offset=nil comboY=nil
 SECRET+COMBOPLAIN | dropdown radios=20 pick #3 -> comboSoundId=8960 last sound=8960
@@ -39,7 +39,7 @@ SECRET+COMBOPLAIN | minimap drag (cursor straight up) -> angle=90.0
 SECRET+COMBOPLAIN | minimap right click: enabled true -> false
 SECRET+COMBOPLAIN | minimap left click: window true -> false
 SECRET+COMBOPLAIN | compartment click: window -> true
-SECRET+COMBOPLAIN | /gz minimap -> hidden=true button shown=false
+SECRET+COMBOPLAIN | /tl minimap -> hidden=true button shown=false
 SECRET+COMBOPLAIN | window saved pos: CENTER,CENTER,12,34
 SECRET+COMBOPLAIN | after reset: ss=false energy=false castMove=false kickBtn=false minimapHide=true window kept=true evasion=false hud shown=true tab=1 tab6 shown=false (expect false false false false true true false; hud shown=true — пустая рамка, полосы скрыты)
 SECRET+COMBOPLAIN | align right -> pip point=BOTTOMRIGHT; ss style line -> width=6 atlas=UI-HUD-CoolDownManager-Bar-Pip; evis style -> width=6 atlas=UI-HUD-CoolDownManager-Bar-Pip
@@ -212,7 +212,7 @@ SECRET+COMBOPLAIN | preview geometry [plate parts outermost, plate by list]: ok
 SECRET+COMBOPLAIN | preview geometry [plate parts outermost, plate by game]: ok
 SECRET+COMBOPLAIN | preview geometry problems: 0 (expect 0)
 SECRET+COMBOPLAIN | language at load=ru tab1=Общее
-SECRET+COMBOPLAIN | after English: language=en tabs=General,Combo Points,nil,Saves no subtitle=true chat=|cffb36bffGazeline:|r disabled.
+SECRET+COMBOPLAIN | after English: language=en tabs=General,Combo Points,nil,Saves no subtitle=true chat=|cffb36bffTargetline:|r disabled.
 SECRET+COMBOPLAIN | back to Russian: tab1=Общее subtitle=nil
 SECRET+COMBOPLAIN | presets window: shown=true rows=7 first=Только комбо поинты last=С нуля width=470 head=Выберите готовый профиль (expect true 7 Только комбо поинты, С нуля, Выберите готовый профиль)
 SECRET+COMBOPLAIN |   preset 1 Только комбо поинты: energy=false health=false combo=true cast=false kick=false scale=1.14
@@ -226,7 +226,7 @@ SECRET+COMBOPLAIN | presets scenes match their profiles: problems=0  (expect 0)
 SECRET+COMBOPLAIN | preset chosen (from button): asked=true energyH=8/8 showEnergy=false window=false options=true tab=1 msg=профиль «Только комбо поинты» загружен. (expect true same false false true 1 загружен)
 SECRET+COMBOPLAIN | key shown after preset chosen (2.10.1): true (expect true)
 SECRET+COMBOPLAIN | preset chosen on first run (blank): asked=false combo=false energy=false pending=nil msg=профиль «С нуля» загружен. (expect false false false nil «С нуля»)
-SECRET+COMBOPLAIN | /gz presets: window=true (expect true)
+SECRET+COMBOPLAIN | /tl presets: window=true (expect true)
 SECRET+COMBOPLAIN | presets probe: new caught errors=0 (expect 0)
 SECRET+COMBOPLAIN | saves: 'Здоровье ниже' rows=5 'Рядом с полосой' rows=30 vanish tab false->true tip=Исчезновение at BOTTOMLEFT/window/BOTTOMRIGHT y=24 select=32/0 off -> lastTab 30 evasion ready=true->false (expect 4, skills+4, false->true, Исчезновение at BOTTOMLEFT/window/BOTTOMRIGHT y=24, 32/0, 30, true->false)
 SECRET+COMBOPLAIN | profile buttons: same row=true widths=220/220 short layout note=true (expect true 220/220 true)
@@ -234,8 +234,8 @@ SECRET+COMBOPLAIN | enemy name: Капитан... | Разбойн... | Разб
 SECRET+COMBOPLAIN | bar frames: styles=24/24 textures after rounds 1/3=3653/3653 | retail base=true | mono base=false line=true w=2 c=1.0 bar layer=false | mono+retail bg base=true | old tick: style=mono bg=retail | frames above bar=0 (expect 24/24, equal counts | true | false true w=2 c=1.0 false | true | mono retail | 0)
 SECRET+COMBOPLAIN | name on hover: hidden=0 mouse=true click=false over=1 left=0 off=1 mouse=false unticked=1 preview=0->1 (expect 0 true false 1 0 1 false 1 preview 0->1)
 SECRET+COMBOPLAIN | bars on hover: hidden children=2 preview e/h/c=0/1/0 hovered hidden=0 off hidden=0 preview 1/1 (expect 2, 0/1/0, 0, 0, 1/1)
-SECRET+COMBOPLAIN | toggle key: Не назначена -> Нажмите клавишу… | after LCTRL key= | key=CTRL-F bound=nil text=txt:CTRL-F | hidden=1 preview=0 | pressed hidden=0 preview=1 | slash keyShown=false | in combat applied=false F5=nil after=nil | cleared binds=0 | prints=2 клавиша заработает после боя. (expect Не назначена -> Нажмите клавишу… | after LCTRL key= | key=CTRL-F bound=GazelineToggleButton text=txt:CTRL-F | hidden=1 preview=0 | pressed hidden=0 preview=1 | slash keyShown=false | in combat applied=false F5=nil after=GazelineToggleButton (secret: nil) | cleared binds=0 | prints=1 …Карта мира…)
-SECRET+COMBOPLAIN | buttons on key: hidden=false after key=true bound=nil | master row=true off: master=false F6=nil button=true (expect false true GazelineToggleButton | true off: false nil true; secret: bound nil)
+SECRET+COMBOPLAIN | toggle key: Не назначена -> Нажмите клавишу… | after LCTRL key= | key=CTRL-F bound=nil text=txt:CTRL-F | hidden=1 preview=0 | pressed hidden=0 preview=1 | slash keyShown=false | in combat applied=false F5=nil after=nil | cleared binds=0 | prints=2 клавиша заработает после боя. (expect Не назначена -> Нажмите клавишу… | after LCTRL key= | key=CTRL-F bound=TargetlineToggleButton text=txt:CTRL-F | hidden=1 preview=0 | pressed hidden=0 preview=1 | slash keyShown=false | in combat applied=false F5=nil after=TargetlineToggleButton (secret: nil) | cleared binds=0 | prints=1 …Карта мира…)
+SECRET+COMBOPLAIN | buttons on key: hidden=false after key=true bound=nil | master row=true off: master=false F6=nil button=true (expect false true TargetlineToggleButton | true off: false nil true; secret: bound nil)
 SECRET+COMBOPLAIN | page hint (2.12.0): closed Показать подсказку box=false bar@true | open Скрыть подсказку box=true bar@hint text=Здесь — основно� | tabs checked=9 without text=0  | en Hide tip | The basics: language, turning  | closed again Показать подсказку box=false bar@inset (expect Показать подсказку box=false bar@true | Скрыть подсказку box=true bar@hint text=Здесь — основное | без текста 0 | Hide tip | The basics | Показать подсказку box=false bar@inset)
 SECRET+COMBOPLAIN | firstrun (2.13.0): asked=true first run true same=true energyH=nil backupH=21 reload=1 | restore energyH=21 backup=nil reloads=2 | restore again: резервной копии нет — нечего возвращать. (expect true true same=true energyH=nil backupH=21 1 | energyH=21 backup=nil reloads=2 | резервной копии нет)
 SECRET+COMBOPLAIN | save items (2.15.0): auto potion nil x0 -> nil | healthstone nil empty -> nil empty | manual nil empty | new errors=0 (expect 929 x2 -> 118 | 5509 ready -> nil empty | 3928 empty | 0)

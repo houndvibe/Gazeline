@@ -1,4 +1,4 @@
--- Gazeline: окно настроек — родное окно игры с вкладками и предпросмотром.
+-- Targetline: окно настроек — родное окно игры с вкладками и предпросмотром.
 local addonName, ns = ...
 local L = ns.Logic
 local U = ns.Util
@@ -725,7 +725,7 @@ function Page:KeyBind(key, label, opts)
         stop()
         local applied = ns.HUD and ns.HUD.ApplyToggleBinding and ns.HUD:ApplyToggleBinding()
         if v ~= "" and applied == false then ns.Print(ns.T("клавиша заработает после боя.")) end
-        if type(was) == "string" and was ~= "" and was ~= "CLICK GazelineToggleButton:LeftButton" then
+        if type(was) == "string" and was ~= "" and was ~= "CLICK TargetlineToggleButton:LeftButton" then
             local name = _G["BINDING_NAME_" .. was] or was
             ns.Print(string.format(ns.T("клавиша %s была назначена на «%s» — пока она у аддона, это действие с неё не работает."),
                 v, tostring(name)))
@@ -902,7 +902,7 @@ local function SimpleTooltip(owner, text)
 end
 
 local LINE_COLOR_TIP = "Цвет горящей засечки. Пока не горит — вдвое темнее."
-local BUTTON_KEY_TIP = "Кнопка видна, только когда индикаторы показали клавишей («Общее» → «Основное») или /gz toggle. Меняется и в бою." -- 2.6.0
+local BUTTON_KEY_TIP = "Кнопка видна, только когда индикаторы показали клавишей («Общее» → «Основное») или /tl toggle. Меняется и в бою." -- 2.6.0
 local BUTTON_SHIFT_TIP = "0 — по середине выбранной полосы. Меняется только вне боя."
 -- 0.23: зелья в сумках (класс 0, подкласс 1) для кнопки у полосы здоровья; выбранное — всегда в списке.
 local function PotionChoices()
@@ -1256,12 +1256,12 @@ end
 -- Подтверждение окном игры; без него (нет StaticPopup) — сразу.
 local function Confirm(text, onAccept)
     if not (StaticPopup_Show and StaticPopupDialogs) then return onAccept() end
-    local d = StaticPopupDialogs.GAZELINE_CONFIRM or { timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3 }
-    StaticPopupDialogs.GAZELINE_CONFIRM = d
+    local d = StaticPopupDialogs.TARGETLINE_CONFIRM or { timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3 }
+    StaticPopupDialogs.TARGETLINE_CONFIRM = d
     d.text = (text:gsub("%%", "%%%%")) -- окно пропускает текст через format: «%» в названии профиля — буквально
     d.button1, d.button2 = YES or T("Да"), NO or T("Нет")
     d.OnAccept = function() onAccept() end
-    StaticPopup_Show("GAZELINE_CONFIRM")
+    StaticPopup_Show("TARGETLINE_CONFIRM")
 end
 Options.Confirm = Confirm -- 0.25.0: окно выбора профиля
 
@@ -1344,7 +1344,7 @@ local function ProfilesSection(p)
     end
     local function AskName()
         if not (StaticPopup_Show and StaticPopupDialogs) then return end
-        StaticPopupDialogs.GAZELINE_SAVE_PROFILE = {
+        StaticPopupDialogs.TARGETLINE_SAVE_PROFILE = {
             text = T("Название профиля:"),
             button1 = OKAY or "OK", button2 = CANCEL or T("Отмена"),
             hasEditBox = 1, maxLetters = L.PROFILE_NAME_MAX,
@@ -1367,7 +1367,7 @@ local function ProfilesSection(p)
             EditBoxOnEscapePressed = function(eb) eb:GetParent():Hide() end,
             EditBoxOnTextChanged = function(eb) UpdateOk(eb) end,
         }
-        StaticPopup_Show("GAZELINE_SAVE_PROFILE")
+        StaticPopup_Show("TARGETLINE_SAVE_PROFILE")
     end
     Options.AskProfileName = AskName
     -- 0.25.0: «Выбрать готовый профиль…» — то же окно, что при первом запуске (встроенные профили с картинками).
@@ -1481,12 +1481,12 @@ local function BuildPages()
     p:Choice("language", "Язык / Language", Loc.LANGUAGES)
     p:Check("enabled", "Включить аддон")
     p:Check("minimapHide", "Кнопка у миникарты", { invert = true,
-        tooltip = "Без кнопки окно открывается командой /gz." })
+        tooltip = "Без кнопки окно открывается командой /tl." })
     -- 2.5.0 / 2.6.0: клавиша показа индикаторов и кнопок с галочкой «Отображать по нажатию клавиши»
     p:Check("toggleKeyEnabled", "Переключать отображение индикаторов по нажатию клавиши", {
         tooltip = "Клавиша показывает и прячет индикаторы и кнопки с галочкой «Отображать по нажатию клавиши». Без этой галочки они видны как обычно." })
     p:KeyBind("toggleKey", "Клавиша показа индикаторов", { deps = { "toggleKeyEnabled" },
-        tooltip = "Щелчок — назначить (можно с Shift, Ctrl, Alt), Esc — отмена. То же — команда /gz toggle." })
+        tooltip = "Щелчок — назначить (можно с Shift, Ctrl, Alt), Esc — отмена. То же — команда /tl toggle." })
     p:Header("Расположение")
     p:Note("Перетаскивайте строки или двигайте стрелками.")
     LayoutEditor(p)
@@ -1498,16 +1498,16 @@ local function BuildPages()
     p:EndSection()
     p:Space(SECTION_GAP)
     p:Button("Сбросить все настройки", 200, function()
-        if StaticPopup_Show and StaticPopupDialogs and StaticPopupDialogs.GAZELINE_RESET then
-            local dlg = StaticPopupDialogs.GAZELINE_RESET
+        if StaticPopup_Show and StaticPopupDialogs and StaticPopupDialogs.TARGETLINE_RESET then
+            local dlg = StaticPopupDialogs.TARGETLINE_RESET
             dlg.text = T(RESET_QUESTION)
             dlg.button1, dlg.button2 = YES or T("Да"), NO or T("Нет")
-            StaticPopup_Show("GAZELINE_RESET")
+            StaticPopup_Show("TARGETLINE_RESET")
         else
             Options:Reset()
         end
     end)
-    p:Note("/gz — это окно,  /gz on / off — включить / выключить,  /gz presets — готовые профили")
+    p:Note("/tl — это окно,  /tl on / off — включить / выключить,  /tl presets — готовые профили")
 
     local COMBAT_TIP = "Вне боя этот элемент скрыт, остальные сдвигаются на его место."
     local SHIFT_X_TIP = "0 — по центру полосы. Меняется только вне боя."
@@ -1523,7 +1523,7 @@ local function BuildPages()
         p:Slider(prefix .. "BorderSize", "Толщина рамки", { suffix = " px", deps = { show, mono } })
         p:Choice(prefix .. "BorderBg", "Фон", L.BAR_FRAME_BGS, { deps = { show, mono } })
     end
-    local KEY_TIP = "Индикатор виден, только когда его показали клавишей («Общее» → «Основное») или /gz toggle. Вместе с «Только при наведении» — виден и при наведении."
+    local KEY_TIP = "Индикатор виден, только когда его показали клавишей («Общее» → «Основное») или /tl toggle. Вместе с «Только при наведении» — виден и при наведении."
     p = NewPage(L.TabIndex("energy")) -- Полосы
     p:Header("Полоса энергии")
     p:Check("showEnergy", "Показывать полосу энергии")
@@ -1923,7 +1923,7 @@ end
 
 -- Боковая вкладка: родной шаблон (как закладки старой книги заклинаний) или такая же вручную.
 local function NewSideTab(i)
-    local name = "GazelineFrameSideTab" .. i
+    local name = "TargetlineFrameSideTab" .. i
     local ok, st = pcall(CreateFrame, "CheckButton", name, window, "RightSideTabTemplate")
     if not (ok and st and st.Icon) then
         if ok and st then st:Hide() end
@@ -1948,9 +1948,9 @@ local function CreateTabs()
     for _, i in ipairs(L.TabsOnEdge(false)) do
         local info = L.TABS[i]
         local pos = #tabs + 1
-        local ok, tab = pcall(CreateFrame, "Button", "GazelineFrameTab" .. pos, window, "PanelTabButtonTemplate")
+        local ok, tab = pcall(CreateFrame, "Button", "TargetlineFrameTab" .. pos, window, "PanelTabButtonTemplate")
         if not (ok and tab) then
-            tab = CreateFrame("Button", "GazelineFrameTab" .. pos, window, "UIPanelButtonTemplate")
+            tab = CreateFrame("Button", "TargetlineFrameTab" .. pos, window, "UIPanelButtonTemplate")
             tab:SetSize(96, 24)
             tab.fallback = true
         end
@@ -2100,10 +2100,10 @@ local function RestorePosition()
 end
 
 local function CreateWindow()
-    local ok, w = pcall(CreateFrame, "Frame", "GazelineFrame", UIParent, "ButtonFrameTemplate")
+    local ok, w = pcall(CreateFrame, "Frame", "TargetlineFrame", UIParent, "ButtonFrameTemplate")
     if not (ok and w and w.Inset) then
         if ok and w then w:Hide() end
-        w = CreateFrame("Frame", "GazelineFrame", UIParent)
+        w = CreateFrame("Frame", "TargetlineFrame", UIParent)
         local bg = w:CreateTexture(nil, "BACKGROUND")
         bg:SetAllPoints()
         bg:SetColorTexture(0.05, 0.05, 0.08, 0.95)
@@ -2142,9 +2142,9 @@ local function CreateWindow()
 
     -- Заголовок и портрет: эмблема разбойника.
     if w.SetTitle then
-        w:SetTitle("Gazeline")
+        w:SetTitle("Targetline")
     elseif w.plainTitle then
-        w.plainTitle:SetText("Gazeline")
+        w.plainTitle:SetText("Targetline")
     end
     if w.SetPortraitAtlasRaw and U.HasAtlas("classicon-rogue") then
         pcall(w.SetPortraitAtlasRaw, w, "classicon-rogue")
@@ -2317,22 +2317,22 @@ local function RegisterGameSettings()
     local panel = CreateFrame("Frame")
     local title = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
     title:SetPoint("TOPLEFT", 16, -16)
-    title:SetText("Gazeline")
+    title:SetText("Targetline")
     local text = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
     text:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -10)
     text:SetPoint("RIGHT", panel, "RIGHT", -16, 0)
     text:SetJustifyH("LEFT")
-    Loc:Bind(text, "Настройки — в отдельном окне: кнопка у миникарты или /gz.")
+    Loc:Bind(text, "Настройки — в отдельном окне: кнопка у миникарты или /tl.")
     local open = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
     open:SetSize(280, 26)
     open:SetPoint("TOPLEFT", text, "BOTTOMLEFT", 0, -14)
-    Loc:Bind(open, "Открыть настройки Gazeline")
+    Loc:Bind(open, "Открыть настройки Targetline")
     open:SetScript("OnClick", function()
         if SettingsPanel and SettingsPanel:IsShown() then pcall(HideUIPanel, SettingsPanel) end
         if GameMenuFrame and GameMenuFrame:IsShown() then pcall(HideUIPanel, GameMenuFrame) end
         Options:Show()
     end)
-    local ok, cat = pcall(Settings.RegisterCanvasLayoutCategory, panel, "Gazeline")
+    local ok, cat = pcall(Settings.RegisterCanvasLayoutCategory, panel, "Targetline")
     if ok and cat then
         category = cat
         pcall(Settings.RegisterAddOnCategory, cat)
@@ -2391,7 +2391,7 @@ function Options:Toggle()
     if window:IsShown() then window:Hide() else self:Show() end
 end
 
--- /gz и старые вызовы
+-- /tl и старые вызовы
 function Options:Open() self:Toggle() end
 
 -- Смена языка: ширина вкладок под новый текст.
@@ -2406,7 +2406,7 @@ function Options:Init()
     RegisterGameSettings()
 
     if StaticPopupDialogs then
-        StaticPopupDialogs.GAZELINE_RESET = {
+        StaticPopupDialogs.TARGETLINE_RESET = {
             text = T(RESET_QUESTION),
             button1 = YES or T("Да"),
             button2 = NO or T("Нет"),

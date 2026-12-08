@@ -1,4 +1,4 @@
--- Gazeline: подсветки приёмов вокруг центра экрана — копия родных Spell Activation Overlays из ретейла
+-- Targetline: подсветки приёмов вокруг центра экрана — копия родных Spell Activation Overlays из ретейла
 -- (те же картинки, размеры, появление, пульсация и звук). Когда гореть, решает индикатор (HUD:UpdateOverlays).
 local _, ns = ...
 local L = ns.Logic
@@ -80,7 +80,7 @@ end
 
 function O:Init()
     if self.ready then return end
-    root = CreateFrame("Frame", "GazelineOverlay", UIParent)
+    root = CreateFrame("Frame", "TargetlineOverlay", UIParent)
     root:SetPoint("CENTER")
     root:SetSize(L.OVERLAY_LONG, L.OVERLAY_LONG)
     root:SetFrameStrata("LOW")
@@ -252,7 +252,7 @@ function O:Pin(key, on)
     SyncPin(s)
 end
 
--- Сведения для /gz debug и файла настроек: что горит, какая картинка загрузилась, видна ли.
+-- Сведения для /tl debug и файла настроек: что горит, какая картинка загрузилась, видна ли.
 local function Num(v)
     if L.IsSecret(v) then return "secret" end -- прозрачность, заданная игрой по скрытому значению
     return type(v) == "number" and string.format("%.2f", v) or tostring(v)

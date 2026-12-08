@@ -460,7 +460,7 @@ print = function(...) local t = table.concat({ ... }, " "); CYR("chat", t); prin
 local ns = {}
 SMOKE_NS = ns
 for _, file in ipairs({ "Logic.lua", "StockProfiles.lua", "Locale.lua", "Locale_de.lua", "Locale_es.lua", "Locale_fr.lua", "Util.lua", "Damage.lua", "HUD.lua", "Overlay.lua", "Saves.lua", "KickButtons.lua", "Preview.lua", "Options.lua", "Presets.lua", "Minimap.lua", "Core.lua" }) do
-    assert(loadfile("Gazeline/" .. file))("Gazeline", ns)
+    assert(loadfile("Targetline/" .. file))("Targetline", ns)
     -- 2.14.0: тексты, для которых нет перевода на проверяемый язык (de/es/fr) — показались бы по-английски
     if file == "Locale_fr.lua" then
         local Loc, orig = ns.Locale, ns.Locale.T
@@ -558,7 +558,7 @@ end
 local mode = (NO_TEMPLATES and "NOTEMPLATES+" or "") .. (SECRET_MODE and "SECRET" or "PLAIN") .. (COMBO_PLAIN and "+COMBOPLAIN" or "") .. (NO_USABLE and "+NOUSABLE" or "") .. (NO_DESC and "+NODESC" or "")
 local function out(s) print_real(mode .. " | " .. s) end
 
-fire("ADDON_LOADED", "Gazeline")
+fire("ADDON_LOADED", "Targetline")
 -- 2.18.0: персонаж другого класса — аддон выключен, но говорит об этом; дальше проверки разбойника не идут
 if SMOKE_CLASS and SMOKE_CLASS ~= "ROGUE" then
     local before = #printed
@@ -566,39 +566,39 @@ if SMOKE_CLASS and SMOKE_CLASS ~= "ROGUE" then
     local first = printed[#printed]
     fire("PLAYER_ENTERING_WORLD")
     local afterTwo = #printed - before
-    GazelineDB.nonRogueNoticed = nil
+    TargetlineDB.nonRogueNoticed = nil
     fire("PLAYER_ENTERING_WORLD") -- другой персонаж (отметки нет) — снова
     local afterNew = #printed - before
-    local W = _G.GazelineFrame
+    local W = _G.TargetlineFrame
     local warn = W and W.nonRogueWarn
     local lines = {}
     if GameTooltip then
         local add = GameTooltip.AddLine
         GameTooltip.AddLine = function(self, t, ...) lines[#lines + 1] = t; if add then return add(self, t, ...) end end
-        pcall(Gazeline_OnAddonCompartmentEnter, nil, W)
+        pcall(Targetline_OnAddonCompartmentEnter, nil, W)
         GameTooltip.AddLine = add
     end
-    local ok = pcall(SlashCmdList.GAZELINE, "")
-    out("non-rogue: hud=" .. tostring(_G.GazelineHUD ~= nil and _G.GazelineHUD.shown) .. " chat once=" .. afterTwo
+    local ok = pcall(SlashCmdList.TARGETLINE, "")
+    out("non-rogue: hud=" .. tostring(_G.TargetlineHUD ~= nil and _G.TargetlineHUD.shown) .. " chat once=" .. afterTwo
         .. " msg=" .. tostring(first) .. " | again for new char=" .. afterNew
         .. " | window warn=" .. tostring(warn and warn.text) .. " | tooltip=" .. tostring(lines[1])
-        .. " | /gz ok=" .. tostring(ok) .. " errors=" .. tostring(#(GazelineDB.errorLog or {}))
+        .. " | /tl ok=" .. tostring(ok) .. " errors=" .. tostring(#(TargetlineDB.errorLog or {}))
         .. " (expect hud false/nil, once=1, new char=2, red line in window and tooltip, no errors)")
     return
 end
 locate()
 fire("PLAYER_ENTERING_WORLD")
 do -- 0.25.0: первый запуск — окно выбора профиля; пропускаем его, чтобы дальше всё шло как раньше
-    local PF = _G.GazelinePresetFrame
-    out("preset window on first run: pending=" .. tostring(GazelineDB.presetPending) .. " shown=" .. tostring(PF and PF.shown)
+    local PF = _G.TargetlinePresetFrame
+    out("preset window on first run: pending=" .. tostring(TargetlineDB.presetPending) .. " shown=" .. tostring(PF and PF.shown)
         .. " rows=" .. tostring(ns.Presets.rows() and #ns.Presets.rows()) .. " head=" .. tostring(ns.Presets.head() and ns.Presets.head().text)
-        .. " (expect true true 7 Добро пожаловать в Gazeline!)")
+        .. " (expect true true 7 Добро пожаловать в Targetline!)")
     if PF then PF:Hide(); PF.scripts.OnHide(PF) end
-    out("preset window skipped: pending=" .. tostring(GazelineDB.presetPending) .. " (expect nil)")
+    out("preset window skipped: pending=" .. tostring(TargetlineDB.presetPending) .. " (expect nil)")
 end
 do -- 2.10.0: первый запуск — сразу профиль по умолчанию; старые проверки ждут L.DEFAULTS — возвращаем их
     local L = ns.Logic
-    local db = GazelineDB
+    local db = TargetlineDB
     out("first run default preset (2.10.0): " .. tostring(L.DEFAULT_PRESET) .. " vanish=" .. tostring(db.vanishEnabled)
         .. " potionHealth=" .. tostring(db.potionButtonHealth) .. " nameOffset=" .. tostring(db.nameOffset)
         .. " (expect Бой + индикации + сэйвы true 40 11)")
@@ -606,7 +606,7 @@ do -- 2.10.0: первый запуск — сразу профиль по ум�
     if ns.HUD and ns.HUD.ApplyLayout then pcall(ns.HUD.ApplyLayout, ns.HUD) end
 end
 do -- 2.7.0: по умолчанию кнопки — по Caps Lock; старые проверки кнопок ждут видимых кнопок — «клавиша нажата»
-    local db = GazelineDB
+    local db = TargetlineDB
     out("key defaults: enabled=" .. tostring(db.toggleKeyEnabled) .. " key=" .. tostring(db.toggleKey) .. " kick=" .. tostring(db.kickButtonOnKey)
         .. " evasion=" .. tostring(db.evasionButtonOnKey) .. " bars=" .. tostring(db.energyOnKey) .. "/" .. tostring(db.playerHealthOnKey)
         .. "/" .. tostring(db.comboOnKey) .. " name=" .. tostring(db.nameOnKey) .. " (expect true CAPSLOCK true true bars=true/true/true name=false)")
@@ -615,7 +615,7 @@ do -- 2.7.0: по умолчанию кнопки — по Caps Lock; стары
 end
 energy, combo = 30, 0
 fire("PLAYER_TARGET_CHANGED")
-out("target: shown=" .. tostring(GazelineHUD.shown) .. " seg found=" .. tostring(seg ~= nil))
+out("target: shown=" .. tostring(TargetlineHUD.shown) .. " seg found=" .. tostring(seg ~= nil))
 out("c=0 " .. evisVis())
 setAndFire(30, 2)
 out("e=30 c=2 " .. glowState() .. " (ss must be alpha 0)")
@@ -623,7 +623,7 @@ out("e=30 c=2 " .. markers() .. " pts=" .. nativeState() .. " " .. evisVis())
 out("   dmg (expect ~508): " .. dmgState())
 setAndFire(40, 4)
 out("e=40 c=4 " .. markers() .. " " .. evisVis() .. " sounds=" .. snd())
-GazelineDB.evisSound = true
+TargetlineDB.evisSound = true
 setAndFire(30, 5)
 setAndFire(40, 5)
 out("e=30->40 c=5 (evis sound on) " .. markers() .. " " .. evisVis() .. " sounds=" .. snd())
@@ -634,26 +634,26 @@ out("e=50 c=5 " .. markers() .. " sounds=" .. snd())
 health = 900
 fire("UNIT_HEALTH", "target")
 out("health=900 (kill expected) dmg: " .. dmgState())
-GazelineDB.evisMinCombo = 3
+TargetlineDB.evisMinCombo = 3
 setAndFire(50, 3)
 out("evisMinCombo=3, c=3 " .. markers() .. " " .. evisVis())
-GazelineDB.evisDamage = false
+TargetlineDB.evisDamage = false
 setAndFire(50, 3)
 out("evisDamage off -> " .. dmgState() .. " (expect number=none)")
-GazelineDB.evisDamage = true
+TargetlineDB.evisDamage = true
 fire("SPELL_TEXT_UPDATE"); fire("TRAIT_CONFIG_UPDATED"); fire("UNIT_ATTACK_POWER", "player"); fire("UNIT_MAXHEALTH", "target")
 fire("UNIT_AURA", "player"); fire("SPELLS_CHANGED"); fire("PLAYER_REGEN_DISABLED"); fire("PLAYER_REGEN_ENABLED")
 fire("COMBO_TARGET_CHANGED")
-SlashCmdList.GAZELINE("off")
-out("/gz off shown=" .. tostring(GazelineHUD.shown))
-SlashCmdList.GAZELINE("on")
-SlashCmdList.GAZELINE("")
-out("/gz opened=" .. tostring(OPENED) .. " shown=" .. tostring(GazelineHUD.shown))
+SlashCmdList.TARGETLINE("off")
+out("/tl off shown=" .. tostring(TargetlineHUD.shown))
+SlashCmdList.TARGETLINE("on")
+SlashCmdList.TARGETLINE("")
+out("/tl opened=" .. tostring(OPENED) .. " shown=" .. tostring(TargetlineHUD.shown))
 -- 0.4: окно, вкладки, приёмы, кнопка у миникарты
-local W = GazelineFrame
+local W = TargetlineFrame
 out("window: title=" .. tostring(W.title) .. " shown=" .. tostring(W.shown) .. " tabs=" .. tostring(W.numTabs) .. " selected=" .. tostring(W.selectedTab))
 local preview
-for _, f in ipairs(ALL) do if f.scripts.OnUpdate and f.parent == nil and f ~= GazelineMinimapButton then preview = preview or (f.scripts.OnShow and f) end end
+for _, f in ipairs(ALL) do if f.scripts.OnUpdate and f.parent == nil and f ~= TargetlineMinimapButton then preview = preview or (f.scripts.OnShow and f) end end
 if preview then
     preview.scripts.OnShow(preview)
     for _ = 1, 40 do preview.scripts.OnUpdate(preview, 0.4) end
@@ -664,37 +664,37 @@ local function isOffsetRow(r) return r and type(r.tooltip) == "string" and r.too
 local offsetSlider, offsetCount = nil, 0
 for _, f in ipairs(SLIDERS) do if isOffsetRow(f.owner) then offsetCount = offsetCount + 1; offsetSlider = offsetSlider or f end end
 offsetSlider:SetValue(7.4)
-out("offset sliders=" .. offsetCount .. " (expect 3); first -> energyOffset=" .. tostring(GazelineDB.energyOffset) .. " (expect 7) old offset=" .. tostring(GazelineDB.offset) .. " comboY=" .. tostring(GazelineDB.comboY))
+out("offset sliders=" .. offsetCount .. " (expect 3); first -> energyOffset=" .. tostring(TargetlineDB.energyOffset) .. " (expect 7) old offset=" .. tostring(TargetlineDB.offset) .. " comboY=" .. tostring(TargetlineDB.comboY))
 local function isLang(d) for _, r in ipairs(d.radios or {}) do if r[1] == "English" then return true end end end
 local dd
 for _, d in ipairs(DROPDOWNS) do if not dd and not isLang(d) and #(d.radios or {}) > 6 then dd = d end end -- 2.17.0: > 6 — мимо списка «Рамка» (6 стилей), к списку звуков
 dd.radios[3][3]()
-out("dropdown radios=" .. #dd.radios .. " pick #3 -> comboSoundId=" .. tostring(GazelineDB.comboSoundId) .. " last sound=" .. tostring(sounds[#sounds]))
+out("dropdown radios=" .. #dd.radios .. " pick #3 -> comboSoundId=" .. tostring(TargetlineDB.comboSoundId) .. " last sound=" .. tostring(sounds[#sounds]))
 else
 local plainSlider
 for _, f in ipairs(ALL) do if f.kind == "Slider" and f.scripts.OnValueChanged and f.gateParent and type(f.gateParent.tooltip) == "string" and f.gateParent.tooltip:find("Расстояние до соседа", 1, true) then plainSlider = plainSlider or f end end
 plainSlider.scripts.OnValueChanged(plainSlider, 9.6)
-out("plain slider -> energyOffset=" .. tostring(GazelineDB.energyOffset) .. " (expect 10)")
+out("plain slider -> energyOffset=" .. tostring(TargetlineDB.energyOffset) .. " (expect 10)")
 end
-local tab6 = GazelineFrameSideTab6
+local tab6 = TargetlineFrameSideTab6
 function SIDE_TIP(i)
-    local st = _G["GazelineFrameSideTab" .. i]
+    local st = _G["TargetlineFrameSideTab" .. i]
     if not (st and st.scripts.OnEnter) then return "none" end
     st.scripts.OnEnter(st)
     return tostring(GameTooltip.text) .. (st.shown and "" or "(hidden)")
 end
-out("bottom tabs=" .. tostring(W.numTabs) .. ": " .. tostring(GazelineFrameTab1.text) .. "," .. tostring(GazelineFrameTab4.text)
-    .. "," .. tostring(GazelineFrameTab5 and GazelineFrameTab5.text) .. "," .. tostring(GazelineFrameTab6 and GazelineFrameTab6.text)
-    .. " side9=" .. tostring(GazelineFrameSideTab9) .. " (expect 5: Общее,Приёмы,Сэйвы,nil nil)")
+out("bottom tabs=" .. tostring(W.numTabs) .. ": " .. tostring(TargetlineFrameTab1.text) .. "," .. tostring(TargetlineFrameTab4.text)
+    .. "," .. tostring(TargetlineFrameTab5 and TargetlineFrameTab5.text) .. "," .. tostring(TargetlineFrameTab6 and TargetlineFrameTab6.text)
+    .. " side9=" .. tostring(TargetlineFrameSideTab9) .. " (expect 5: Общее,Приёмы,Сэйвы,nil nil)")
 -- 2.0.0: «Сэйвы» — пятая нижняя вкладка (страница 30)
 do
-    local t5 = GazelineFrameTab5
+    local t5 = TargetlineFrameTab5
     t5.scripts.OnClick(t5)
-    out("bottom saves click: lastTab=" .. tostring(GazelineDB.lastTab) .. " bottom selected=" .. tostring(W.selectedTab) .. " (expect 30 5)")
+    out("bottom saves click: lastTab=" .. tostring(TargetlineDB.lastTab) .. " bottom selected=" .. tostring(W.selectedTab) .. " (expect 30 5)")
 end
 -- 1.6.0: столбик значков справа — зазор 6, прокрутка, когда не влезают
 do
-    local db, Lg = GazelineDB, ns.Logic
+    local db, Lg = TargetlineDB, ns.Logic
     local keys = {}
     for _, sk in ipairs(Lg.SKILLS) do keys[#keys + 1] = sk.enabledKey end
     local saved = {}
@@ -703,7 +703,7 @@ do
     local function shownSide()
         local n, first = 0, nil
         for _, i in ipairs(Lg.TabsOnEdge(true)) do
-            local st = _G["GazelineFrameSideTab" .. i]
+            local st = _G["TargetlineFrameSideTab" .. i]
             if st and st.shown then n = n + 1; first = first or i end
         end
         return n, first
@@ -713,18 +713,18 @@ do
         if f.scripts and f.scripts.OnClick and f.textures and f.lastPoint and f.lastPoint[2] == W and f.lastPoint[3] == "TOPRIGHT" and f.lastPoint[1] == "TOP" then up = f end
     end
     local all, firstAll = shownSide()
-    local s2 = GazelineFrameSideTab17 -- второй значок (Удар в спину)
+    local s2 = TargetlineFrameSideTab17 -- второй значок (Удар в спину)
     local gap = s2 and s2.lastPoint and s2.lastPoint[5]
     local realCaps = Lg.SideTabCaps
     Lg.SideTabCaps = function() return 5, 4 end
     ns.Options:Sync()
     local few, firstFew = shownSide()
-    local st5 = GazelineFrameSideTab5
+    local st5 = TargetlineFrameSideTab5
     if st5 and st5.scripts.OnMouseWheel then st5.scripts.OnMouseWheel(st5, -1) end
     local wheel, firstWheel = shownSide()
     ns.Options:SelectTab(8) -- Riposte — последний значок: прокрутится к нему
     local rev, firstRev = shownSide()
-    local rip = GazelineFrameSideTab8
+    local rip = TargetlineFrameSideTab8
     local ripShown, ripChecked = rip and rip.shown, rip and rip.checked
     Lg.SideTabCaps = realCaps
     for i, k in ipairs(keys) do db[k] = saved[i] end
@@ -737,11 +737,11 @@ do
         .. " (expect 15 = window fits 16, more icons -> arrows; first=5 gap=-6 | 4 first=5 | first=15 | 4 true true | defaults)")
 end
 tab6.scripts.OnClick(tab6)
-out("side tab 6 click: lastTab=" .. tostring(GazelineDB.lastTab) .. " bottom selected=" .. tostring(W.selectedTab) .. " (expect 6, 0 — 2.0.0: у страницы приёма нижняя вкладка не горит)"
-    .. " checked=" .. tostring(tab6.checked) .. " ss checked=" .. tostring(GazelineFrameSideTab5.checked)
+out("side tab 6 click: lastTab=" .. tostring(TargetlineDB.lastTab) .. " bottom selected=" .. tostring(W.selectedTab) .. " (expect 6, 0 — 2.0.0: у страницы приёма нижняя вкладка не горит)"
+    .. " checked=" .. tostring(tab6.checked) .. " ss checked=" .. tostring(TargetlineFrameSideTab5.checked)
     .. " icon=" .. tostring(tab6.Icon.file) .. " tip=" .. SIDE_TIP(6) .. " point=" .. tostring(tab6.lastPoint and tab6.lastPoint[3]))
-GazelineFrameTab4.scripts.OnClick(GazelineFrameTab4)
-out("bottom Приёмы click: lastTab=" .. tostring(GazelineDB.lastTab) .. " side 6 checked=" .. tostring(tab6.checked))
+TargetlineFrameTab4.scripts.OnClick(TargetlineFrameTab4)
+out("bottom Приёмы click: lastTab=" .. tostring(TargetlineDB.lastTab) .. " side 6 checked=" .. tostring(tab6.checked))
 ns.Options:SelectTab(6)
 -- выключить Потрошение через карточку на вкладке «Приёмы»
 local cards = {}
@@ -761,9 +761,9 @@ do
     local function names() local o = {} for _, n in ipairs({ "Общие", "Бой", "Ликвидация", "Скрытность" }) do o[#o + 1] = n .. "=" .. tostring(bars[n] and bars[n].shown) end return table.concat(o, " ") end
     local before = tostring(cards[1].shown) .. "/" .. tostring(cards[#cards].shown)
     bars["Общие"].scripts.OnClick(bars["Общие"])
-    local closed = tostring(cards[1].shown) .. "/" .. tostring(cards[#cards].shown) .. " saved=" .. tostring(GazelineDB.spoilers["skills:Общие"])
+    local closed = tostring(cards[1].shown) .. "/" .. tostring(cards[#cards].shown) .. " saved=" .. tostring(TargetlineDB.spoilers["skills:Общие"])
     bars["Общие"].scripts.OnClick(bars["Общие"])
-    local reopened = tostring(cards[1].shown) .. " saved=" .. tostring(GazelineDB.spoilers["skills:Общие"])
+    local reopened = tostring(cards[1].shown) .. " saved=" .. tostring(TargetlineDB.spoilers["skills:Общие"])
     local unknown = 0
     for _, t in ipairs(textures) do if t.text == "Не изучен" and t.shown ~= false then unknown = unknown + 1 end end
     out("skill sections: " .. names() .. " | open " .. before .. " | close Общие " .. closed .. " | reopen " .. reopened
@@ -775,34 +775,34 @@ local evisCard = 2
 for i, sk in ipairs(ns.Logic.SKILLS) do if sk.key == "evis" then evisCard = i end end
 cards[evisCard].scripts.OnMouseUp(cards[evisCard])
 setAndFire(50, 5)
-out("evis off: evisEnabled=" .. tostring(GazelineDB.evisEnabled) .. " tab6 shown=" .. tostring(tab6.shown)
+out("evis off: evisEnabled=" .. tostring(TargetlineDB.evisEnabled) .. " tab6 shown=" .. tostring(tab6.shown)
     .. " selected=" .. tostring(W.selectedTab) .. " " .. evisVis() .. " number=" .. dmgNumber())
 cards[1].scripts.OnMouseUp(cards[1])
 setAndFire(50, 5)
 local l = lines()
-out("ss off: ssEnabled=" .. tostring(GazelineDB.ssEnabled) .. " ssHolder shown=" .. tostring(l[1] and l[1].parent.gateParent.shown))
-local mb = GazelineMinimapButton
+out("ss off: ssEnabled=" .. tostring(TargetlineDB.ssEnabled) .. " ssHolder shown=" .. tostring(l[1] and l[1].parent.gateParent.shown))
+local mb = TargetlineMinimapButton
 out("minimap: exists=" .. tostring(mb ~= nil) .. " shown=" .. tostring(mb and mb.shown) .. " point=" .. tostring(mb and mb.lastPoint and string.format("%.1f,%.1f", mb.lastPoint[4], mb.lastPoint[5])))
 mb.scripts.OnDragStart(mb); mb.scripts.OnUpdate(mb); mb.scripts.OnDragStop(mb)
-out("minimap drag (cursor straight up) -> angle=" .. tostring(GazelineDB.minimapAngle))
-local before = GazelineDB.enabled
+out("minimap drag (cursor straight up) -> angle=" .. tostring(TargetlineDB.minimapAngle))
+local before = TargetlineDB.enabled
 mb.scripts.OnClick(mb, "RightButton")
-out("minimap right click: enabled " .. tostring(before) .. " -> " .. tostring(GazelineDB.enabled))
+out("minimap right click: enabled " .. tostring(before) .. " -> " .. tostring(TargetlineDB.enabled))
 mb.scripts.OnClick(mb, "RightButton")
 local wasShown = W.shown
 mb.scripts.OnClick(mb, "LeftButton")
 out("minimap left click: window " .. tostring(wasShown) .. " -> " .. tostring(W.shown))
-Gazeline_OnAddonCompartmentClick("Gazeline", "LeftButton")
-Gazeline_OnAddonCompartmentEnter("Gazeline", makeRegion("Button"))
-Gazeline_OnAddonCompartmentLeave()
+Targetline_OnAddonCompartmentClick("Targetline", "LeftButton")
+Targetline_OnAddonCompartmentEnter("Targetline", makeRegion("Button"))
+Targetline_OnAddonCompartmentLeave()
 out("compartment click: window -> " .. tostring(W.shown))
-SlashCmdList.GAZELINE("minimap")
-out("/gz minimap -> hidden=" .. tostring(GazelineDB.minimapHide) .. " button shown=" .. tostring(mb.shown))
+SlashCmdList.TARGETLINE("minimap")
+out("/tl minimap -> hidden=" .. tostring(TargetlineDB.minimapHide) .. " button shown=" .. tostring(mb.shown))
 W.scripts.OnDragStop(W)
-out("window saved pos: " .. tostring(GazelineDB.window and table.concat(GazelineDB.window, ",")))
+out("window saved pos: " .. tostring(TargetlineDB.window and table.concat(TargetlineDB.window, ",")))
 -- 0.24.5: сброс — пустой аддон; дальше пробам нужны значения по умолчанию — SMOKE_OLD_RESET (прежний сброс)
 function SMOKE_OLD_RESET()
-    local db = GazelineDB
+    local db = TargetlineDB
     local keepWindow, keepW, keepH = db.window, db.plateWidth, db.plateHeight
     for k, v in pairs(ns.Logic.DEFAULTS) do db[k] = v end
     db.layout = ns.Logic.DefaultLayout()
@@ -812,13 +812,13 @@ function SMOKE_OLD_RESET()
     ns.Options:Reset()
     ns.Logic.BlankSettings = realBlank
 end
-GazelineDB.evasionEnabled = true
-StaticPopup_Show("GAZELINE_RESET")
-out("after reset: ss=" .. tostring(GazelineDB.ssEnabled) .. " energy=" .. tostring(GazelineDB.showEnergy)
-    .. " castMove=" .. tostring(GazelineDB.moveEnemyCast) .. " kickBtn=" .. tostring(GazelineDB.kickButton)
-    .. " minimapHide=" .. tostring(GazelineDB.minimapHide) .. " window kept=" .. tostring(GazelineDB.window ~= nil)
-    .. " evasion=" .. tostring(GazelineDB.evasionEnabled)
-    .. " hud shown=" .. tostring(GazelineHUD and GazelineHUD.shown)
+TargetlineDB.evasionEnabled = true
+StaticPopup_Show("TARGETLINE_RESET")
+out("after reset: ss=" .. tostring(TargetlineDB.ssEnabled) .. " energy=" .. tostring(TargetlineDB.showEnergy)
+    .. " castMove=" .. tostring(TargetlineDB.moveEnemyCast) .. " kickBtn=" .. tostring(TargetlineDB.kickButton)
+    .. " minimapHide=" .. tostring(TargetlineDB.minimapHide) .. " window kept=" .. tostring(TargetlineDB.window ~= nil)
+    .. " evasion=" .. tostring(TargetlineDB.evasionEnabled)
+    .. " hud shown=" .. tostring(TargetlineHUD and TargetlineHUD.shown)
     .. " tab=" .. tostring(W.selectedTab) .. " tab6 shown=" .. tostring(tab6.shown)
     .. " (expect false false false false true true false; hud shown=true — пустая рамка, полосы скрыты)")
 SMOKE_OLD_RESET()
@@ -827,30 +827,30 @@ for _, e in ipairs(caught) do if not e:find("Couldn't find inherited node", 1, t
 -- 0.4.1: выравнивание, вид отметок, высота
 local hudLines = lines()
 local pipHolderHUD
-for _, f in ipairs(ALL) do if f.scale and f.lastPoint and f.lastPoint[2] == GazelineHUD then pipHolderHUD = f end end
-GazelineDB.comboAlign = "right"; GazelineDB.energyHeight = 28; GazelineDB.ssMarkerStyle = "line"
+for _, f in ipairs(ALL) do if f.scale and f.lastPoint and f.lastPoint[2] == TargetlineHUD then pipHolderHUD = f end end
+TargetlineDB.comboAlign = "right"; TargetlineDB.energyHeight = 28; TargetlineDB.ssMarkerStyle = "line"
 ns.HUD:ApplyLayout()
 out("align right -> pip point=" .. tostring(pipHolderHUD and pipHolderHUD.lastPoint[1]) .. "; ss style line -> width=" .. tostring(hudLines[1] and hudLines[1].width)
     .. " atlas=" .. tostring(hudLines[1] and hudLines[1].atlas) .. "; evis style -> width=" .. tostring(hudLines[2] and hudLines[2].width) .. " atlas=" .. tostring(hudLines[2] and hudLines[2].atlas))
-GazelineDB.comboAlign = "left"; ns.HUD:ApplyLayout()
+TargetlineDB.comboAlign = "left"; ns.HUD:ApplyLayout()
 out("align left -> pip point=" .. tostring(pipHolderHUD and pipHolderHUD.lastPoint[1]))
 do -- 0.18.11: свой отступ у комбо-поинтов
     local function pipY() return pipHolderHUD and pipHolderHUD.lastPoint[5] end
     local before = pipY()
-    GazelineDB.comboOffset = GazelineDB.comboOffset + 20; ns.HUD:ApplyLayout()
+    TargetlineDB.comboOffset = TargetlineDB.comboOffset + 20; ns.HUD:ApplyLayout()
     local after = pipY()
-    GazelineDB.comboOffset = GazelineDB.comboOffset - 20; ns.HUD:ApplyLayout()
+    TargetlineDB.comboOffset = TargetlineDB.comboOffset - 20; ns.HUD:ApplyLayout()
     out("comboOffset +20 -> pip y " .. tostring(before) .. " -> " .. tostring(after) .. " (expect |diff|=20/scale)")
 end
 -- Предпросмотр при самых больших настройках: масштаб должен уменьшиться, чтобы всё влезло.
 local stageScales = {}
-local stageW = ns.Logic.PreviewBar(GazelineDB)
+local stageW = ns.Logic.PreviewBar(TargetlineDB)
 for _, f in ipairs(ALL) do if f.scale and f.width == stageW then stageScales[#stageScales + 1] = f end end
 local stageF = stageScales[1]
-GazelineDB.energyOffset = 40; GazelineDB.healthOffset = 40; GazelineDB.comboOffset = 40; GazelineDB.comboScale = 150; GazelineDB.comboX = 80
+TargetlineDB.energyOffset = 40; TargetlineDB.healthOffset = 40; TargetlineDB.comboOffset = 40; TargetlineDB.comboScale = 150; TargetlineDB.comboX = 80
 ns.Options:Sync()
 local bigScale = stageF and stageF.scale
-GazelineDB.energyOffset = 2; GazelineDB.healthOffset = 3; GazelineDB.comboOffset = 3; GazelineDB.comboScale = 60; GazelineDB.comboX = 0; GazelineDB.energyHeight = 8
+TargetlineDB.energyOffset = 2; TargetlineDB.healthOffset = 3; TargetlineDB.comboOffset = 3; TargetlineDB.comboScale = 60; TargetlineDB.comboX = 0; TargetlineDB.energyHeight = 8
 ns.Options:Sync()
 out(string.format("preview scale: max settings=%.2f default=%.2f", bigScale or -1, stageF and stageF.scale or -1))
 -- 0.4.3: цвет и яркость свечения
@@ -862,25 +862,25 @@ local gl = {}
 for _, t in ipairs(textures) do if t.file and tostring(t.file):find("UI%-CastingBar%-Spark") then gl[#gl + 1] = t end end
 local function c4(t) return t.color and string.format("%.2f,%.2f,%.2f,a%.2f", t.color[1], t.color[2], t.color[3], t.color[4]) or "nil" end
 local hudSS = { gl[#gl - 23], gl[#gl - 22], gl[#gl - 21] } -- 1.2.0: последние три — свечение Парализующего удара
-out("color pick -> ssGlowColor=" .. tostring(GazelineDB.ssGlowColor) .. " HUD ss layers: " .. c4(hudSS[1]) .. " | " .. c4(hudSS[2]) .. " | " .. c4(hudSS[3]))
+out("color pick -> ssGlowColor=" .. tostring(TargetlineDB.ssGlowColor) .. " HUD ss layers: " .. c4(hudSS[1]) .. " | " .. c4(hudSS[2]) .. " | " .. c4(hudSS[3]))
 ColorPickerFrame.info.cancelFunc()
-GazelineDB.ssGlowBright = 300; ns.Options:Sync(); ns.HUD:ApplyLayout()
-out("cancel -> " .. tostring(GazelineDB.ssGlowColor) .. "; bright 300 -> layers " .. c4(hudSS[1]) .. " | " .. c4(hudSS[2]) .. " | " .. c4(hudSS[3]))
+TargetlineDB.ssGlowBright = 300; ns.Options:Sync(); ns.HUD:ApplyLayout()
+out("cancel -> " .. tostring(TargetlineDB.ssGlowColor) .. "; bright 300 -> layers " .. c4(hudSS[1]) .. " | " .. c4(hudSS[2]) .. " | " .. c4(hudSS[3]))
 -- 0.7: здоровье игрока
 do
     local bar
     for _, f in ipairs(ALL) do
-        if f.barColor and f.max == (SECRET_MODE and "S" or 1000) and f.gateParent == GazelineHUD then bar = f end
+        if f.barColor and f.max == (SECRET_MODE and "S" or 1000) and f.gateParent == TargetlineHUD then bar = f end
     end
     local txt
     for _, t in ipairs(textures) do if bar and t.parent == bar and t.kind == "FontString" then txt = t end end -- 2.17.1: у полосы теперь и текстуры рамки
     out("player hp: bar=" .. tostring(bar ~= nil) .. " value=" .. tostring(bar and (bar.secretValue and "S" or bar.value))
         .. " color=" .. fmtc(bar and bar.barColor) .. " text=" .. tostring(txt and txt.text) .. " shown=" .. tostring(txt and txt.shown))
-    GazelineDB.playerHealthText = "number"; ns.HUD:UpdatePlayerHealth()
+    TargetlineDB.playerHealthText = "number"; ns.HUD:UpdatePlayerHealth()
     out("  number text=" .. tostring(txt and txt.text))
-    GazelineDB.playerHealthText = "none"; ns.HUD:UpdatePlayerHealth()
+    TargetlineDB.playerHealthText = "none"; ns.HUD:UpdatePlayerHealth()
     out("  none shown=" .. tostring(txt and txt.shown))
-    GazelineDB.playerHealthText = "percent"
+    TargetlineDB.playerHealthText = "percent"
     out("  stack: health anchor y=" .. tostring(bar and bar.lastPoint and bar.lastPoint[5]))
 end
 
@@ -888,7 +888,7 @@ end
 do
     local ed = ns.Options.layoutEditor
     local it = ed and ed.items
-    local function lay() return table.concat(GazelineDB.layout, ",") end
+    local function lay() return table.concat(TargetlineDB.layout, ",") end
     if it then
         it.energy.up.scripts.OnClick(it.energy.up)
         it.energy.up.scripts.OnClick(it.energy.up)
@@ -897,7 +897,7 @@ do
         out("layout arrows -> " .. lay() .. " (expect energy,name,combo,health,enemy,cast) up-disabled-top=" .. tostring(it.energy.up.enabled == false))
         local eBar, hBar, pip
         for _, f in ipairs(ALL) do
-            if f.lastPoint and f.lastPoint[2] == GazelineHUD then
+            if f.lastPoint and f.lastPoint[2] == TargetlineHUD then
                 if f.scale then pip = f
                 elseif f.barColor and f.max == (SECRET_MODE and "S" or 1000) then hBar = f
                 elseif f.kind == "StatusBar" then eBar = eBar or f end
@@ -915,9 +915,9 @@ do
         it.energy.scripts.OnDragStop(it.energy)
         GetCursorPosition = function() return 100, 300 end
         out("  drag energy to bottom -> " .. lay() .. " (expect name,combo,health,enemy,cast,energy)")
-        GazelineDB.showPlayerHealth = false; ns.Options:Sync()
+        TargetlineDB.showPlayerHealth = false; ns.Options:Sync()
         out("  health hidden -> checkbox=" .. tostring(it.health.cb.checked) .. " name grey=" .. tostring(it.health.name.color and it.health.name.color[1]))
-        GazelineDB.showPlayerHealth = true
+        TargetlineDB.showPlayerHealth = true
         local def
         for _, f in ipairs(ALL) do if f.text == "По умолчанию" and f.scripts.OnClick then def = def or f end end
         if def then def.scripts.OnClick(def) end
@@ -931,16 +931,16 @@ end
 do
     local eBar
     for _, f in ipairs(ALL) do
-        if f.kind == "StatusBar" and f.lastPoint and f.lastPoint[2] == GazelineHUD
+        if f.kind == "StatusBar" and f.lastPoint and f.lastPoint[2] == TargetlineHUD
             and f.max ~= (SECRET_MODE and "S" or 1000) then eBar = eBar or f end
     end
-    GazelineDB.energyCombatOnly = true
+    TargetlineDB.energyCombatOnly = true
     ns.HUD.inCombat = false; ns.HUD:ApplyLayout()
     local outShown = eBar and eBar.shown
     ns.HUD.inCombat = true; ns.HUD:ApplyLayout()
     out("combat-only energy: out of combat shown=" .. tostring(outShown) .. " in combat shown=" .. tostring(eBar and eBar.shown)
-        .. " hud shown=" .. tostring(GazelineHUD.shown))
-    GazelineDB.energyCombatOnly = false; ns.HUD.inCombat = false; ns.HUD:ApplyLayout()
+        .. " hud shown=" .. tostring(TargetlineHUD.shown))
+    TargetlineDB.energyCombatOnly = false; ns.HUD.inCombat = false; ns.HUD:ApplyLayout()
 
     local heightRow, toggle, layoutBar, previewBar
     for _, r in ipairs(ALL) do
@@ -953,17 +953,17 @@ do
     local before = heightRow and heightRow.shown
     toggle.scripts.OnClick(toggle)
     out("spoiler: energy height row hidden=" .. tostring(before == false) .. " -> after click shown=" .. tostring(heightRow.shown)
-        .. " saved=" .. tostring(GazelineDB.spoilers["energy:Полоса энергии"]))
+        .. " saved=" .. tostring(TargetlineDB.spoilers["energy:Полоса энергии"]))
     local etext
-    for _, t in ipairs(textures) do if t.kind == "FontString" and t.parent and t.parent.gateParent == GazelineHUD
+    for _, t in ipairs(textures) do if t.kind == "FontString" and t.parent and t.parent.gateParent == TargetlineHUD
         and t.parent.max ~= (SECRET_MODE and "S" or 1000) and t.isDmgText then etext = etext or t end end
     ns.HUD:UpdatePower()
     out("energy text (number): " .. tostring(etext and etext.text) .. " shown=" .. tostring(etext and etext.shown))
-    GazelineDB.energyText = "percent"; ns.HUD:UpdatePower()
+    TargetlineDB.energyText = "percent"; ns.HUD:UpdatePower()
     out("  percent: " .. tostring(etext and etext.text))
-    GazelineDB.energyText = "none"; ns.HUD:UpdatePower()
+    TargetlineDB.energyText = "none"; ns.HUD:UpdatePower()
     out("  none shown=" .. tostring(etext and etext.shown))
-    GazelineDB.energyText = "number"; ns.HUD:UpdatePower()
+    TargetlineDB.energyText = "number"; ns.HUD:UpdatePower()
     toggle.scripts.OnClick(toggle)
     ns.Options:SelectTab(1)
     local list = ns.Options.layoutEditor.items.energy.gateParent
@@ -976,26 +976,26 @@ do
     ns.Options:SelectTab(2)
     local wasOpen = previewBar.shown
     previewBar.scripts.OnClick(previewBar)
-    out("preview bar on tab 2 shown=" .. tostring(wasOpen) .. " click -> previewOpen=" .. tostring(GazelineDB.previewOpen))
+    out("preview bar on tab 2 shown=" .. tostring(wasOpen) .. " click -> previewOpen=" .. tostring(TargetlineDB.previewOpen))
     previewBar.scripts.OnClick(previewBar)
 end
 
 -- 0.11: «Остановить» в предпросмотре
 do
     local box
-    for _, f in ipairs(ALL) do if f.scripts.OnUpdate and f.scripts.OnShow and f.parent == nil and f ~= GazelineMinimapButton then box = box or f end end
+    for _, f in ipairs(ALL) do if f.scripts.OnUpdate and f.scripts.OnShow and f.parent == nil and f ~= TargetlineMinimapButton then box = box or f end end
     local cb
     for _, f in ipairs(ALL) do if f.kind == "CheckButton" and f.gateParent == box then cb = f end end
     ns.Options:SelectTab(2)
-    if GazelineDB.previewOpen == false then GazelineDB.previewOpen = true end
+    if TargetlineDB.previewOpen == false then TargetlineDB.previewOpen = true end
     cb:Click()
     for _ = 1, 10 do box.scripts.OnUpdate(box, 0.7) end
     local function find(txt) for _, t in ipairs(textures) do if t.text == txt and t.shown then return true end end return false end
-    out("pause: db=" .. tostring(GazelineDB.previewPaused) .. " energy text 80=" .. tostring(find("80"))
+    out("pause: db=" .. tostring(TargetlineDB.previewPaused) .. " energy text 80=" .. tostring(find("80"))
         .. " health 70%=" .. tostring(find("70%")))
     cb:Click()
     for _ = 1, 3 do box.scripts.OnUpdate(box, 0.7) end
-    out("  resume: db=" .. tostring(GazelineDB.previewPaused) .. " still 80=" .. tostring(find("80")))
+    out("  resume: db=" .. tostring(TargetlineDB.previewPaused) .. " still 80=" .. tostring(find("80")))
 end
 
 -- 0.12: подсветки приёмов
@@ -1010,29 +1010,29 @@ do
     out("  in combat e=60 c=5: " .. st() .. " sounds=" .. snd())
     setAndFire(10, 2)
     out("  e=10 c=2: " .. st())
-    GazelineDB.ssOverlayCombat = false; ns.HUD.inCombat = false
+    TargetlineDB.ssOverlayCombat = false; ns.HUD.inCombat = false
     setAndFire(60, 2)
     out("  ss combat-only off, out of combat e=60: " .. st())
-    GazelineDB.ssOverlayCombat = true
+    TargetlineDB.ssOverlayCombat = true
     setAndFire(60, 2)
     -- звук: родной вместо звука приёма
     local nativeRow
     for _, r in ipairs(ALL) do if r.labelText == "Родной звук оверлея" then nativeRow = nativeRow or r end end
-    local before = GazelineDB.comboSound
+    local before = TargetlineDB.comboSound
     nativeRow.check:Click()
-    out("native sound click (combo tab): comboOverlaySound=" .. tostring(GazelineDB.comboOverlaySound)
-        .. " comboSound " .. tostring(before) .. "->" .. tostring(GazelineDB.comboSound) .. " checkbox synced=" .. tostring(nativeRow.check.checked))
+    out("native sound click (combo tab): comboOverlaySound=" .. tostring(TargetlineDB.comboOverlaySound)
+        .. " comboSound " .. tostring(before) .. "->" .. tostring(TargetlineDB.comboSound) .. " checkbox synced=" .. tostring(nativeRow.check.checked))
     sounds = {}
     ns.HUD.inCombat = true
     setAndFire(60, 4); setAndFire(60, 5)
     out("  5 points with native sound: combo=" .. tostring(O:IsShown("combo")) .. " sounds=" .. snd() .. " (expect file:568016 only once)")
     nativeRow.check:Click()
-    GazelineDB.comboSound = true; GazelineDB.comboOverlaySound = false
+    TargetlineDB.comboSound = true; TargetlineDB.comboOverlaySound = false
     ns.HUD.inCombat = false; setAndFire(60, 2)
     -- 1.13.0: галочки «Тест» нет; раскрытый раздел оверлея (O:Pin) — горит постоянно
     local testRows = {}
     for _, r in ipairs(ALL) do if r.labelText == "Тест" or r.labelText == "Test" then testRows[#testRows + 1] = r end end
-    GazelineDB.evisOverlaySound = true; GazelineDB.evisSound = false
+    TargetlineDB.evisOverlaySound = true; TargetlineDB.evisSound = false
     sounds = {}
     O:Pin("evis", true)
     out("pinned evis out of combat: test rows=" .. #testRows
@@ -1040,11 +1040,11 @@ do
     setAndFire(10, 0)
     out("  pin survives conditions: evis=" .. tostring(O:IsShown("evis")))
     out("  debug: " .. tostring(O:DebugInfo()))
-    GazelineDB.evisOverlayPos = "sides"; GazelineDB.evisOverlaySize = 150; ns.Overlay:ApplyStyle()
+    TargetlineDB.evisOverlayPos = "sides"; TargetlineDB.evisOverlaySize = 150; ns.Overlay:ApplyStyle()
     local part
     for _, f in ipairs(ALL) do if f.texture and f.animIn and f.shown then part = part or f end end
     out("  restyle: part tex=" .. tostring(part and part.texture.file) .. " size=" .. tostring(part and part.width))
-    GazelineDB.evisOverlayPos = "top"; GazelineDB.evisOverlaySize = 100; ns.Overlay:ApplyStyle()
+    TargetlineDB.evisOverlayPos = "top"; TargetlineDB.evisOverlaySize = 100; ns.Overlay:ApplyStyle()
     -- 0.12.2: все 82 картинки в подменю по форме
     local texDD
     for _, d in ipairs(DROPDOWNS) do
@@ -1070,34 +1070,34 @@ do
         out("  hover survives HUD updates: combo=" .. tostring(O:IsShown("combo")))
         texDD.menuOpen = false
         for _, f in ipairs(ALL) do if f.scripts and f.scripts.OnUpdate then f.scripts.OnUpdate(f, 0.1) end end
-        out("  menu closed -> preview off: combo=" .. tostring(O:IsShown("combo")) .. " tex back=" .. tostring(GazelineDB.comboOverlayTex))
+        out("  menu closed -> preview off: combo=" .. tostring(O:IsShown("combo")) .. " tex back=" .. tostring(TargetlineDB.comboOverlayTex))
         texDD.menuOpen = true
         hov.enter(); hov.leave()
         out("  enter+leave -> off: combo=" .. tostring(O:IsShown("combo")))
-        out("  picked Тень смерти -> " .. tostring(GazelineDB.ssOverlayTex) .. "/" .. tostring(GazelineDB.evisOverlayTex)
-            .. "/" .. tostring(GazelineDB.comboOverlayTex))
+        out("  picked Тень смерти -> " .. tostring(TargetlineDB.ssOverlayTex) .. "/" .. tostring(TargetlineDB.evisOverlayTex)
+            .. "/" .. tostring(TargetlineDB.comboOverlayTex))
     end
     ns.HUD:Detach()
     out("  detach hides (pin stays): " .. st())
-    local onHide = GazelineFrame and GazelineFrame.scripts and GazelineFrame.scripts.OnHide
-    if onHide then onHide(GazelineFrame) end
+    local onHide = TargetlineFrame and TargetlineFrame.scripts and TargetlineFrame.scripts.OnHide
+    if onHide then onHide(TargetlineFrame) end
     out("  window closed -> pin off: evis=" .. tostring(O:IsShown("evis")) .. " (expect false)")
     ns.HUD:RefreshSoon()
     -- 0.13.3: подсветка Потрошения со своего числа поинтов, без отметки
     ns.HUD.inCombat = true
-    GazelineDB.evisMarker = false; GazelineDB.evisOverlayMinCombo = 3
+    TargetlineDB.evisMarker = false; TargetlineDB.evisOverlayMinCombo = 3
     setAndFire(60, 2); local e2 = tostring(O:IsShown("evis"))
     setAndFire(60, 3); local e3 = tostring(O:IsShown("evis"))
     setAndFire(20, 4); local e4 = tostring(O:IsShown("evis"))
     out("evis overlay from 3 points, marker off: c=2 -> " .. e2 .. ", c=3 -> " .. e3 .. ", c=4 e=20 -> " .. e4
         .. " (plain: false, true, false; secret: curves decide)")
-    GazelineDB.evisMarker = true; GazelineDB.evisOverlayMinCombo = 5
+    TargetlineDB.evisMarker = true; TargetlineDB.evisOverlayMinCombo = 5
     local sliderFound = false
     for _, r in ipairs(ALL) do if r.labelText == "С какого числа комбо-поинтов" then sliderFound = (sliderFound or 0) + 1 end end
     out("  'С какого числа комбо-поинтов' rows: " .. tostring(sliderFound) .. " (expect 13: two on Eviscerate + Kidney, Rupture, Slice and Dice, Expose Armor, Death Mark + one on each of their buttons)")
     -- 0.13: Shank — черта 75 (ранг 2), горит ниже неё, когда приём готов
     ns.HUD.inCombat = true
-    GazelineDB.shankSound = true; GazelineDB.shankOverlaySound = false
+    TargetlineDB.shankSound = true; TargetlineDB.shankOverlaySound = false
     sounds = {}
     setAndFire(90, 1)
     local a = tostring(O:IsShown("shank"))
@@ -1115,7 +1115,7 @@ do
     -- 0.14: Riposte — окно после парирования
     local eBar
     for _, f in ipairs(ALL) do
-        if f.kind == "StatusBar" and f.lastPoint and f.lastPoint[2] == GazelineHUD
+        if f.kind == "StatusBar" and f.lastPoint and f.lastPoint[2] == TargetlineHUD
             and f.max ~= (SECRET_MODE and "S" or 1000) then eBar = eBar or f end
     end
     local function col()
@@ -1123,7 +1123,7 @@ do
         if r then return string.format("%.2f,%.2f,%.2f", r, g, b) end
         local c = eBar and eBar.barColor; return c and string.format("%.2f,%.2f,%.2f", c[1], c[2], c[3]) or "?"
     end
-    GazelineDB.riposteOverlayCombat = true
+    TargetlineDB.riposteOverlayCombat = true
     sounds = {}
     RIPOSTE_WINDOW = false; setAndFire(60, 1)
     out("riposte closed: overlay=" .. tostring(O:IsShown("riposte")) .. " bar=" .. col())
@@ -1142,7 +1142,7 @@ do
         SHANK_KNOWN, RIPOSTE_KNOWN = false, false; fire("SPELLS_CHANGED")
         RIPOSTE_WINDOW = true; sounds = {}
         setAndFire(60, 1)
-        out("spec without Shank/Riposte: hud=" .. tostring(GazelineHUD.shown) .. " energy=" .. tostring(eBar and eBar.value)
+        out("spec without Shank/Riposte: hud=" .. tostring(TargetlineHUD.shown) .. " energy=" .. tostring(eBar and eBar.value)
             .. " shank=" .. tostring(O:IsShown("shank")) .. " riposte=" .. tostring(O:IsShown("riposte")) .. " bar=" .. col()
             .. " sounds=" .. snd() .. " (expect true, 60 unless secret, false, false, 1.00,1.00,0.00, no 8960 from shank/riposte)")
         RIPOSTE_WINDOW = false
@@ -1151,7 +1151,7 @@ do
         out("  combat again: shank=" .. tostring(O:IsShown("shank")) .. " (expect true)")
     end
     -- 0.16: Kick — черта, пока цель кастует
-    GazelineDB.kickOverlayCombat = true
+    TargetlineDB.kickOverlayCombat = true
     local function k() return tostring(O:IsShown("kick")) end
     sounds = {}
     TARGET_CAST = nil; setAndFire(60, 1)
@@ -1179,13 +1179,13 @@ do
     out("  can't interrupt (hidden flag): overlay=" .. k() .. " alpha-from-boolean regions=" .. gated
         .. (SECRET_MODE and " (expect >=1)" or " (plain run: flag not secret -> 0)"))
     TARGET_CAST = nil; fire("UNIT_SPELLCAST_STOP", "target")
-    GazelineDB.kickEnabled = false; TARGET_CAST = "cast"; fire("UNIT_SPELLCAST_START", "target")
+    TargetlineDB.kickEnabled = false; TARGET_CAST = "cast"; fire("UNIT_SPELLCAST_START", "target")
     out("  kick off in settings: overlay=" .. k() .. " side10=" .. SIDE_TIP(10) .. " (expect false, hidden)")
-    GazelineDB.kickEnabled = true; TARGET_CAST = nil; ns.Options:Sync(); fire("UNIT_SPELLCAST_STOP", "target")
+    TargetlineDB.kickEnabled = true; TARGET_CAST = nil; ns.Options:Sync(); fire("UNIT_SPELLCAST_STOP", "target")
     out("  side10=" .. SIDE_TIP(10))
     -- 1.2.0: Парализующий удар — засечка всегда или пока цель кастует; не выучен — нет засечки
     do
-        local db = GazelineDB
+        local db = TargetlineDB
         local realKnown = IsPlayerSpell
         local gougeKnown = true
         IsPlayerSpell = function(id) if id == 11286 then return gougeKnown end return realKnown(id) end
@@ -1217,7 +1217,7 @@ do
     end
     -- 1.3.0: Удар по почкам (с 1 поинта) и Рваная рана (с 5) — порог комбо-поинтов, энергия, не выучен
     do
-        local db = GazelineDB
+        local db = TargetlineDB
         local realKnown = IsPlayerSpell
         local known = true
         IsPlayerSpell = function(id) if id == 1324475 or id == 11275 then return known end return realKnown(id) end
@@ -1245,7 +1245,7 @@ do
     end
     -- 1.4.0: Мясорубка (с 1 поинта) и Ослабление доспеха (с 5)
     do
-        local db = GazelineDB
+        local db = TargetlineDB
         local realKnown = IsPlayerSpell
         local known = true
         IsPlayerSpell = function(id) if id == 6774 or id == 11198 then return known end return realKnown(id) end
@@ -1270,7 +1270,7 @@ do
     end
     -- 1.1.0: «Только если не действует»: Мясорубка (бафф на вас) и Ослабление доспеха (дебафф на цели)
     do
-        local db = GazelineDB
+        local db = TargetlineDB
         local realKnown = IsPlayerSpell
         IsPlayerSpell = function(id) if id == 6774 or id == 11198 then return true end return realKnown(id) end
         db.sndEnabled, db.exposeEnabled, db.sndOverlay, db.exposeOverlay = true, true, true, true
@@ -1311,7 +1311,7 @@ do
     end
     -- 1.0.0: у кнопки добивающего — своё число комбо-поинтов (засечка Мясорубки с 1, кнопка с 3; Потрошение: засечка 5, кнопка 2)
     do
-        local db = GazelineDB
+        local db = TargetlineDB
         local realKnown = IsPlayerSpell
         IsPlayerSpell = function(id) if id == 6774 then return true end return realKnown(id) end
         local sv = { db.sndEnabled, db.sndMinCombo, db.sndButtonMinCombo, db.evisEnabled, db.evisMinCombo, db.evisButtonMinCombo }
@@ -1336,7 +1336,7 @@ do
     end
     -- 1.0.0: в бою игра молчит о дебаффе на цели — свой отсчёт от вашей Рваной раны (только для той цели; промах — сброс)
     do
-        local db = GazelineDB
+        local db = TargetlineDB
         local realKnown = IsPlayerSpell
         IsPlayerSpell = function(id) if id == 11275 then return true end return realKnown(id) end
         db.ruptureEnabled, db.ruptureButtonAuraOnly, db.ruptureButtonAuraRemind = true, true, 0
@@ -1368,7 +1368,7 @@ do
     end
     -- 1.5.0: Удар в спину — кинжал в правой руке, 60 энергии
     do
-        local db = GazelineDB
+        local db = TargetlineDB
         local realKnown = IsPlayerSpell
         local known = true
         IsPlayerSpell = function(id) if id == 25300 then return known end return realKnown(id) end
@@ -1392,7 +1392,7 @@ do
     end
     -- 1.7.0: приёмы по описанию — незаметность, кинжал, цель не в бою, Ослепляющий порошок
     do
-        local db = GazelineDB
+        local db = TargetlineDB
         local realKnown = IsPlayerSpell
         IsPlayerSpell = function(id)
             if id == 11290 or id == 11269 or id == 1833 or id == 11297 or id == 2094 then return true end
@@ -1443,7 +1443,7 @@ do
     end
     -- 1.8.0: Шквал клинков (перезарядка + энергия) и Выброс адреналина (только кнопка и оверлей)
     do
-        local db = GazelineDB
+        local db = TargetlineDB
         local realKnown, realCD = IsPlayerSpell, C_Spell.GetSpellCooldown
         IsPlayerSpell = function(id) if id == 13877 or id == 13750 then return true end return realKnown(id) end
         local onCD = false
@@ -1467,7 +1467,7 @@ do
     end
     -- 1.9.0: Расправа (кинжал в правой руке) и Хладнокровие (только кнопка)
     do
-        local db = GazelineDB
+        local db = TargetlineDB
         local realKnown, realCD = IsPlayerSpell, C_Spell.GetSpellCooldown
         IsPlayerSpell = function(id) if id == 399956 or id == 14177 then return true end return realKnown(id) end
         local onCD = false
@@ -1493,7 +1493,7 @@ do
     end
     -- 1.10.0: «Скрытность» — Кровоизлияние, Призрачный удар, Метка смерти (порог поинтов), Умысел (в незаметности), Подготовка
     do
-        local db = GazelineDB
+        local db = TargetlineDB
         local realKnown, realCD = IsPlayerSpell, C_Spell.GetSpellCooldown
         local ids = { [16511] = true, [14278] = true, [1316709] = true, [14183] = true, [14185] = true }
         IsPlayerSpell = function(id) if ids[id] then return true end return realKnown(id) end
@@ -1531,7 +1531,7 @@ end
 do
     TARGET_TYPE_SECRET = false; TARGET_TYPE_ID = 7
     SMOKE_SET_TARGET_HP(3000); fire("UNIT_HEALTH", "target")
-    out("plate measured: " .. tostring(GazelineDB.plateWidth) .. "x" .. tostring(GazelineDB.plateHeight) .. " (expect 205x12)")
+    out("plate measured: " .. tostring(TargetlineDB.plateWidth) .. "x" .. tostring(TargetlineDB.plateHeight) .. " (expect 205x12)")
     -- 0.23.7: цель сняли — игра уменьшила неймплейт раньше, чем HUD отцепился: такой замер не записывается
     do
         local hc = plate.UnitFrame.HealthBarsContainer
@@ -1539,11 +1539,11 @@ do
         local realGet = C_NamePlate.GetNamePlateForUnit
         C_NamePlate.GetNamePlateForUnit = function() return nil end
         hc.width = 150; ns.HUD:MeasurePlate()
-        local lost = GazelineDB.plateWidth
+        local lost = TargetlineDB.plateWidth
         C_NamePlate.GetNamePlateForUnit = realGet
-        ns.HUD:MeasurePlate(); local back = GazelineDB.plateWidth
+        ns.HUD:MeasurePlate(); local back = TargetlineDB.plateWidth
         hc.width = w0; ns.HUD:MeasurePlate()
-        out("plate measure after target lost: " .. tostring(lost) .. " | target again " .. tostring(back) .. " | restored " .. tostring(GazelineDB.plateWidth)
+        out("plate measure after target lost: " .. tostring(lost) .. " | target again " .. tostring(back) .. " | restored " .. tostring(TargetlineDB.plateWidth)
             .. " (expect 205 | 150 | 205)")
     end
     -- 1.0.1: цель за камерой — игра держит её неймплейт у края экрана в другом масштабе: замер не записывается
@@ -1552,40 +1552,40 @@ do
         local w0 = hc.width
         uf.isBehindCamera = true
         hc.width = 160; ns.HUD:MeasurePlate()
-        local behindField = GazelineDB.plateWidth
+        local behindField = TargetlineDB.plateWidth
         uf.isBehindCamera = nil; uf.unit = "nameplate1"
         C_NamePlateManager = { IsNamePlateUnitBehindCamera = function(u) return u == "nameplate1" end }
         ns.HUD:MeasurePlate()
-        local behindApi = GazelineDB.plateWidth
+        local behindApi = TargetlineDB.plateWidth
         C_NamePlateManager.IsNamePlateUnitBehindCamera = function() return false end
         ns.HUD:MeasurePlate()
-        local front = GazelineDB.plateWidth
+        local front = TargetlineDB.plateWidth
         C_NamePlateManager, uf.unit = nil, nil
         hc.width = w0; ns.HUD:MeasurePlate()
         out("plate behind camera: field " .. tostring(behindField) .. " | api " .. tostring(behindApi) .. " | in front " .. tostring(front)
-            .. " | restored " .. tostring(GazelineDB.plateWidth) .. " (expect 205 | 205 | 160 | 205)")
+            .. " | restored " .. tostring(TargetlineDB.plateWidth) .. " (expect 205 | 205 | 160 | 205)")
     end
-    -- 1.0.2: полоса цели вне экрана или скрыта — замер не записывается; /gz debug показывает журнал замеров
+    -- 1.0.2: полоса цели вне экрана или скрыта — замер не записывается; /tl debug показывает журнал замеров
     do
         local hc, uf = plate.UnitFrame.HealthBarsContainer, plate.UnitFrame
         local w0, ufShown, ufVis = hc.width, uf.shown, uf.IsVisible
         uf.IsVisible = function(self) return self.shown ~= false end
         uf.shown = false
         hc.width = 170; ns.HUD:MeasurePlate()
-        local hidden = GazelineDB.plateWidth
+        local hidden = TargetlineDB.plateWidth
         uf.shown, uf.IsVisible = ufShown, ufVis
         UIParent.width, UIParent.height = 1000, 600
-        GazelineHUD.rect = { -400, 300, 170, 20 }
+        TargetlineHUD.rect = { -400, 300, 170, 20 }
         ns.HUD:MeasurePlate()
-        local off = GazelineDB.plateWidth
-        GazelineHUD.rect = { 400, 300, 170, 20 }
+        local off = TargetlineDB.plateWidth
+        TargetlineHUD.rect = { 400, 300, 170, 20 }
         ns.HUD:MeasurePlate()
-        local on = GazelineDB.plateWidth
-        GazelineHUD.rect, UIParent.width, UIParent.height = nil, nil, nil
+        local on = TargetlineDB.plateWidth
+        TargetlineHUD.rect, UIParent.width, UIParent.height = nil, nil, nil
         hc.width = w0; ns.HUD:MeasurePlate()
         local info = ns.HUD:PlateDebugInfo()
         out("plate off screen: hidden " .. tostring(hidden) .. " | off " .. tostring(off) .. " | on " .. tostring(on)
-            .. " | restored " .. tostring(GazelineDB.plateWidth) .. " | log " .. tostring(info:find("bar 205x", 1, true) ~= nil and info:find("->170x", 1, true) ~= nil)
+            .. " | restored " .. tostring(TargetlineDB.plateWidth) .. " | log " .. tostring(info:find("bar 205x", 1, true) ~= nil and info:find("->170x", 1, true) ~= nil)
             .. " (expect 205 | 205 | 170 | 205 | true)")
     end
     -- 1.0.3: у неймплейта на миг нет UnitFrame — HUD на пустой рамке, её размер не записывается; ±1 — не изменение
@@ -1595,37 +1595,37 @@ do
         local w0 = hc.width
         plate.width = 238; plate.UnitFrame = false
         ns.HUD:Refresh()
-        local bare = GazelineDB.plateWidth
+        local bare = TargetlineDB.plateWidth
         plate.UnitFrame = uf
         ns.HUD:Refresh()
         hc.width = w0 + 1; ns.HUD:MeasurePlate()
-        local jitter = GazelineDB.plateWidth
+        local jitter = TargetlineDB.plateWidth
         hc.width = w0; ns.HUD:MeasurePlate()
-        out("plate without UnitFrame: bare " .. tostring(bare) .. " | jitter " .. tostring(jitter) .. " | back " .. tostring(GazelineDB.plateWidth)
+        out("plate without UnitFrame: bare " .. tostring(bare) .. " | jitter " .. tostring(jitter) .. " | back " .. tostring(TargetlineDB.plateWidth)
             .. " (expect 205 | 205 | 205)")
     end
-    GazelineDB.comboX = 55
+    TargetlineDB.comboX = 55
     local alignDD
     for _, d in ipairs(DROPDOWNS) do
         for _, r in ipairs(d.radios or {}) do if r[1] == "По правому краю" then alignDD = d end end
     end
     if alignDD then
         for _, r in ipairs(alignDD.radios) do if r[1] == "По правому краю" then r[3]() end end
-        out("align right -> comboAlign=" .. GazelineDB.comboAlign .. " comboX=" .. GazelineDB.comboX .. " (expect 0)")
+        out("align right -> comboAlign=" .. TargetlineDB.comboAlign .. " comboX=" .. TargetlineDB.comboX .. " (expect 0)")
         for _, r in ipairs(alignDD.radios) do if r[1] == "По центру" then r[3]() end end
     end
     local total, n = 0, 0
-    for i = 1, 9 do local t = _G["GazelineFrameTab" .. i]; if t and t.shown then total = total + (t.width or 0); n = n + 1 end end
-    out("tabs visible=" .. n .. " total width=" .. total .. " cap=" .. tostring(GazelineFrame.maxTabWidth) .. " (window 560)")
+    for i = 1, 9 do local t = _G["TargetlineFrameTab" .. i]; if t and t.shown then total = total + (t.width or 0); n = n + 1 end end
+    out("tabs visible=" .. n .. " total width=" .. total .. " cap=" .. tostring(TargetlineFrame.maxTabWidth) .. " (window 560)")
     ns.Options:Reset()
-    out("after reset plate kept: " .. tostring(GazelineDB.plateWidth))
+    out("after reset plate kept: " .. tostring(TargetlineDB.plateWidth))
     SMOKE_OLD_RESET()
 end
 
 -- 0.18.5: предпросмотр — только части текущей вкладки
 do
     local R = ns.Preview.regions
-    local db = GazelineDB
+    local db = TargetlineDB
     local saved = { db.ssEnabled, db.evisEnabled, db.shankEnabled, db.riposteEnabled, db.kickEnabled, db.showEnergy, db.showCombo,
         db.showPlayerHealth, db.evisDamage, db.previewPaused, db.lastTab }
     db.ssEnabled, db.evisEnabled, db.shankEnabled, db.riposteEnabled, db.kickEnabled = true, true, true, true, true
@@ -1682,8 +1682,8 @@ do
     local secs = ns.Options.overlaySections
     local savedSp = db.spoilers
     db.spoilers = {}
-    local savedShown = GazelineFrame.shown
-    GazelineFrame.shown = true
+    local savedShown = TargetlineFrame.shown
+    TargetlineFrame.shown = true
     local function setOpen(key, open)
         local sec = secs[key]
         db.spoilers[sec.section.id] = open
@@ -1711,10 +1711,10 @@ do
     out("  ss open but «Показывать оверлей» off: " .. ovSeq(5) .. " (expect all false)")
     db.ssOverlay = true; ns.Overlay:ApplyStyle()
     local beforeClose = tostring(ns.Overlay:IsShown("ss"))
-    GazelineFrame.scripts.OnHide(GazelineFrame)
+    TargetlineFrame.scripts.OnHide(TargetlineFrame)
     out("  window closed: before " .. beforeClose .. " after " .. tostring(ns.Overlay:IsShown("ss")) .. " (expect true after false)")
     db.spoilers = savedSp
-    GazelineFrame.shown = savedShown
+    TargetlineFrame.shown = savedShown
     db.ssOverlay = false
     db.ssOverlay, db.ssOverlayPos, db.riposteOverlay, db.comboOverlay = so[1], so[2], so[3], so[4]
     db.ssEnabled, db.evisEnabled, db.shankEnabled, db.riposteEnabled, db.kickEnabled, db.showEnergy, db.showCombo,
@@ -1724,7 +1724,7 @@ end
 
 -- 0.19: кастбар и имя врага ставит аддон (только у цели)
 do
-    local db, uf = GazelineDB, SMOKE_UF
+    local db, uf = TargetlineDB, SMOKE_UF
     local cbc, hc, nm = uf.CastBarsContainer, uf.HealthBarsContainer, uf.name
     local function pt(r, i) local p = r.pts[i or 1]; return p and (p[1] .. "/" .. (p[2] == uf and "uf" or p[2] == cbc and "cast" or p[2] == hc and "hc" or "other") .. "/" .. tostring(p[5])) or "none" end
     db.moveEnemyCast, db.moveEnemyName, db.castOffset, db.nameOffset = true, true, 4, 1
@@ -1761,7 +1761,7 @@ end
 
 -- 0.24: профили («Общее» → «Профили»)
 do
-    local db, L, O = GazelineDB, ns.Logic, ns.Options
+    local db, L, O = TargetlineDB, ns.Logic, ns.Options
     local list = O.profileList
     local printed = {}
     local realPrint = ns.Print
@@ -1780,7 +1780,7 @@ do
         return dlg
     end
     local dlg = Ask(nil)
-    local d = StaticPopupDialogs.GAZELINE_SAVE_PROFILE
+    local d = StaticPopupDialogs.TARGETLINE_SAVE_PROFILE
     out("profile ask: shown=" .. tostring(dlg and dlg.shown) .. " text='" .. tostring(dlg and dlg.eb.text) .. "' focus=" .. tostring(dlg and dlg.eb.focus)
         .. " okEnabled=" .. tostring(dlg and dlg.ok.enabled) .. " label=" .. tostring(d and d.text) .. " buttons=" .. tostring(d and d.button1) .. "/" .. tostring(d and d.button2)
         .. " max=" .. tostring(d and d.maxLetters) .. " (expect true '' true false Название профиля: OK/Cancel-ish 32)")
@@ -1796,7 +1796,7 @@ do
     dlg = Ask("Тест"); d.EditBoxOnEnterPressed(dlg.eb) -- Enter; уже есть: окно «Заменить?» (в моке — сразу «Да»)
     local n = 0; for _ in pairs(db.profiles) do n = n + 1 end
     out("profile overwrite (Enter): count=" .. n .. " h=" .. tostring(db.profiles["Тест"].data.energyHeight) .. " closed=" .. tostring(not dlg.shown)
-        .. " confirm=" .. tostring(StaticPopupDialogs.GAZELINE_CONFIRM ~= nil) .. " (expect 1 20 true true)")
+        .. " confirm=" .. tostring(StaticPopupDialogs.TARGETLINE_CONFIRM ~= nil) .. " (expect 1 20 true true)")
     local before = #printed
     dlg = Ask("   ")
     local okBlank = dlg.ok.enabled
@@ -1829,7 +1829,7 @@ end
 
 -- 0.23.8: ошибки обработчиков — в журнал; игра не дала двигать части неймплейта — больше не двигаем
 do
-    local db, uf, U, L = GazelineDB, SMOKE_UF, ns.Util, ns.Logic
+    local db, uf, U, L = TargetlineDB, SMOKE_UF, ns.Util, ns.Logic
     local before = #caught
     db.errorLog = nil
     local function boom() error("boom") end
@@ -1864,7 +1864,7 @@ do
     local setCalls = 0
     cbc.SetPoint = function()
         setCalls = setCalls + 1
-        error("FontString:GetPoint(): Action[FrameMeasurement] failed because[Can't measure restricted regions] Lua Taint: Gazeline")
+        error("FontString:GetPoint(): Action[FrameMeasurement] failed because[Can't measure restricted regions] Lua Taint: Targetline")
     end
     local printed = 0
     local realPrint = ns.Print
@@ -2197,7 +2197,7 @@ end
 
 -- 0.23.6: «Показать все» в правом верхнем углу предпросмотра (кроме «Общего»)
 do
-    local db, R = GazelineDB, ns.Preview.regions
+    local db, R = TargetlineDB, ns.Preview.regions
     local saved = { db.ssEnabled, db.kickEnabled, db.kickButton, db.previewPaused, db.lastTab, db.previewShowAll }
     db.ssEnabled, db.kickEnabled, db.kickButton, db.previewPaused = true, true, true, true
     local cb
@@ -2221,7 +2221,7 @@ end
 
 -- 0.23: кнопки в предпросмотре
 do
-    local db, R = GazelineDB, ns.Preview.regions
+    local db, R = TargetlineDB, ns.Preview.regions
     local saved = { db.kickEnabled, db.kickButton, db.evasionEnabled, db.potionEnabled, db.potionItem, db.previewPaused, db.lastTab, db.showPlayerHealth }
     db.kickEnabled, db.kickButton, db.evasionEnabled, db.potionEnabled, db.potionItem = true, true, true, true, 118
     db.showPlayerHealth, db.previewPaused = true, true
@@ -2252,7 +2252,7 @@ end
 
 -- 1.1.0: кнопки остальных приёмов в предпросмотре — на «Общем» и своей вкладке, у выбранной полосы
 do
-    local db, R = GazelineDB, ns.Preview.regions
+    local db, R = TargetlineDB, ns.Preview.regions
     local saved = { db.ssEnabled, db.ssButton, db.ssMarker, db.ssButtonBar, db.ssButtonShow, db.previewPaused, db.lastTab }
     db.ssEnabled, db.ssButton, db.ssMarker, db.previewPaused = true, true, false, true
     local function one(f) return f and f.shown ~= false and "1" or "0" end
@@ -2276,7 +2276,7 @@ end
 
 -- 1.12.0: «Отключить» внизу страницы каждого приёма — приём выключается, открываются «Приёмы»
 do
-    local db = GazelineDB
+    local db = TargetlineDB
     local saved = { db.ssEnabled, db.kickEnabled, db.lastTab }
     local btns = {}
     for _, f in ipairs(ALL) do
@@ -2301,7 +2301,7 @@ end
 
 -- 1.11.0: «Показать все кнопки» — справа от «Остановить», все включённые кнопки на любой вкладке, всегда видны
 do
-    local db, R = GazelineDB, ns.Preview.regions
+    local db, R = TargetlineDB, ns.Preview.regions
     local saved = { db.ssEnabled, db.ssButton, db.ssButtonShow, db.kickEnabled, db.kickButton, db.evasionEnabled, db.potionEnabled,
         db.potionItem, db.showPlayerHealth, db.previewPaused, db.lastTab, db.previewShowButtons, db.gougeEnabled, db.gougeButton }
     db.ssEnabled, db.ssButton, db.ssButtonShow, db.kickEnabled, db.kickButton = true, true, "lit", true, true
@@ -2384,8 +2384,8 @@ do
     out("preview tip anchor: " .. tostring(GameTooltip.anchor))
     -- 0.23.4: клик по части предпросмотра — к её настройке; перетаскивание окна — нет
     do
-        local db = GazelineDB
-        local W = GazelineFrame
+        local db = TargetlineDB
+        local W = TargetlineFrame
         local h = W.hooks or {}
         local savedSk = {} -- 1.7.0: все приёмы включены (у каждого — своя вкладка)
         for _, sk in ipairs(ns.Logic.SKILLS) do savedSk[sk.enabledKey] = db[sk.enabledKey] == true; db[sk.enabledKey] = true end
@@ -2420,7 +2420,7 @@ end
 
 -- 0.19.4: цвет отметки цены у каждого приёма — в игре и в предпросмотре
 do
-    local db = GazelineDB
+    local db = TargetlineDB
     local function greens()
         local n = 0
         for _, t in ipairs(textures) do
@@ -2441,7 +2441,7 @@ end
 
 -- 0.19.2: геометрия предпросмотра — где на самом деле оказывается каждый элемент (по точкам привязки)
 do
-    local db, R, L = GazelineDB, ns.Preview.regions, ns.Logic
+    local db, R, L = TargetlineDB, ns.Preview.regions, ns.Logic
     local keys = { "energy", "health", "combo", "cast", "name" }
     for _, k in ipairs(keys) do
         local r = R[k]
@@ -2565,7 +2565,7 @@ do
 end
 
 -- 0.5: язык
-out("language at load=" .. tostring(GazelineDB.language) .. " tab1=" .. tostring(GazelineFrameTab1.text))
+out("language at load=" .. tostring(TargetlineDB.language) .. " tab1=" .. tostring(TargetlineFrameTab1.text))
 local langDD
 for _, dd in ipairs(DROPDOWNS) do
     for _, r in ipairs(dd.radios or {}) do if r[1] == "English" then langDD = dd end end
@@ -2574,22 +2574,22 @@ local function setLang(key, name)
     if langDD then
         for _, r in ipairs(langDD.radios) do if r[1] == name then r[3]() end end
     else
-        GazelineDB.language = key; ns.Locale:Apply(GazelineDB); ns.Options:Sync()
+        TargetlineDB.language = key; ns.Locale:Apply(TargetlineDB); ns.Options:Sync()
     end
 end
 setLang("en", "English")
 printed = {}
-SlashCmdList.GAZELINE("off"); SlashCmdList.GAZELINE("on")
+SlashCmdList.TARGETLINE("off"); SlashCmdList.TARGETLINE("on")
 local sub
 for _, t in ipairs(textures) do if t.text == "Rogue energy, combo points and abilities above the enemy" or t.text == "Энергия, комбо-поинты и приёмы разбойника над врагом" then sub = t end end
-out("after English: language=" .. GazelineDB.language .. " tabs=" .. tostring(GazelineFrameTab1.text) .. "," .. tostring(GazelineFrameTab3.text)
-    .. "," .. tostring(GazelineFrameTab6 and GazelineFrameTab6.text) .. "," .. tostring(GazelineFrameTab5 and GazelineFrameTab5.text) .. " no subtitle=" .. tostring(sub == nil) .. " chat=" .. tostring(printed[1]))
+out("after English: language=" .. TargetlineDB.language .. " tabs=" .. tostring(TargetlineFrameTab1.text) .. "," .. tostring(TargetlineFrameTab3.text)
+    .. "," .. tostring(TargetlineFrameTab6 and TargetlineFrameTab6.text) .. "," .. tostring(TargetlineFrameTab5 and TargetlineFrameTab5.text) .. " no subtitle=" .. tostring(sub == nil) .. " chat=" .. tostring(printed[1]))
 if SMOKE_CYR then
     -- обход: наведение на всё, что умеет подсказку, и все выпадающие списки — на английском
     -- 2.0.0: все сэйвы включены — их вкладки и карточки тоже проверяются на английском
-    for _, sv in ipairs(ns.Logic.SAVES) do GazelineDB[sv.enabledKey] = true end
+    for _, sv in ipairs(ns.Logic.SAVES) do TargetlineDB[sv.enabledKey] = true end
     setLang("ru", "Русский"); setLang(SMOKE_LANG or "en", SMOKE_LANG_NAME or "English")
-    for _, c in ipairs({ "off", "on", "debug", "minimap", "minimap", "help", "zzz" }) do origPcall(SlashCmdList.GAZELINE, c) end
+    for _, c in ipairs({ "off", "on", "debug", "minimap", "minimap", "help", "zzz" }) do origPcall(SlashCmdList.TARGETLINE, c) end
     SMOKE_BAG[8949] = 0
     for _, ev in ipairs({ "PLAYER_ENTERING_WORLD", "BAG_UPDATE_DELAYED", "PLAYER_TARGET_CHANGED", "UPDATE_STEALTH" }) do origPcall(fire, ev) end
     ns.Options:Sync()
@@ -2630,11 +2630,11 @@ if SMOKE_CYR then
     end
 end
 setLang("ru", "Русский")
-out("back to Russian: tab1=" .. tostring(GazelineFrameTab1.text) .. " subtitle=" .. tostring(sub and sub.text))
+out("back to Russian: tab1=" .. tostring(TargetlineFrameTab1.text) .. " subtitle=" .. tostring(sub and sub.text))
 -- 0.25.0: окно выбора профиля — строки, примеры, выбор
 do
-    local db, L = GazelineDB, ns.Logic
-    local PF = _G.GazelinePresetFrame
+    local db, L = TargetlineDB, ns.Logic
+    local PF = _G.TargetlinePresetFrame
     local before = #caught
     ns.Presets:Show(false)
     local rows = ns.Presets.rows()
@@ -2675,24 +2675,24 @@ do
     ns.Print = function(m) printed[#printed + 1] = m end
     local src = L.STOCK_PROFILES[rows[1].entry.key]
     db.energyHeight, db.language = 23, "ru"
-    StaticPopupDialogs.GAZELINE_CONFIRM = nil
-    _G.GazelineFrame:Hide()
+    StaticPopupDialogs.TARGETLINE_CONFIRM = nil
+    _G.TargetlineFrame:Hide()
     rows[1].scripts.OnClick(rows[1])
-    local d = StaticPopupDialogs.GAZELINE_CONFIRM
+    local d = StaticPopupDialogs.TARGETLINE_CONFIRM
     out("preset chosen (from button): asked=" .. tostring(d ~= nil and d.text ~= nil) .. " energyH=" .. tostring(db.energyHeight) .. "/" .. tostring(src.energyHeight)
-        .. " showEnergy=" .. tostring(db.showEnergy) .. " window=" .. tostring(PF.shown) .. " options=" .. tostring(_G.GazelineFrame.shown)
+        .. " showEnergy=" .. tostring(db.showEnergy) .. " window=" .. tostring(PF.shown) .. " options=" .. tostring(_G.TargetlineFrame.shown)
         .. " tab=" .. tostring(db.lastTab) .. " msg=" .. tostring(printed[#printed]) .. " (expect true same false false true 1 загружен)")
     db.presetPending = true
     ns.Presets:Show(true)
-    StaticPopupDialogs.GAZELINE_CONFIRM = nil
+    StaticPopupDialogs.TARGETLINE_CONFIRM = nil
     ns.HUD.keyShown = false
     rows[7].scripts.OnClick(rows[7])
     out("key shown after preset chosen (2.10.1): " .. tostring(ns.HUD.keyShown) .. " (expect true)")
-    out("preset chosen on first run (blank): asked=" .. tostring(StaticPopupDialogs.GAZELINE_CONFIRM ~= nil) .. " combo=" .. tostring(db.showCombo)
+    out("preset chosen on first run (blank): asked=" .. tostring(StaticPopupDialogs.TARGETLINE_CONFIRM ~= nil) .. " combo=" .. tostring(db.showCombo)
         .. " energy=" .. tostring(db.showEnergy) .. " pending=" .. tostring(db.presetPending) .. " msg=" .. tostring(printed[#printed])
         .. " (expect false false false nil «С нуля»)")
-    SlashCmdList.GAZELINE("presets")
-    out("/gz presets: window=" .. tostring(PF.shown) .. " (expect true)")
+    SlashCmdList.TARGETLINE("presets")
+    out("/tl presets: window=" .. tostring(PF.shown) .. " (expect true)")
     PF:Hide(); PF.scripts.OnHide(PF)
     ns.Print = realPrint
     SMOKE_OLD_RESET()
@@ -2700,17 +2700,17 @@ do
 end
 -- 2.0.0: «Сэйвы» — карточки, вкладки сэйвов справа, условие и готовность
 do
-    local db = GazelineDB
+    local db = TargetlineDB
     local rows, bars = 0, 0
     for _, f in ipairs(ALL) do
         if f.labelText == "Здоровье ниже" then rows = rows + 1 end
         if f.labelText == "Рядом с полосой" then bars = bars + 1 end
     end
-    local hidden = _G["GazelineFrameSideTab32"] and _G["GazelineFrameSideTab32"].shown
+    local hidden = _G["TargetlineFrameSideTab32"] and _G["TargetlineFrameSideTab32"].shown
     db.vanishEnabled = true; ns.Options:Sync()
-    local shown = _G["GazelineFrameSideTab32"] and _G["GazelineFrameSideTab32"].shown
+    local shown = _G["TargetlineFrameSideTab32"] and _G["TargetlineFrameSideTab32"].shown
     local tip = SIDE_TIP(32)
-    local vp = _G["GazelineFrameSideTab32"].lastPoint or {}
+    local vp = _G["TargetlineFrameSideTab32"].lastPoint or {}
     tip = tip .. " at " .. tostring(vp[1]) .. "/" .. tostring(vp[2] == W and "window" or vp[2]) .. "/" .. tostring(vp[3]) .. " y=" .. tostring(vp[5])
     ns.Options:SelectTab(32)
     local sel = tostring(db.lastTab) .. "/" .. tostring(W.selectedTab)
@@ -2739,7 +2739,7 @@ do
 end
 -- 2.1.0: сокращение имени врага (в игре и в предпросмотре)
 do
-    local db, uf = GazelineDB, SMOKE_UF
+    local db, uf = TargetlineDB, SMOKE_UF
     local nm = uf.name
     nm.GetText = function(self) return self.text end
     nm.GetWordWrap = function(self) return self.wrap ~= false end
@@ -2772,7 +2772,7 @@ do
 end
 -- 2.2.0: рамка вокруг полос; 2.17.0: стиль рамки (U.SetBarFrame)
 do
-    local db = GazelineDB
+    local db = TargetlineDB
     local R = ns.Preview.regions
     local saved = { db.energyBorderStyle, db.playerHealthBorderStyle, db.energyHeight, db.playerHealthHeight, db.energyBorderBg }
     local function apply() ns.Preview:Layout(); ns.HUD:ApplyLayout() end
@@ -2794,18 +2794,18 @@ do
     end
     -- видимые слои: у «Ретейла» — только подложка; у «Одноцветной» без фона — 4 линии, без подложки
     db.energyBorderStyle = "retail"; apply()
-    local retailBase = R.energy.gzBaseBg and R.energy.gzBaseBg.shown
+    local retailBase = R.energy.tlBaseBg and R.energy.tlBaseBg.shown
     db.energyBorderStyle, db.energyBorderBg, db.energyBorderSize, db.energyBorderColor = "mono", "none", 2, "ff0000"; apply()
-    local f = R.energy.gzFrame.mono
-    local monoBase = R.energy.gzBaseBg.shown
+    local f = R.energy.tlFrame.mono
+    local monoBase = R.energy.tlBaseBg.shown
     local e = f.edges[1]
     local monoLine = tostring(e.shown) .. " w=" .. tostring(e.width) .. " c=" .. string.format("%.1f", e.color[1])
-    local barHidden = R.energy.gzFrame.bar and R.energy.gzFrame.bar.holder.shown
+    local barHidden = R.energy.tlFrame.bar and R.energy.tlFrame.bar.holder.shown
     db.energyBorderBg = "retail"; apply()
-    local monoRetail = R.energy.gzBaseBg.shown
+    local monoRetail = R.energy.tlBaseBg.shown
     -- 2.17.1: кадры рамок не выше полосы — иначе перекрывают заехавшие на полосу комбо-поинты
     local above = 0
-    for _, st in pairs(R.energy.gzFrame) do
+    for _, st in pairs(R.energy.tlFrame) do
         if st then
             for _, k in ipairs({ "holder", "bgHolder" }) do
                 local hf = st[k]
@@ -2825,8 +2825,8 @@ do
 end
 -- 2.3.0: имя врага только при наведении
 do
-    local db, uf = GazelineDB, SMOKE_UF
-    local nm, hudf = uf.name, _G.GazelineHUD
+    local db, uf = TargetlineDB, SMOKE_UF
+    local nm, hudf = uf.name, _G.TargetlineHUD
     local mouse = {}
     hudf.EnableMouse = function(self, v) mouse.on = v end
     hudf.SetMouseClickEnabled = function(self, v) mouse.click = v end
@@ -2853,8 +2853,8 @@ do
 end
 -- 2.4.0: полосы и комбо-поинты по наведению
 do
-    local db = GazelineDB
-    local hudf = _G.GazelineHUD
+    local db = TargetlineDB
+    local hudf = _G.TargetlineHUD
     local R = ns.Preview.regions
     local function a(r) return tostring(r.alpha == nil and 1 or r.alpha) end
     db.energyOnHover, db.playerHealthOnHover, db.comboOnHover, db.nameOnHover = true, false, true, false
@@ -2877,7 +2877,7 @@ do
 end
 -- 2.5.0: клавиша показа индикаторов
 do
-    local db = GazelineDB
+    local db = TargetlineDB
     local binds, cleared = {}, 0
     ClearOverrideBindings = function() cleared = cleared + 1; for k in pairs(binds) do binds[k] = nil end end
     SetOverrideBindingClick = function(_, _, key, name) binds[key] = name end
@@ -2905,19 +2905,19 @@ do
     local afterMod = tostring(db.toggleKey)
     if kb and kb.scripts.OnKeyDown then kb.scripts.OnKeyDown(kb, "F") end
     local keyF, boundF, textF = tostring(db.toggleKey), tostring(binds["CTRL-F"]), kb and kb.text
-    local btn = _G.GazelineToggleButton
+    local btn = _G.TargetlineToggleButton
     db.energyOnKey, db.comboOnKey, db.playerHealthOnKey = true, false, false
     db.energyOnHover, db.comboOnHover, db.playerHealthOnHover, db.nameOnHover = false, false, false, false
     ns.HUD.keyShown = false; ns.HUD:ApplyLayout(); ns.Preview:Layout()
     local R = ns.Preview.regions
     local function a(r) return tostring(r.alpha == nil and 1 or r.alpha) end
     local hiddenE, prevE = 0, a(R.energy)
-    for _, c in ipairs({ _G.GazelineHUD:GetChildren() }) do if c.alpha == 0 then hiddenE = hiddenE + 1 end end
+    for _, c in ipairs({ _G.TargetlineHUD:GetChildren() }) do if c.alpha == 0 then hiddenE = hiddenE + 1 end end
     if btn then btn.scripts.OnClick(btn) end
     local shownE = 0
-    for _, c in ipairs({ _G.GazelineHUD:GetChildren() }) do if c.alpha == 0 then shownE = shownE + 1 end end
+    for _, c in ipairs({ _G.TargetlineHUD:GetChildren() }) do if c.alpha == 0 then shownE = shownE + 1 end end
     local prevE2 = a(R.energy)
-    SlashCmdList.GAZELINE("toggle")
+    SlashCmdList.TARGETLINE("toggle")
     local slash = tostring(ns.HUD.keyShown)
     SMOKE_LOCKDOWN = true
     local cl = kb and kb.scripts and kb
@@ -2939,13 +2939,13 @@ do
         .. " | hidden=" .. hiddenE .. " preview=" .. prevE .. " | pressed hidden=" .. shownE .. " preview=" .. prevE2
         .. " | slash keyShown=" .. slash .. " | in combat applied=" .. tostring(applied) .. " F5=" .. inCombat
         .. " after=" .. afterCombat .. " | cleared binds=" .. nb .. " | prints=" .. #printed .. " " .. tostring(printed[1])
-        .. " (expect Не назначена -> Нажмите клавишу… | after LCTRL key= | key=CTRL-F bound=GazelineToggleButton text=txt:CTRL-F"
-        .. " | hidden=1 preview=0 | pressed hidden=0 preview=1 | slash keyShown=false | in combat applied=false F5=nil after=GazelineToggleButton"
+        .. " (expect Не назначена -> Нажмите клавишу… | after LCTRL key= | key=CTRL-F bound=TargetlineToggleButton text=txt:CTRL-F"
+        .. " | hidden=1 preview=0 | pressed hidden=0 preview=1 | slash keyShown=false | in combat applied=false F5=nil after=TargetlineToggleButton"
         .. " (secret: nil) | cleared binds=0 | prints=1 …Карта мира…)")
 end
 -- 2.6.0: кнопки по клавише; галочка «Переключать…» выключает клавишу
 do
-    local db = GazelineDB
+    local db = TargetlineDB
     local binds = {}
     ClearOverrideBindings = function() for k in pairs(binds) do binds[k] = nil end end
     SetOverrideBindingClick = function(_, _, key, name) binds[key] = name end
@@ -2971,7 +2971,7 @@ do
     ns.Preview:Animate()
     out("buttons on key: hidden=" .. hidden .. " after key=" .. shown .. " bound=" .. bound .. " | master row=" .. tostring(cb ~= nil)
         .. " off: master=" .. tostring(db.toggleKeyEnabled) .. " F6=" .. tostring(binds.F6) .. " button=" .. tostring(R.ssBtn and R.ssBtn.shown)
-        .. " (expect false true GazelineToggleButton | true off: false nil true; secret: bound nil)")
+        .. " (expect false true TargetlineToggleButton | true off: false nil true; secret: bound nil)")
     db.ssEnabled, db.ssButton, db.ssButtonOnKey, db.toggleKey = false, false, false, ""
     ns.HUD.keyShown = true
     ns.Options:Sync(); ns.HUD:ApplyLayout()
@@ -2979,14 +2979,14 @@ do
 end
 do -- 2.12.0: подсказка страницы — кнопка в шапке, текст над предпросмотром
     local O = ns.Options
-    local db = GazelineDB
+    local db = TargetlineDB
     local btn, box, bar, area = O.HintParts()
     local wasOpen, wasTab, wasLang = db.hintOpen, db.lastTab, db.language
-    _G.GazelineFrame:Show()
+    _G.TargetlineFrame:Show()
     db.hintOpen = false; O:SelectTab(1)
-    local closed = tostring(btn and btn.text) .. " box=" .. tostring(box and box.shown) .. " bar@" .. tostring(bar.lastPoint and bar.lastPoint[2] == _G.GazelineFrame.Inset)
+    local closed = tostring(btn and btn.text) .. " box=" .. tostring(box and box.shown) .. " bar@" .. tostring(bar.lastPoint and bar.lastPoint[2] == _G.TargetlineFrame.Inset)
     btn.scripts.OnClick(btn)
-    local function anchorName(f) local pt = f.lastPoint and f.lastPoint[2]; return pt == box and "hint" or (pt == _G.GazelineFrame.Inset and "inset" or tostring(pt)) end
+    local function anchorName(f) local pt = f.lastPoint and f.lastPoint[2]; return pt == box and "hint" or (pt == _G.TargetlineFrame.Inset and "inset" or tostring(pt)) end
     local open1 = tostring(btn.text) .. " box=" .. tostring(box.shown) .. " bar@" .. anchorName(bar) .. " text=" .. tostring(box.text.text):sub(1, 30)
     local seen, bad = {}, {}
     for i = 1, #ns.Logic.TABS do
@@ -3003,30 +3003,30 @@ do -- 2.12.0: подсказка страницы — кнопка в шапке
     db.language = wasLang; ns.Locale:Apply(db)
     btn.scripts.OnClick(btn)
     local closed2 = tostring(btn.text) .. " box=" .. tostring(box.shown) .. " bar@" .. anchorName(bar)
-    db.hintOpen = wasOpen; O:SelectTab(wasTab); _G.GazelineFrame:Hide()
+    db.hintOpen = wasOpen; O:SelectTab(wasTab); _G.TargetlineFrame:Hide()
     out("page hint (2.12.0): closed " .. closed .. " | open " .. open1 .. " | tabs checked=" .. #seen .. " without text=" .. #bad .. " " .. table.concat(bad, ",")
         .. " | en " .. en .. " | closed again " .. closed2
         .. " (expect Показать подсказку box=false bar@true | Скрыть подсказку box=true bar@hint text=Здесь — основное | без текста 0 | Hide tip | The basics | Показать подсказку box=false bar@inset)")
 end
-do -- 2.13.0: /gz firstrun и /gz restore
-    local db = GazelineDB
+do -- 2.13.0: /tl firstrun и /tl restore
+    local db = TargetlineDB
     local realReload, reloads = ReloadUI, 0
     ReloadUI = function() reloads = reloads + 1 end
     local h0, prof0 = db.energyHeight, db.profiles
     db.energyHeight = 21
     local saved = {}
     for k, v in pairs(db) do saved[k] = v end
-    StaticPopupDialogs.GAZELINE_CONFIRM = nil
-    SlashCmdList.GAZELINE("firstrun"); local asked = StaticPopupDialogs.GAZELINE_CONFIRM ~= nil -- мок сам жмёт «Да»
-    local first = tostring(ns.Logic.IsFirstRun(GazelineDB)) .. " same=" .. tostring(GazelineDB == db and ns.db == db)
+    StaticPopupDialogs.TARGETLINE_CONFIRM = nil
+    SlashCmdList.TARGETLINE("firstrun"); local asked = StaticPopupDialogs.TARGETLINE_CONFIRM ~= nil -- мок сам жмёт «Да»
+    local first = tostring(ns.Logic.IsFirstRun(TargetlineDB)) .. " same=" .. tostring(TargetlineDB == db and ns.db == db)
         .. " energyH=" .. tostring(db.energyHeight) .. " backupH=" .. tostring(db.firstRunBackup and db.firstRunBackup.energyHeight)
     local r1 = reloads
-    StaticPopupDialogs.GAZELINE_CONFIRM = nil
-    SlashCmdList.GAZELINE("restore")
+    StaticPopupDialogs.TARGETLINE_CONFIRM = nil
+    SlashCmdList.TARGETLINE("restore")
     local back = "energyH=" .. tostring(db.energyHeight) .. " backup=" .. tostring(db.firstRunBackup) .. " reloads=" .. reloads
     local printed, realPrint = nil, ns.Print
     ns.Print = function(m) printed = m end
-    SlashCmdList.GAZELINE("restore")
+    SlashCmdList.TARGETLINE("restore")
     ns.Print = realPrint
     for k in pairs(db) do db[k] = nil end
     for k, v in pairs(saved) do db[k] = v end
@@ -3038,7 +3038,7 @@ do -- 2.13.0: /gz firstrun и /gz restore
 end
 -- 2.15.0: зелье «лучшее из сумок» и камень здоровья
 do
-    local db, L, U = GazelineDB, ns.Logic, ns.Util
+    local db, L, U = TargetlineDB, ns.Logic, ns.Util
     local was = { db.potionItem, db.potionEnabled, db.healthstoneEnabled, SMOKE_BAG[929], SMOKE_BAG[118], SMOKE_BAG[5509] }
     local before = #caught
     db.potionItem, db.potionEnabled, db.healthstoneEnabled = 0, true, true

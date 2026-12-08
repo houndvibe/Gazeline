@@ -1,4 +1,4 @@
-1	/gz — cette fenêtre,  /gz on / off — activer / désactiver,  /gz presets — profils prédéfinis
+1	/tl — cette fenêtre,  /tl on / off — activer / désactiver,  /tl presets — profils prédéfinis
 2	0 correspond au milieu de la barre choisie. Modifiable uniquement hors combat.
 3	0 correspond au centre de la barre. Modifiable uniquement hors combat.
 4	Pour Coup de pied, « Toujours » signifie : tant que la cible incante. Gris : Coup de pied n'est pas prêt.
@@ -7,7 +7,7 @@
 7	Frisson de la chasse 1
 8	Frisson de la chasse 2
 9	Frisson de la chasse 3
-10	Sans le bouton, ouvrez cette fenêtre avec /gz.
+10	Sans le bouton, ouvrez cette fenêtre avec /tl.
 11	Aucun texte
 12	Tigre blanc
 13	Berserk
@@ -66,7 +66,7 @@
 69	Cœur démoniaque (vertical)
 70	Main de lumière
 71	Un nom long est coupé au nombre de caractères choisi, avec des points de suspension à la fin.
-72	Bienvenue dans Gazeline !
+72	Bienvenue dans Targetline !
 73	Druide
 74	Arc 1
 75	Arc 2
@@ -80,7 +80,7 @@
 83	Quête terminée
 84	Sort ennemi
 85	Gel mental
-86	Lancer l'addon comme la première fois ? Vos réglages et profils seront sauvegardés ; récupérez-les avec /gz restore. L'interface va se recharger.
+86	Lancer l'addon comme la première fois ? Vos réglages et profils seront sauvegardés ; récupérez-les avec /tl restore. L'interface va se recharger.
 87	Repère : Coup de pied
 88	Repère : Riposte
 89	Repère : Surin
@@ -138,7 +138,7 @@
 142	Nom de l'ennemi
 143	Nom de la cible. Dessiné par le jeu ; l'addon peut le déplacer.
 144	Un nom plus large que les barres au-dessus de la cible est coupé à leur largeur, avec des points de suspension à la fin.
-145	L'indicateur n'apparaît qu'après l'avoir affiché avec la touche (Général → Principal) ou /gz toggle. Avec « Uniquement au survol », il apparaît aussi au survol.
+145	L'indicateur n'apparaît qu'après l'avoir affiché avec la touche (Général → Principal) ou /tl toggle. Avec « Uniquement au survol », il apparaît aussi au survol.
 146	Frimas
 147	Étincelle
 148	Point de barre
@@ -216,7 +216,7 @@
 220	Le bouton est affiché tant que la technique est choisie et apprise. S'allume quand Préparation est prête.
 221	Le bouton est affiché tant que la technique est choisie et apprise. S'allume quand Préméditation est prête.
 222	Le bouton est affiché tant que la technique est choisie et apprise. S'allume quand Sang froid est prêt.
-223	Le bouton n'apparaît qu'après avoir affiché les indicateurs avec la touche (Général → Principal) ou /gz toggle. Fonctionne aussi en combat.
+223	Le bouton n'apparaît qu'après avoir affiché les indicateurs avec la touche (Général → Principal) ou /tl toggle. Fonctionne aussi en combat.
 224	Bouton de potion
 225	Un bouton et une alerte en camouflage quand la technique est prête.
 226	Bouton et alerte uniquement en camouflage. Décoché : toujours.
@@ -287,7 +287,7 @@
 291	Configurer
 292	Réglages de la technique : le repère de coût sur la barre d'énergie et sa lueur, la couleur de la barre d'énergie quand la technique est utilisable, un bouton près de la barre choisie et une alerte de sort près du centre de l'écran. « Afficher tous les boutons » dans l'aperçu aide à placer les boutons des différentes techniques. « Désactiver » en bas arrête le suivi de la technique.
 293	Réglages du secours : seuil de vie, bouton (barre, taille, décalages, affichage par touche), son et alerte de sort. Le bouton est gris et inactif tant que le secours est en recharge ou inutilisable (pas de potion ou de composant).
-294	Les réglages sont dans une fenêtre à part : bouton de la minicarte ou /gz.
+294	Les réglages sont dans une fenêtre à part : bouton de la minicarte ou /tl.
 295	Non apprise
 296	Non assignée
 297	Pas plus large que les barres
@@ -312,7 +312,7 @@
 316	Pause
 317	Arrêter l'animation et afficher tous les éléments à la fois.
 318	Désactiver
-319	Ouvrir les réglages de Gazeline
+319	Ouvrir les réglages de Targetline
 320	Annuler
 321	Cochez les techniques à suivre. Chacune reçoit une icône à droite de la fenêtre avec ses réglages : repère de coût sur la barre d'énergie, couleur de la barre, bouton et alerte de sort. Les techniques non apprises sont marquées « Non apprise ».
 322	Cochez les techniques. Chacune reçoit une icône à droite de la fenêtre avec ses réglages.
@@ -512,7 +512,7 @@
 519	Chaman
 520	Déluge de lames
 521	Chuchotement de boss
-522	Cliquez pour assigner (Maj, Ctrl, Alt possibles), Échap pour annuler. La commande /gz toggle fait de même.
+522	Cliquez pour assigner (Maj, Ctrl, Alt possibles), Échap pour annuler. La commande /tl toggle fait de même.
 523	Emote de boss
 524	Butin épique
 525	Écho des éléments

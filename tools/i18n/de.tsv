@@ -1,4 +1,4 @@
-1	/gz — dieses Fenster,  /gz on / off — aktivieren / deaktivieren,  /gz presets — fertige Profile
+1	/tl — dieses Fenster,  /tl on / off — aktivieren / deaktivieren,  /tl presets — fertige Profile
 2	0 ist die Mitte der gewählten Leiste. Nur außerhalb des Kampfes änderbar.
 3	0 ist die Mitte der Leiste. Nur außerhalb des Kampfes änderbar.
 4	Bei Tritt bedeutet „Immer“: solange das Ziel zaubert. Grau: Tritt ist nicht bereit.
@@ -7,7 +7,7 @@
 7	Jagdfieber 1
 8	Jagdfieber 2
 9	Jagdfieber 3
-10	Ohne den Button öffnest du dieses Fenster mit /gz.
+10	Ohne den Button öffnest du dieses Fenster mit /tl.
 11	Kein Text
 12	Weißer Tiger
 13	Berserker
@@ -66,7 +66,7 @@
 69	Dämonischer Kern (aufrecht)
 70	Hand des Lichts
 71	Ein langer Name wird auf die eingestellte Zeichenzahl gekürzt, am Ende steht ein Auslassungszeichen.
-72	Willkommen bei Gazeline!
+72	Willkommen bei Targetline!
 73	Druide
 74	Bogen 1
 75	Bogen 2
@@ -80,7 +80,7 @@
 83	Quest abgeschlossen
 84	Feindlicher Zauber
 85	Hirnfrost
-86	Das Addon wie beim ersten Mal starten? Deine Einstellungen und Profile werden gesichert; zurückholen mit /gz restore. Das Interface wird neu geladen.
+86	Das Addon wie beim ersten Mal starten? Deine Einstellungen und Profile werden gesichert; zurückholen mit /tl restore. Das Interface wird neu geladen.
 87	Markierung: Tritt
 88	Markierung: Riposte
 89	Markierung: Scharfe Klinge
@@ -138,7 +138,7 @@
 142	Name des Gegners
 143	Name des Ziels. Wird vom Spiel gezeichnet; das Addon kann ihn verschieben.
 144	Ein Name, der breiter als die Leisten über dem Ziel ist, wird auf ihre Breite gekürzt, am Ende steht ein Auslassungszeichen.
-145	Die Anzeige erscheint erst, wenn du sie mit der Taste (Allgemein → Grundlegendes) oder /gz toggle einblendest. Zusammen mit „Nur bei Mauskontakt“ erscheint sie auch bei Mauskontakt.
+145	Die Anzeige erscheint erst, wenn du sie mit der Taste (Allgemein → Grundlegendes) oder /tl toggle einblendest. Zusammen mit „Nur bei Mauskontakt“ erscheint sie auch bei Mauskontakt.
 146	Raureif
 147	Funke
 148	Leistenpunkt
@@ -216,7 +216,7 @@
 220	Der Button ist sichtbar, solange die Fähigkeit gewählt und erlernt ist. Leuchtet, wenn Vorbereitung bereit ist.
 221	Der Button ist sichtbar, solange die Fähigkeit gewählt und erlernt ist. Leuchtet, wenn Konzentration bereit ist.
 222	Der Button ist sichtbar, solange die Fähigkeit gewählt und erlernt ist. Leuchtet, wenn Kaltblütigkeit bereit ist.
-223	Der Button erscheint erst, wenn die Anzeigen mit der Taste (Allgemein → Grundlegendes) oder /gz toggle eingeblendet sind. Funktioniert auch im Kampf.
+223	Der Button erscheint erst, wenn die Anzeigen mit der Taste (Allgemein → Grundlegendes) oder /tl toggle eingeblendet sind. Funktioniert auch im Kampf.
 224	Trank-Button
 225	Ein Button und eine Zauberwarnung in Verstohlenheit, wenn die Fähigkeit bereit ist.
 226	Button und Zauberwarnung nur in Verstohlenheit. Ohne Haken: immer.
@@ -287,7 +287,7 @@
 291	Einstellen
 292	Einstellungen der Fähigkeit: die Kostenmarkierung auf der Energieleiste und ihr Leuchten, die Farbe der Energieleiste, wenn die Fähigkeit einsetzbar ist, ein Button an der gewählten Leiste und eine Zauberwarnung nahe der Bildschirmmitte. „Alle Buttons zeigen“ in der Vorschau hilft, die Buttons verschiedener Fähigkeiten anzuordnen. „Deaktivieren“ unten beendet die Überwachung der Fähigkeit.
 293	Einstellungen der Notfallfähigkeit: Gesundheitsschwelle, Button (Leiste, Größe, Versatz, Anzeige per Taste), Ton und Zauberwarnung. Der Button ist grau und nicht klickbar, solange die Notfallfähigkeit abklingt oder nicht einsetzbar ist (keine Tränke oder kein Reagenz).
-294	Die Einstellungen sind in einem eigenen Fenster: Minikarten-Button oder /gz.
+294	Die Einstellungen sind in einem eigenen Fenster: Minikarten-Button oder /tl.
 295	Nicht erlernt
 296	Nicht belegt
 297	Nicht breiter als die Leisten
@@ -312,7 +312,7 @@
 316	Anhalten
 317	Animation anhalten und alle Elemente gleichzeitig zeigen.
 318	Deaktivieren
-319	Gazeline-Einstellungen öffnen
+319	Targetline-Einstellungen öffnen
 320	Abbrechen
 321	Hake die Fähigkeiten an, die überwacht werden sollen. Jede angehakte bekommt rechts vom Fenster ein Symbol mit ihren Einstellungen: Kostenmarkierung auf der Energieleiste, Leistenfarbe, Button und Zauberwarnung. Nicht erlernte Fähigkeiten sind mit „Nicht erlernt“ gekennzeichnet.
 322	Hake die Fähigkeiten an. Jede bekommt rechts vom Fenster ein Symbol mit ihren Einstellungen.
@@ -512,7 +512,7 @@
 519	Schamane
 520	Klingenwirbel
 521	Flüstern eines Bosses
-522	Klicken zum Belegen (Umschalt, Strg, Alt möglich), Esc zum Abbrechen. Dasselbe macht der Befehl /gz toggle.
+522	Klicken zum Belegen (Umschalt, Strg, Alt möglich), Esc zum Abbrechen. Dasselbe macht der Befehl /tl toggle.
 523	Emote eines Bosses
 524	Epische Beute
 525	Echo der Elemente

@@ -2,8 +2,8 @@ import sys, os, json, io
 # Добавить новые строки в переводы de/es/fr.
 # usage: python tools/i18n/add_keys.py new.json
 #   new.json: [["русский ключ", "English", "Deutsch", "Español", "Français"], ...]
-# Потом: python tools/i18n/build.py Gazeline  (пересобирает Locale_de/es/fr.lua).
-# Английский в Locale.en добавляется отдельно: python tools/add_locale.py Gazeline/Locale.lua pairs.json
+# Потом: python tools/i18n/build.py Targetline  (пересобирает Locale_de/es/fr.lua).
+# Английский в Locale.en добавляется отдельно: python tools/add_locale.py Targetline/Locale.lua pairs.json
 sys.stdout.reconfigure(encoding='utf-8')
 here = os.path.dirname(os.path.abspath(__file__))
 rows = json.load(io.open(sys.argv[1], encoding='utf-8'))

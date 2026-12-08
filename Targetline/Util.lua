@@ -1,4 +1,4 @@
--- Gazeline: общие помощники для работы с интерфейсом игры.
+-- Targetline: общие помощники для работы с интерфейсом игры.
 local _, ns = ...
 local L = ns.Logic
 
@@ -10,7 +10,7 @@ U.OLD_BAR = "Interface\\TargetingFrame\\UI-StatusBar"
 U.ENERGY = (Enum and Enum.PowerType and Enum.PowerType.Energy) or 3
 U.COMBO = (Enum and Enum.PowerType and Enum.PowerType.ComboPoints) or 4
 
--- Ошибка в обработчике (0.23.8): в журнал ns.db.errorLog (его видно в /gz debug и в файле настроек), без окна.
+-- Ошибка в обработчике (0.23.8): в журнал ns.db.errorLog (его видно в /tl debug и в файле настроек), без окна.
 function U.LogError(tag, err)
     local db = ns.db
     if type(db) ~= "table" then return end
@@ -402,7 +402,7 @@ end
 -- Полоса (тот же вид, что у энергии) и здоровье игрока
 ---------------------------------------------------------------------------
 -- Подложка полосы как у ретейла (UI-HUD-CoolDownManager-Bar-BG); нет атласа — тёмный прямоугольник.
--- 2.17.0: хранится в bar.gzBaseBg — её показывает или прячет U.SetBarFrame.
+-- 2.17.0: хранится в bar.tlBaseBg — её показывает или прячет U.SetBarFrame.
 function U.AddBarBg(bar)
     local bg = bar:CreateTexture(nil, "BACKGROUND")
     if U.SetAtlasSafe(bg, "UI-HUD-CoolDownManager-Bar-BG", false) then
@@ -414,7 +414,7 @@ function U.AddBarBg(bar)
         bg:SetPoint("TOPLEFT", -1, 1)
         bg:SetPoint("BOTTOMRIGHT", 1, -1)
     end
-    bar.gzBaseBg = bg
+    bar.tlBaseBg = bg
     return bg
 end
 
@@ -429,7 +429,7 @@ function U.NewBar(parent, color)
 end
 
 -- 2.17.0: рамка полосы энергии / вашего здоровья по настройкам prefix .. "BorderStyle" / "BorderColor" /
--- "BorderSize" / "BorderBg" (L.BAR_FRAME_STYLES). Слои каждого стиля создаются один раз (bar.gzFrame[стиль]),
+-- "BorderSize" / "BorderBg" (L.BAR_FRAME_STYLES). Слои каждого стиля создаются один раз (bar.tlFrame[стиль]),
 -- потом только показываются, прячутся и подгоняются под высоту полосы. Нет картинки стиля — «Ретейл».
 -- Возвращает стиль, который нарисован.
 -- 2.17.1: кадр рамки — на уровне самой полосы (как подложка «Ретейла»): всё, что выше полосы (комбо-поинты,
@@ -585,8 +585,8 @@ function U.SetBarFrame(bar, db, prefix)
     local style = db[prefix .. "BorderStyle"] or "retail"
     local h = db[prefix .. "Height"] or (bar.GetHeight and bar:GetHeight()) or 8
     if type(h) ~= "number" or h <= 0 then h = 8 end
-    local frames = bar.gzFrame
-    if not frames then frames = {}; bar.gzFrame = frames end
+    local frames = bar.tlFrame
+    if not frames then frames = {}; bar.tlFrame = frames end
     local b = BUILD[style]
     if b and frames[style] == nil then frames[style] = b.create(bar) or false end
     if not (b and frames[style]) then style = "retail"; b = nil end
@@ -600,8 +600,8 @@ function U.SetBarFrame(bar, db, prefix)
         end
     end
     if b then b.fit(frames[style], bar, h, o) end
-    if bar.gzBaseBg then
-        bar.gzBaseBg:SetShown(style == "retail" or (b and b.baseBg and b.baseBg(o)) or false)
+    if bar.tlBaseBg then
+        bar.tlBaseBg:SetShown(style == "retail" or (b and b.baseBg and b.baseBg(o)) or false)
     end
     return style
 end

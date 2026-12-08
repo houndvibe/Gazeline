@@ -1,4 +1,4 @@
--- Gazeline 2.0.0: сэйвы (вкладка «Сэйвы») — оверлей и звук, когда здоровье ниже порога и сэйв готов.
+-- Targetline 2.0.0: сэйвы (вкладка «Сэйвы») — оверлей и звук, когда здоровье ниже порога и сэйв готов.
 -- Кнопки сэйвов — в KickButtons.lua (защищённые кнопки на неймплейте цели).
 -- Здоровье игрока в бою скрыто: тогда оверлей гасит игра по кривой (U.HealthCurveAlpha), а звук молчит —
 -- аддон не знает, когда именно здоровье опустилось ниже порога. Звук — только вне боя, на переходе «нет → да».
@@ -37,7 +37,7 @@ function S:State(key)
     return { known = id ~= nil, id = id, cooldownReady = cooldownReady, noReagent = noReagent }
 end
 
--- 2.10.2: для /gz debug — что игра говорит о перезарядке каждого сэйва и какой вид у кнопки.
+-- 2.10.2: для /tl debug — что игра говорит о перезарядке каждого сэйва и какой вид у кнопки.
 function S:DebugInfo()
     local parts = { "saves: gcd=" .. tostring(U.GcdActive()) }
     local function v(x) return L.IsSecret(x) and "secret" or tostring(x) end

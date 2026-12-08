@@ -1,4 +1,4 @@
--- Gazeline: энергия с отметками (Коварный удар, Потрошение) и комбо-поинты над неймплейтом цели.
+-- Targetline: энергия с отметками (Коварный удар, Потрошение) и комбо-поинты над неймплейтом цели.
 local _, ns = ...
 local L = ns.Logic
 local U = ns.Util
@@ -482,7 +482,7 @@ end
 
 function HUD:Init()
     if self.ready then return end
-    frame = CreateFrame("Frame", "GazelineHUD", UIParent)
+    frame = CreateFrame("Frame", "TargetlineHUD", UIParent)
     frame:SetFrameStrata(L.PLATE_STRATA) -- кнопки на неймплейте — в том же слое, выше (KickButtons)
     frame:Hide()
     CreateEnergyBar()
@@ -636,7 +636,7 @@ local function PlateOnScreen(plate)
 end
 HUD.PlateOnScreen = PlateOnScreen -- для проверок
 
--- Последние замеры, менявшие предпросмотр: /gz debug пишет их в debugPlate (не сохраняются сами).
+-- Последние замеры, менявшие предпросмотр: /tl debug пишет их в debugPlate (не сохраняются сами).
 local measureLog = {}
 local function ScaleOf(region)
     if not (region and region.GetEffectiveScale) then return "-" end
@@ -659,7 +659,7 @@ function HUD:MeasurePlate()
     if not StillTarget(self.plate) or not PlateOnScreen(self.plate) then return end
     -- 1.0.3: мерим только полосу здоровья, которая сейчас стоит в этом неймплейте. Отвернулись от цели —
     -- игра на миг забирает у неймплейта UnitFrame (возвращает в пул), HUD висит на пустой рамке неймплейта,
-    -- и замер давал всю рамку — 238x95 вместо 208x25 (журнал /gz debug пользователя).
+    -- и замер давал всю рамку — 238x95 вместо 208x25 (журнал /tl debug пользователя).
     local uf = self.plate and self.plate.UnitFrame
     if not uf or (anchor ~= uf.HealthBarsContainer and anchor ~= uf.healthBar) then return end
     local ok, w, h = pcall(function()
@@ -734,7 +734,7 @@ end
 local moved      -- { uf, cast = { w, h, xOff }, name = true }
 local proxy      -- подставка на старом месте кастбара
 local hooked = setmetatable({}, { __mode = "k" })
-local trace = { cast = "-", name = "-", places = 0, hooks = 0, err = nil } -- для /gz debug: где остановилась перестановка
+local trace = { cast = "-", name = "-", places = 0, hooks = 0, err = nil } -- для /tl debug: где остановилась перестановка
 
 local function SetupOptions()
     return type(NamePlateSetupOptions) == "table" and NamePlateSetupOptions or {}
@@ -947,7 +947,7 @@ end
 
 function HUD:ApplyToggleBinding()
     if not toggleButton then
-        toggleButton = CreateFrame("Button", "GazelineToggleButton", UIParent)
+        toggleButton = CreateFrame("Button", "TargetlineToggleButton", UIParent)
         toggleButton:SetScript("OnClick", U.SafeHandler("toggle key", function() HUD:ToggleKeyShown() end))
     end
     if InCombatLockdown and InCombatLockdown() then
@@ -960,7 +960,7 @@ function HUD:ApplyToggleBinding()
     local ok, err = pcall(function()
         ClearOverrideBindings(toggleButton)
         if type(key) == "string" and key ~= "" then
-            SetOverrideBindingClick(toggleButton, true, key, "GazelineToggleButton")
+            SetOverrideBindingClick(toggleButton, true, key, "TargetlineToggleButton")
         end
     end)
     if not ok then U.LogError("toggle binding", err) end
@@ -1189,7 +1189,7 @@ function HUD:PlacePlateParts(uf)
     end
 end
 
--- /gz debug: что видно у неймплейта цели и где остановилась перестановка кастбара и имени.
+-- /tl debug: что видно у неймплейта цели и где остановилась перестановка кастбара и имени.
 local function Describe(region, names)
     if not region then return "nil" end
     local out = {}
@@ -1514,7 +1514,7 @@ local function ReadAura(a)
     return true, nil
 end
 
--- Для /gz debug: что аддон видел о баффах / дебаффах (в бою — отдельно: там игра может их скрывать).
+-- Для /tl debug: что аддон видел о баффах / дебаффах (в бою — отдельно: там игра может их скрывать).
 local auraStats = {}
 local auraTicking = false
 
@@ -1524,7 +1524,7 @@ local auraTicking = false
 -- Не изменились поинты за 1,5 с после удара — промах: отсчёт сбрасываем (L.AuraLanded).
 local ownAuraEnd = {}   -- ключ приёма → { ends, guid, serial, points, at }
 local spentPoints, spentPointsAt, curPoints, pointsChangedAt
-local auraCasts = {}    -- для /gz debug: ключ → { count, points, rank, flat, duration, miss }
+local auraCasts = {}    -- для /tl debug: ключ → { count, points, rank, flat, duration, miss }
 local function NotePoints(value)
     local was = curPoints
     curPoints = L.Usable(value) and value or nil
@@ -1612,7 +1612,7 @@ local function AuraGates(m)
     if db[key .. "ButtonAuraOnly"] then
         m.buttonAuraUp = L.AuraGate(readOk, aura, now, db[key .. "ButtonAuraRemind"], a.mine) == "up"
     end
-    local gate = L.AuraGate(readOk, aura, now, 0, a.mine) -- для /gz debug: висит ли вообще
+    local gate = L.AuraGate(readOk, aura, now, 0, a.mine) -- для /tl debug: висит ли вообще
     local s = auraStats[key]
     if not s then
         s = { up = 0, down = 0, unknown = 0, secretTime = 0, timer = 0, raw = {} }
@@ -1849,7 +1849,7 @@ function HUD:UpdateTints()
     end
 end
 
--- Какой цвет полосы энергии сейчас сверху (для проверок и /gz debug): ключ приёма и r, g, b; nil — обычный.
+-- Какой цвет полосы энергии сейчас сверху (для проверок и /tl debug): ключ приёма и r, g, b; nil — обычный.
 function HUD:ActiveTint()
     if not self.ready then return nil end
     for i = #L.SKILL_KEYS, 1, -1 do

@@ -20,7 +20,7 @@ def load(lang):
     return t
 
 def tokens(s):
-    return (sorted(re.findall(r'%[sd]', s)), sorted(re.findall(r'/gz(?: \w+)?', s)), s.endswith(' '), s.count('\n'))
+    return (sorted(re.findall(r'%[sd]', s)), sorted(re.findall(r'/tl(?: \w+)?', s)), s.endswith(' '), s.count('\n'))
 
 def lq(s):
     BS = chr(92)
@@ -54,7 +54,7 @@ for lang in ('de', 'es', 'fr'):
         if tokens(s) != tokens(en) or tokens(s) != tokens(ru):
             print(lang, i, 'token mismatch:', tokens(ru), tokens(s), '|', s); errors += 1
         if s.strip() == '' : print(lang, i, 'empty'); errors += 1
-    lines = [f"-- Gazeline: {NAMES[lang]} язык интерфейса (2.14.0). Ключ — русский текст из кода, как в Locale.en.",
+    lines = [f"-- Targetline: {NAMES[lang]} язык интерфейса (2.14.0). Ключ — русский текст из кода, как в Locale.en.",
              "-- Названия приёмов, предметов, классов и срабатываний — официальные, из игровых таблиц клиента",
              "-- (wago.tools: SpellName / ItemSparse / ChrClasses, сборка 1.60.1; чего там нет — из MoP Classic 5.5.4 и ретейла).",
              "local _, ns = ...", "ns = ns or {}", "local Locale = ns.Locale", "if not Locale then return end", "",

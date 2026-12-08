@@ -1,28 +1,28 @@
-# Gazeline — для Claude
+# Targetline — для Claude
 
-Аддон **Gazeline** (rogue combat HUD) для **WoW Forever**: клиент 1.60.1, `## Interface: 16001`. Над неймплейтом цели рисует энергию, комбо-поинты и засечки приёмов, а также кнопки Kick и сэйвов. Есть оверлеи, профили и окно настроек с предпросмотром. Работает только у разбойника. Текущий релиз — **1.0.0**. Номера 0.x–2.18.1 в коде и документах — история до релиза. Прежние имена: RogueInterface → Rock'nRogue → Gazeline.
+Аддон **Targetline** (rogue combat HUD) для **WoW Forever**: клиент 1.60.1, `## Interface: 16001`. Над неймплейтом цели рисует энергию, комбо-поинты и засечки приёмов, а также кнопки Kick и сэйвов. Есть оверлеи, профили и окно настроек с предпросмотром. Работает только у разбойника. Текущий релиз — **1.0.0**. Номера 0.x–2.18.1 в коде и документах — история до релиза. Аддон ещё не выпущен публично, поэтому следов прежних имён (RogueInterface → Rock'nRogue → Gazeline) в коде нет: ни переноса настроек, ни старых команд. Они встречаются только в истории `docs/`.
 
 Подробная история решений и уроки по API — в `docs/dev-notes.md`. **Прочитай его перед первой правкой.**
 
 ## Как работать с пользователем
 - Отвечать **по-русски**, коротко, с таблицами там, где их удобно читать.
 - Всегда прямо писать, **что не проверено в игре**. Тесты и smoke — это макеты, а не игра.
-- Пользователь сам копирует папку `Gazeline` в `…\_forever_\Interface\AddOns\`. Не копировать за него и не предлагать. Если «не работает», сначала сверить установленную копию (`## Version` в её .toc).
+- Пользователь сам копирует папку `Targetline` в `…\_forever_\Interface\AddOns\`. Не копировать за него и не предлагать. Если «не работает», сначала сверить установленную копию (`## Version` в её .toc).
 - Перед крупной функцией пользователь любит раунд вопросов: пронумерованные вопросы, у каждого — рекомендуемый ответ.
 - Вид — родной, как у Blizzard (атласы и шаблоны игры). Современный или «плоский» редизайн не предлагать.
 - Тексты интерфейса короткие: подсказка — 1–2 предложения (~80 знаков), пояснение — ~120. Подсказка не повторяет подпись.
-- Пользователь говорит «профиль», не «пресет». Встроенные профили — в `Gazeline/StockProfiles.lua`, у каждого есть `L.STOCK_PROFILE_NAMES` (en/de/es/fr).
-- Коммитить и пушить только по просьбе пользователя. Репозиторий: https://github.com/houndvibe/Gazeline, ветка `master`.
+- Пользователь говорит «профиль», не «пресет». Встроенные профили — в `Targetline/StockProfiles.lua`, у каждого есть `L.STOCK_PROFILE_NAMES` (en/de/es/fr).
+- Коммитить и пушить только по просьбе пользователя. Репозиторий: https://github.com/houndvibe/Targetline, ветка `master`.
 
 ## Устройство
 | Файл | Что |
 |---|---|
-| `Gazeline/Logic.lua` | Чистая логика без API игры: `L.DEFAULTS`, `L.RANGES`, `L.ApplyDefaults` (проверка и переезды настроек, `L.DB_VERSION`), профили, раскладка. Покрыт тестами. |
-| `Gazeline/Util.lua` | Общие помощники интерфейса: `U.Safe`, полосы, рамки `U.SetBarFrame`, иконки. |
-| `Gazeline/HUD.lua`, `Overlay.lua`, `Saves.lua`, `KickButtons.lua`, `Damage.lua` | HUD над целью, оверлеи, сэйвы, кнопки на неймплейтах, урон Потрошения. |
-| `Gazeline/Options.lua`, `Preview.lua`, `Presets.lua`, `Minimap.lua` | Окно настроек, предпросмотр, окно выбора профиля, кнопка у миникарты. |
-| `Gazeline/Core.lua` | События, `/gz` (`/gazeline`, `/rr`), загрузка `GazelineDB`. |
-| `Gazeline/Locale*.lua` | Переводы. Ключ — русский текст в коде, `ns.T()`. |
+| `Targetline/Logic.lua` | Чистая логика без API игры: `L.DEFAULTS`, `L.RANGES`, `L.ApplyDefaults` (проверка и переезды настроек, `L.DB_VERSION`), профили, раскладка. Покрыт тестами. |
+| `Targetline/Util.lua` | Общие помощники интерфейса: `U.Safe`, полосы, рамки `U.SetBarFrame`, иконки. |
+| `Targetline/HUD.lua`, `Overlay.lua`, `Saves.lua`, `KickButtons.lua`, `Damage.lua` | HUD над целью, оверлеи, сэйвы, кнопки на неймплейтах, урон Потрошения. |
+| `Targetline/Options.lua`, `Preview.lua`, `Presets.lua`, `Minimap.lua` | Окно настроек, предпросмотр, окно выбора профиля, кнопка у миникарты. |
+| `Targetline/Core.lua` | События, `/tl` (`/targetline`), загрузка `TargetlineDB`. |
+| `Targetline/Locale*.lua` | Переводы. Ключ — русский текст в коде, `ns.T()`. |
 | `tests/test_logic.lua` | Юнит-тесты логики. |
 | `tools/` | Проверки и сборка переводов, см. `tools/README.md`. В игру не идёт. |
 | `docs/` | Дизайн (`design.md`, разделы по версиям), чек-лист игры (`testing-checklist.md`), заметки (`dev-notes.md`), последние ревью. Старое (выполненные планы, «Расходники») — в `docs/archive/`. |
@@ -41,16 +41,16 @@ sh tools/run_smoke.sh --update    # принять новый вывод как 
 - **Лимит 60 upvalue на функцию** (Lua 5.1 в игре). Превышение = файл не загрузится, окно настроек пустое. `run_tests.sh` это ловит.
 - Защищённые кнопки, привязки клавиш и `SetAttribute` трогать **только вне боя** (`InCombatLockdown`). Отложенное применять по `PLAYER_REGEN_ENABLED`.
 - Ничего не измерять (`GetPoint`, `GetWidth`) у кадров, привязанных к неймплейтам: ошибка и taint.
-- Обработчики событий оборачивать в `U.Safe` / `U.SafeHandler`: ошибки пишутся в `db.errorLog`, их видно в `/gz debug`.
+- Обработчики событий оборачивать в `U.Safe` / `U.SafeHandler`: ошибки пишутся в `db.errorLog`, их видно в `/tl debug`.
 - Картинки клиента без имени файла загружать по fileDataID. Атласы ставить через `U.SetAtlasSafe` с запасным вариантом.
 - Новый русский текст интерфейса требует перевода:
-  - en — `python tools/add_locale.py Gazeline/Locale.lua pairs.json`;
-  - de/es/fr — `python tools/i18n/add_keys.py new.json`, затем `python tools/i18n/build.py Gazeline`.
+  - en — `python tools/add_locale.py Targetline/Locale.lua pairs.json`;
+  - de/es/fr — `python tools/i18n/add_keys.py new.json`, затем `python tools/i18n/build.py Targetline`.
 - Новая настройка: ключ в `L.DEFAULTS` (+ `L.RANGES` для чисел), проверка в `L.ApplyDefaults`, переезд старых значений с тестом. Настройки игроков не должны меняться сами.
-- Новый `.lua` добавлять в `Gazeline.toc`. В игре новый файл подхватится только после полного перезапуска, `/reload` мало.
-- На каждую версию: `## Version` в toc, заголовок `Gazeline/README.md`, раздел в дизайн-доке и в `docs/testing-checklist.md`.
+- Новый `.lua` добавлять в `Targetline.toc`. В игре новый файл подхватится только после полного перезапуска, `/reload` мало.
+- На каждую версию: `## Version` в toc, заголовок `Targetline/README.md`, раздел в дизайн-доке и в `docs/testing-checklist.md`.
 
 ## Отладка с пользователем
-- Настройки игрока: `…\_forever_\WTF\Account\<аккаунт>\SavedVariables\Gazeline.lua`. Игра пишет файл только при `/reload` или выходе. Попроси сделать `/reload`, затем читай файл. Верхний уровень `GazelineDB` — текущие настройки.
-- `/gz debug` пишет снимки (`debugPlate`, `debugSaves` и т.п.) в тот же файл.
+- Настройки игрока: `…\_forever_\WTF\Account\<аккаунт>\SavedVariables\Targetline.lua`. Игра пишет файл только при `/reload` или выходе. Попроси сделать `/reload`, затем читай файл. Верхний уровень `TargetlineDB` — текущие настройки.
+- `/tl debug` пишет снимки (`debugPlate`, `debugSaves` и т.п.) в тот же файл.
 - Исходники интерфейса Forever: GitHub `Gethe/wow-ui-source`, ветка `forever`. Таблицы игры: `https://wago.tools/db2/<Таблица>/csv?build=1.60.1.71139`.

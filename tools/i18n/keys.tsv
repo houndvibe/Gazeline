@@ -1,4 +1,4 @@
-1	/gz — это окно,  /gz on / off — включить / выключить,  /gz presets — готовые профили	/gz — this window,  /gz on / off — enable / disable,  /gz presets — ready profiles
+1	/tl — это окно,  /tl on / off — включить / выключить,  /tl presets — готовые профили	/tl — this window,  /tl on / off — enable / disable,  /tl presets — ready profiles
 2	0 — по середине выбранной полосы. Меняется только вне боя.	0 is the middle of the chosen bar. Changes only out of combat.
 3	0 — по центру полосы. Меняется только вне боя.	0 is the bar's center. Changes only out of combat.
 4	«Всегда» у Kick — пока цель кастует. Серая — Kick не готов.	For Kick, "Always" means while the target is casting. Grey: Kick is not ready.
@@ -7,7 +7,7 @@
 7	Азарт охоты 1	Thrill of the Hunt 1
 8	Азарт охоты 2	Thrill of the Hunt 2
 9	Азарт охоты 3	Thrill of the Hunt 3
-10	Без кнопки окно открывается командой /gz.	Without the button, open this window with /gz.
+10	Без кнопки окно открывается командой /tl.	Without the button, open this window with /tl.
 11	Без текста	No text
 12	Белый тигр	White Tiger
 13	Берсерк	Berserk
@@ -66,7 +66,7 @@
 69	Демоническое ядро (стоячее)	Demonic Core (upright)
 70	Длань света	Hand of Light
 71	Длинное имя обрезается до заданного числа знаков, в конце ставится многоточие.	A long name is cut to the set number of characters, with an ellipsis at the end.
-72	Добро пожаловать в Gazeline!	Welcome to Gazeline!
+72	Добро пожаловать в Targetline!	Welcome to Targetline!
 73	Друид	Druid
 74	Дуга 1	Arc 1
 75	Дуга 2	Arc 2
@@ -80,7 +80,7 @@
 83	Задание выполнено	Quest complete
 84	Заклинание врага	Enemy spell
 85	Заморозка мозгов	Brain Freeze
-86	Запустить аддон как в первый раз? Настройки и свои профили сохранятся в резервной копии, вернуть их — /gz restore. Интерфейс перезагрузится.	Start the addon as if for the first time? Your settings and profiles will be kept in a backup; bring them back with /gz restore. The interface will reload.
+86	Запустить аддон как в первый раз? Настройки и свои профили сохранятся в резервной копии, вернуть их — /tl restore. Интерфейс перезагрузится.	Start the addon as if for the first time? Your settings and profiles will be kept in a backup; bring them back with /tl restore. The interface will reload.
 87	Засечка Kick	Kick tick
 88	Засечка Riposte	Riposte tick
 89	Засечка Shank	Shank tick
@@ -138,7 +138,7 @@
 142	Имя врага	Enemy name
 143	Имя цели. Его рисует игра, аддон может переставить.	Target name. Drawn by the game; the addon can move it.
 144	Имя, которое шире полос над целью, обрезается по их ширине, в конце ставится многоточие.	A name wider than the bars above the target is cut to their width, with an ellipsis at the end.
-145	Индикатор виден, только когда его показали клавишей («Общее» → «Основное») или /gz toggle. Вместе с «Только при наведении» — виден и при наведении.	The indicator shows only after you show it with the key (General → Main) or /gz toggle. Together with “Only on mouseover” it also shows on mouseover.
+145	Индикатор виден, только когда его показали клавишей («Общее» → «Основное») или /tl toggle. Вместе с «Только при наведении» — виден и при наведении.	The indicator shows only after you show it with the key (General → Main) or /tl toggle. Together with “Only on mouseover” it also shows on mouseover.
 146	Иней	Rime
 147	Искра	Spark
 148	Искра полосы	Bar pip
@@ -216,7 +216,7 @@
 220	Кнопка видна, пока приём выбран и выучен. Горит, когда Подготовка готова.	The button is shown while the ability is chosen and learned. Lit when Preparation is ready.
 221	Кнопка видна, пока приём выбран и выучен. Горит, когда Умысел готов.	The button is shown while the ability is chosen and learned. Lit when Premeditation is ready.
 222	Кнопка видна, пока приём выбран и выучен. Горит, когда Хладнокровие готово.	The button is shown while the ability is chosen and learned. Lit when Cold Blood is ready.
-223	Кнопка видна, только когда индикаторы показали клавишей («Общее» → «Основное») или /gz toggle. Меняется и в бою.	The button shows only after the indicators are shown with the key (General → Main) or /gz toggle. Works in combat too.
+223	Кнопка видна, только когда индикаторы показали клавишей («Общее» → «Основное») или /tl toggle. Меняется и в бою.	The button shows only after the indicators are shown with the key (General → Main) or /tl toggle. Works in combat too.
 224	Кнопка зелья	Potion button
 225	Кнопка и оверлей в незаметности, когда приём готов.	A button and an overlay in stealth when the ability is ready.
 226	Кнопка и оверлей — только в незаметности. Без галочки — всегда.	Button and overlay only in stealth. Unchecked — always.
@@ -287,7 +287,7 @@
 291	Настроить	Configure
 292	Настройки приёма: засечка его цены на шкале энергии и её свечение, цвет полосы энергии, когда приём можно применить, кнопка у выбранной полосы и сигнальный оверлей у центра экрана. «Показать все кнопки» в предпросмотре помогает расставить кнопки разных приёмов. «Отключить» внизу — перестать следить за приёмом.	Ability settings: the cost tick on the energy bar and its glow, the energy bar colour when the ability can be used, a button next to the chosen bar and a spell alert near the centre of the screen. Show all buttons in the preview helps you arrange the buttons of different abilities. Disable at the bottom stops tracking the ability.
 293	Настройки сэйва: порог здоровья, кнопка (полоса, размер, сдвиги, показ по клавише), звук и сигнальный оверлей. Кнопка серая и не нажимается, пока сэйв на перезарядке или его нечем применить (нет зелий или реагента).	Save settings: the health threshold, the button (bar, size, shifts, showing on the key), the sound and the spell alert. The button is grey and cannot be clicked while the save is on cooldown or cannot be used (no potions or reagent).
-294	Настройки — в отдельном окне: кнопка у миникарты или /gz.	Settings are in a separate window: the minimap button or /gz.
+294	Настройки — в отдельном окне: кнопка у миникарты или /tl.	Settings are in a separate window: the minimap button or /tl.
 295	Не изучен	Not learned
 296	Не назначена	Not set
 297	Не шире полос	No wider than the bars
@@ -312,7 +312,7 @@
 316	Остановить	Pause
 317	Остановить анимацию и показать все элементы сразу.	Freeze the animation and show every element at once.
 318	Отключить	Disable
-319	Открыть настройки Gazeline	Open Gazeline settings
+319	Открыть настройки Targetline	Open Targetline settings
 320	Отмена	Cancel
 321	Отметьте приёмы, за которыми следить. У каждого отмеченного справа от окна появится значок — там его настройки: засечка цены на шкале энергии, цвет полосы, кнопка и сигнальный оверлей. Невыученные приёмы помечены «Не изучен».	Tick the abilities to track. Each ticked one gets an icon to the right of the window with its settings: the cost tick on the energy bar, the bar colour, the button and the spell alert. Abilities you have not learned are marked Not learned.
 322	Отметьте приёмы. У каждого справа от окна появится значок с его настройками.	Check the abilities. Each gets an icon on the right side of the window with its settings.
@@ -512,7 +512,7 @@
 519	Шаман	Shaman
 520	Шквал клинков	Blade Flurry
 521	Шёпот босса	Boss whisper
-522	Щелчок — назначить (можно с Shift, Ctrl, Alt), Esc — отмена. То же — команда /gz toggle.	Click to set (Shift, Ctrl, Alt allowed), Esc to cancel. The /gz toggle command does the same.
+522	Щелчок — назначить (можно с Shift, Ctrl, Alt), Esc — отмена. То же — команда /tl toggle.	Click to set (Shift, Ctrl, Alt allowed), Esc to cancel. The /tl toggle command does the same.
 523	Эмоция босса	Boss emote
 524	Эпическая добыча	Epic loot
 525	Эхо стихий	Echo of the Elements

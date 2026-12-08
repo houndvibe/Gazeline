@@ -1,4 +1,4 @@
-1	/gz — esta ventana,  /gz on / off — activar / desactivar,  /gz presets — perfiles predefinidos
+1	/tl — esta ventana,  /tl on / off — activar / desactivar,  /tl presets — perfiles predefinidos
 2	0 es el centro de la barra elegida. Solo se cambia fuera de combate.
 3	0 es el centro de la barra. Solo se cambia fuera de combate.
 4	En Patada, «Siempre» significa mientras el objetivo lanza un hechizo. Gris: Patada no está lista.
@@ -7,7 +7,7 @@
 7	Emoción de la caza 1
 8	Emoción de la caza 2
 9	Emoción de la caza 3
-10	Sin el botón, abre esta ventana con /gz.
+10	Sin el botón, abre esta ventana con /tl.
 11	Sin texto
 12	Tigre blanco
 13	Rabia
@@ -66,7 +66,7 @@
 69	Núcleo demoníaco (vertical)
 70	Mano de Luz
 71	Un nombre largo se corta al número de caracteres elegido, con puntos suspensivos al final.
-72	¡Bienvenido a Gazeline!
+72	¡Bienvenido a Targetline!
 73	Druida
 74	Arco 1
 75	Arco 2
@@ -80,7 +80,7 @@
 83	Misión completada
 84	Hechizo enemigo
 85	Congelación cerebral
-86	¿Iniciar el accesorio como la primera vez? Tus ajustes y perfiles se guardarán en una copia de seguridad; recupéralos con /gz restore. La interfaz se recargará.
+86	¿Iniciar el accesorio como la primera vez? Tus ajustes y perfiles se guardarán en una copia de seguridad; recupéralos con /tl restore. La interfaz se recargará.
 87	Marca: Patada
 88	Marca: Estocada
 89	Marca: Apuñalar
@@ -138,7 +138,7 @@
 142	Nombre del enemigo
 143	Nombre del objetivo. Lo dibuja el juego; el accesorio puede moverlo.
 144	Un nombre más ancho que las barras sobre el objetivo se corta a su anchura, con puntos suspensivos al final.
-145	El indicador solo aparece después de mostrarlo con la tecla (General → Principal) o /gz toggle. Junto con «Solo al pasar el ratón» también aparece al pasar el ratón.
+145	El indicador solo aparece después de mostrarlo con la tecla (General → Principal) o /tl toggle. Junto con «Solo al pasar el ratón» también aparece al pasar el ratón.
 146	Helada blanca
 147	Chispa
 148	Punto de barra
@@ -216,7 +216,7 @@
 220	El botón se muestra mientras la habilidad está elegida y aprendida. Se ilumina cuando Preparación está lista.
 221	El botón se muestra mientras la habilidad está elegida y aprendida. Se ilumina cuando Premeditación está lista.
 222	El botón se muestra mientras la habilidad está elegida y aprendida. Se ilumina cuando Sangre fría está lista.
-223	El botón solo aparece después de mostrar los indicadores con la tecla (General → Principal) o /gz toggle. Funciona también en combate.
+223	El botón solo aparece después de mostrar los indicadores con la tecla (General → Principal) o /tl toggle. Funciona también en combate.
 224	Botón de poción
 225	Un botón y una alerta en sigilo cuando la habilidad está lista.
 226	Botón y alerta solo en sigilo. Sin marcar: siempre.
@@ -287,7 +287,7 @@
 291	Configurar
 292	Ajustes de la habilidad: la marca de coste en la barra de energía y su brillo, el color de la barra de energía cuando se puede usar la habilidad, un botón junto a la barra elegida y una alerta de hechizo cerca del centro de la pantalla. «Mostrar todos los botones» en la vista previa ayuda a colocar los botones de distintas habilidades. «Desactivar» abajo deja de seguir la habilidad.
 293	Ajustes del salvavidas: umbral de salud, botón (barra, tamaño, desplazamientos, mostrar con la tecla), sonido y alerta de hechizo. El botón está gris y no se puede pulsar mientras el salvavidas se reutiliza o no se puede usar (sin pociones o sin componente).
-294	Los ajustes están en una ventana aparte: el botón del minimapa o /gz.
+294	Los ajustes están en una ventana aparte: el botón del minimapa o /tl.
 295	No aprendida
 296	Sin asignar
 297	No más ancho que las barras
@@ -312,7 +312,7 @@
 316	Pausa
 317	Detener la animación y mostrar todos los elementos a la vez.
 318	Desactivar
-319	Abrir los ajustes de Gazeline
+319	Abrir los ajustes de Targetline
 320	Cancelar
 321	Marca las habilidades que quieres seguir. Cada una marcada recibe un icono a la derecha de la ventana con sus ajustes: la marca de coste en la barra de energía, el color de la barra, el botón y la alerta de hechizo. Las habilidades que no has aprendido aparecen como «No aprendida».
 322	Marca las habilidades. Cada una recibe un icono a la derecha de la ventana con sus ajustes.
@@ -512,7 +512,7 @@
 519	Chamán
 520	Ráfaga con espada
 521	Susurro de jefe
-522	Haz clic para asignar (se admiten Mayús, Ctrl, Alt), Esc para cancelar. El comando /gz toggle hace lo mismo.
+522	Haz clic para asignar (se admiten Mayús, Ctrl, Alt), Esc para cancelar. El comando /tl toggle hace lo mismo.
 523	Emoción de jefe
 524	Botín épico
 525	Eco de los elementos

@@ -1,4 +1,4 @@
--- Gazeline: окно выбора профиля при первом запуске (0.25.0).
+-- Targetline: окно выбора профиля при первом запуске (0.25.0).
 -- В каждой строке — неподвижный пример профиля (как предпросмотр в окне настроек, но по настройкам этого
 -- профиля: энергия наполовину, 3 комбо-поинта над тестовым врагом), справа — название. Выбор применяет
 -- профиль и открывает окно настроек; «Пропустить», крестик или Esc оставляют настройки как есть.
@@ -335,9 +335,9 @@ end
 
 local function Create()
     if frame then return frame end
-    local ok, w = pcall(CreateFrame, "Frame", "GazelinePresetFrame", UIParent, "ButtonFrameTemplate")
+    local ok, w = pcall(CreateFrame, "Frame", "TargetlinePresetFrame", UIParent, "ButtonFrameTemplate")
     if not (ok and w) then
-        w = CreateFrame("Frame", "GazelinePresetFrame", UIParent)
+        w = CreateFrame("Frame", "TargetlinePresetFrame", UIParent)
         local bg = w:CreateTexture(nil, "BACKGROUND")
         bg:SetAllPoints()
         bg:SetColorTexture(0.05, 0.05, 0.08, 0.95)
@@ -357,7 +357,7 @@ local function Create()
     w:SetScript("OnDragStart", function(f) f:StartMoving() end)
     w:SetScript("OnDragStop", function(f) f:StopMovingOrSizing() end)
     w:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
-    if w.SetTitle then pcall(w.SetTitle, w, "Gazeline") end
+    if w.SetTitle then pcall(w.SetTitle, w, "Targetline") end
     if w.SetPortraitAtlasRaw and U.HasAtlas("classicon-rogue") then
         pcall(w.SetPortraitAtlasRaw, w, "classicon-rogue")
     elseif w.SetPortraitToAsset then
@@ -387,7 +387,7 @@ end
 -- Строки и примеры по текущему языку и замерам полоски врага.
 function P:Sync()
     if not frame then return end
-    head:SetText(firstRun and T("Добро пожаловать в Gazeline!") or T("Выберите готовый профиль"))
+    head:SetText(firstRun and T("Добро пожаловать в Targetline!") or T("Выберите готовый профиль"))
     local list = L.PresetList(L.STOCK_PROFILES, ns.Locale.lang)
     for i, entry in ipairs(list) do
         local row = rows[i] or NewRow(i)
@@ -402,7 +402,7 @@ function P:Sync()
     frame:SetSize(WIDTH, TOP + #list * ROW_H + BOTTOM)
 end
 
--- first — показ при первом запуске (выбор без подтверждения); иначе — по кнопке или /gz presets.
+-- first — показ при первом запуске (выбор без подтверждения); иначе — по кнопке или /tl presets.
 function P:Show(first)
     Create()
     firstRun = first and true or false

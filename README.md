@@ -14,6 +14,7 @@
 
 **Features:**
 
+- energy, your health and combo points right on the enemy's health bar;
 - cost ticks for every attack ability on the energy bar, with an alert glow and a sound;
 - retail-style spell activation overlays;
 - buttons for any attack ability and for saves, right next to the enemy's health bar;
@@ -49,6 +50,7 @@ Languages: English, Russian, German, Spanish, French.
 
 **Что умеет:**
 
+- энергия, ваше здоровье, комбо-поинты прямо на рамке здоровья врага;
 - засечки цен всех атакующих способностей (приёмов) на полосе энергии, с сигнальным свечением и звуком;
 - сигнальные оверлеи как в ретейле;
 - кнопки любых атакующих способностей и сэйвов рядом с рамкой здоровья врага;
